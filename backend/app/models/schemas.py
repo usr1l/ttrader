@@ -1,0 +1,208 @@
+from datetime import datetime
+from typing import Any, Literal
+
+from pydantic import BaseModel, Field
+
+
+Direction = Literal["LONG", "SHORT", "NEUTRAL"]
+Timeframe = Literal["SHORT_TERM", "LONG_TERM"]
+
+
+class WatchlistBase(BaseModel):
+    ticker: str
+    name: str = ""
+    sector: str = ""
+    active: bool = True
+
+
+class WatchlistCreate(WatchlistBase):
+    pass
+
+
+class WatchlistRead(WatchlistBase):
+    id: int
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class PriceCandle(BaseModel):
+    timestamp: datetime
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: int
+
+
+class Quote(BaseModel):
+    ticker: str
+    price: float
+    previous_close: float
+    change: float
+    change_percent: float
+    volume: int
+    timestamp: datetime
+
+
+class TickerInfo(BaseModel):
+    ticker: str
+    name: str = ""
+    exchange: str = ""
+    currency: str = "USD"
+
+
+class OptionContract(BaseModel):
+    contract_symbol: str
+    strike: float
+    last_price: float | None = None
+    bid: float | None = None
+    ask: float | None = None
+    volume: int | None = None
+    open_interest: int | None = None
+    implied_volatility: float | None = None
+    in_the_money: bool | None = None
+
+
+class OptionsChain(BaseModel):
+    ticker: str
+    expiration: str
+    calls: list[OptionContract]
+    puts: list[OptionContract]
+
+
+class SignalBase(BaseModel):
+    ticker: str
+    strategy_name: str
+    direction: Direction
+    confidence: float = Field(ge=0.0, le=1.0)
+    entry_price: float
+    target_price: float
+    stop_loss: float
+    timeframe: Timeframe
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class SignalCreate(SignalBase):
+    pass
+
+
+class SignalRead(SignalBase):
+    id: int
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class StrategyConfigRead(BaseModel):
+    id: int
+    name: str
+    weight: float
+    enabled: bool
+    parameters: dict[str, Any]
+    backtest_win_rate: float
+    backtest_profit_factor: float
+    last_backtested: datetime | None = None
+
+    model_config = {"from_attributes": True}
+
+
+class StrategyConfigUpdate(BaseModel):
+    weight: float | None = None
+    enabled: bool | None = None
+    parameters: dict[str, Any] | None = None
+
+
+class BacktestResult(BaseModel):
+    strategy_name: str
+    ticker: str
+    total_trades: int
+    wins: int
+    losses: int
+    win_rate: float
+    profit_factor: float
+    avg_return_pct: float
+    avg_win: float
+    avg_loss: float
+    max_drawdown_pct: float
+    sharpe_ratio: float
+    total_return_pct: float
+
+
+class BacktestRequest(BaseModel):
+    strategy_name: str
+    ticker: str
+    period: str = "6mo"
+    interval: str = "1d"
+
+
+class BacktestRunAllRequest(BaseModel):
+    tickers: list[str] = Field(default_factory=list)
+    period: str = "6mo"
+    interval: str = "1d"
+
+
+class BacktestRunRead(BacktestResult):
+    id: int
+    period: str
+    interval: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class BacktestTradeRead(BaseModel):
+    id: int
+    run_id: int
+    ticker: str
+    direction: Direction
+    entry_price: float
+    exit_price: float
+    target_price: float
+    stop_loss: float
+    return_pct: float
+    bars_held: int
+    exit_reason: Literal["target", "stop", "timeout"]
+    entry_time: datetime
+    exit_time: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class CalibratedWeight(BaseModel):
+    strategy_name: str
+    old_weight: float
+    new_weight: float
+    avg_win_rate: float
+    avg_profit_factor: float
+
+
+class CalibrateResponse(BaseModel):
+    updated: list[CalibratedWeight]
+
+
+class AggregatedSignal(BaseModel):
+    ticker: str
+    direction: Direction
+    overall_score: float = Field(ge=0.0, le=1.0)
+    recommendation: Literal["STRONG_BUY", "BUY", "HOLD", "SELL", "STRONG_SELL"]
+    contributing_signals: list[SignalBase] = Field(default_factory=list)
+    estimated_success_pct: float = Field(ge=0.0, le=100.0)
+    suggested_lot_size: int = Field(ge=0)
+
+
+class ScannerRunResponse(BaseModel):
+    scan_type: str
+    scanned_count: int
+    generated_signals: int
+    movers: list[str]
+
+
+class ScanResultRead(BaseModel):
+    id: int
+    scan_type: str
+    scan_time: datetime
+    results: dict[str, Any]
+    signals_generated: int
+
+    model_config = {"from_attributes": True}

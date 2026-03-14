@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic-settings
+apscheduler
+pandas
+numpy
+ta
+yfinance
+python-dateutil

@@ -1,0 +1,1 @@
+"""Core signal engine components."""

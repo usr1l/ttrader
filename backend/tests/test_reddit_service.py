@@ -98,6 +98,47 @@ def test_rerun_is_idempotent_zero_dupes() -> None:
         assert db.query(RawMention).count() == 1
 
 
+def test_duplicate_does_not_rollback_earlier_insert_in_same_batch() -> None:
+    with database.SessionLocal() as db:
+        db.add(
+            RawMention(
+                source="reddit",
+                external_id="p1",
+                ticker="NVDA",
+                author="alice",
+                title="$NVDA",
+                text="post about $NVDA",
+                url="https://reddit.com/p1",
+                created_at=datetime.fromtimestamp(1000.0, tz=timezone.utc).replace(tzinfo=None),
+                raw_json={"id": "p1"},
+            )
+        )
+        db.commit()
+
+    def _build(cursor):
+        return FetchBatch(
+            mentions=[
+                _mk_mention("p2", "AMD", 2000.0),
+                _mk_mention("p1", "NVDA", 1000.0),
+            ],
+            new_cursor="2000",
+            fetched_count=2,
+            mention_post_count=2,
+        )
+
+    scraper = _FakeScraper(builder=_build)
+    with database.SessionLocal() as db:
+        result = run_reddit_scrape(db, scraper=scraper)
+
+    assert result.inserted == 1
+    assert result.skipped_duplicate == 1
+    assert result.cursor_after == "2000"
+
+    with database.SessionLocal() as db:
+        rows = sorted((row.external_id, row.ticker) for row in db.query(RawMention).all())
+    assert rows == [("p1", "NVDA"), ("p2", "AMD")]
+
+
 def test_fetch_error_holds_cursor_and_increments_failures() -> None:
     # First call: successful, advances cursor
     first_call = {"done": False}

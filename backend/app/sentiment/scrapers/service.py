@@ -75,31 +75,30 @@ def _load_cursor(db: Session, source: str) -> ScraperCursor:
 def _insert_batch(db: Session, mentions: list[RawMentionInput]) -> tuple[int, int]:
     """Insert RawMentionInput rows idempotently.
 
-    Returns (inserted, skipped_duplicate). Each row is committed individually
-    so a duplicate doesn't block the rest of the batch (SQLite ON CONFLICT on
-    a multi-column unique constraint isn't portable enough in SQLAlchemy 2.0
-    to justify the complexity here).
+    Returns (inserted, skipped_duplicate). Each row uses a nested transaction
+    so one duplicate does not roll back earlier successful inserts in the same
+    batch.
     """
     inserted = 0
     skipped = 0
     for m in mentions:
-        row = RawMention(
-            source=m.source,
-            external_id=m.external_id,
-            ticker=m.ticker,
-            author=m.author,
-            title=m.title,
-            text=m.text,
-            url=m.url,
-            created_at=m.created_at,
-            raw_json=m.raw_json,
-        )
-        db.add(row)
         try:
-            db.flush()
+            with db.begin_nested():
+                row = RawMention(
+                    source=m.source,
+                    external_id=m.external_id,
+                    ticker=m.ticker,
+                    author=m.author,
+                    title=m.title,
+                    text=m.text,
+                    url=m.url,
+                    created_at=m.created_at,
+                    raw_json=m.raw_json,
+                )
+                db.add(row)
+                db.flush()
             inserted += 1
         except IntegrityError:
-            db.rollback()  # rollback the failed insert only
             skipped += 1
     return inserted, skipped
 

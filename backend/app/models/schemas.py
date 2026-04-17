@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 Direction = Literal["LONG", "SHORT", "NEUTRAL"]
@@ -9,14 +9,25 @@ Timeframe = Literal["SHORT_TERM", "LONG_TERM"]
 
 
 class WatchlistBase(BaseModel):
-    ticker: str
+    ticker: str = Field(min_length=1, max_length=16)
     name: str = ""
     sector: str = ""
     active: bool = True
 
+    @field_validator("ticker")
+    @classmethod
+    def normalize_ticker(cls, value: str) -> str:
+        return value.strip().upper()
+
 
 class WatchlistCreate(WatchlistBase):
     pass
+
+
+class WatchlistUpdate(BaseModel):
+    name: str | None = None
+    sector: str | None = None
+    active: bool | None = None
 
 
 class WatchlistRead(WatchlistBase):

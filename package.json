@@ -1,0 +1,7 @@
+{
+  "name": "ttrader",
+  "private": true,
+  "scripts": {
+    "reset-dev": "bash ./scripts/reset-dev.sh"
+  }
+}

@@ -4,9 +4,12 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+import asyncio
+
 from app.api.routes import api_router
 from app.common.http import close_http_client
-from app.common.logging import configure_logging
+from app.common.logging import configure_logging, get_logger
+from app.common.migrations import upgrade_to_head
 from app.config import get_settings
 from app.llm.errors import (
     BudgetExceededError,
@@ -18,15 +21,37 @@ from app.scheduler.jobs import start_scheduler, stop_scheduler
 
 settings = get_settings()
 configure_logging(debug=settings.debug)
+log = get_logger("app.main")
+
+
+async def _warm_sentiment() -> None:
+    """Preload BERT pipelines on a background thread so the first real
+    sentiment call is fast. Never blocks lifespan or /health.
+    """
+    try:
+        from app.sentiment import get_sentiment_scorer
+
+        scorer = get_sentiment_scorer()
+        log.info("sentiment.warmup.start")
+        await asyncio.to_thread(scorer.warmup)
+        log.info("sentiment.warmup.done")
+    except Exception as exc:  # pragma: no cover — background best-effort
+        log.warning("sentiment.warmup.error", error=str(exc))
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    # Schema is managed by Alembic — run `alembic upgrade head` before booting.
+    # Apply pending migrations so existing local databases keep working.
+    upgrade_to_head()
     start_scheduler()
+    warmup_task: asyncio.Task | None = None
+    if settings.sentiment_warmup_enabled:
+        warmup_task = asyncio.create_task(_warm_sentiment())
     try:
         yield
     finally:
+        if warmup_task is not None and not warmup_task.done():
+            warmup_task.cancel()
         stop_scheduler()
         await close_http_client()
 

@@ -1,10 +1,9 @@
-from datetime import datetime
-
 from fastapi import APIRouter, Depends
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from app.api.routes.ws import manager
+from app.common.time import utc_now
 from app.core.engine import scanner
 from app.database import get_db
 from app.models.db import ScanResult
@@ -23,7 +22,7 @@ async def run_manual_scan(db: Session = Depends(get_db)) -> ScannerRunResponse:
             "scanned_count": result.scanned_count,
             "generated_signals": result.generated_signals,
             "movers": result.movers,
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": utc_now().isoformat(),
         }
     )
     return result

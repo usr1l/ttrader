@@ -188,6 +188,48 @@ async def test_fallback_on_provider_error(monkeypatch, _reset_litellm_init) -> N
 
 
 @pytest.mark.asyncio
+async def test_fallback_result_is_not_cached_under_primary_key(monkeypatch, _reset_litellm_init) -> None:
+    attempts = {"n": 0}
+
+    async def _primary_fails_then_fallback_succeeds(**kwargs):
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            class _APIConnectionError(Exception):
+                pass
+
+            raise _APIConnectionError("flaky")
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content="fallback-ok"))],
+            usage={"prompt_tokens": 4, "completion_tokens": 1},
+        )
+
+    monkeypatch.setattr(R.litellm, "acompletion", _primary_fails_then_fallback_succeeds)
+    monkeypatch.setattr(R, "_compute_cost_usd", lambda *a, **k: 0.0001)
+
+    messages = [{"role": "user", "content": "hi"}]
+    first = await R.complete(messages, task="t", caller="t", use_disk_cache=True)
+
+    assert first.model == "openai/gpt-4o-mini"
+    assert attempts["n"] == 2
+
+    async def _primary_now_succeeds(**kwargs):
+        attempts["n"] += 1
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=SimpleNamespace(content="primary-ok"))],
+            usage={"prompt_tokens": 4, "completion_tokens": 1},
+        )
+
+    monkeypatch.setattr(R.litellm, "acompletion", _primary_now_succeeds)
+
+    second = await R.complete(messages, task="t", caller="t", use_disk_cache=True)
+
+    assert second.cache_hit is False
+    assert second.model == "openai/gpt-4.1-mini"
+    assert second.text == "primary-ok"
+    assert attempts["n"] == 3
+
+
+@pytest.mark.asyncio
 async def test_streaming_yields_chunks_then_done(monkeypatch, _reset_litellm_init) -> None:
     class _FakeStream:
         def __init__(self):

@@ -1,8 +1,7 @@
-from datetime import datetime
-
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from app.common.time import utc_now
 from app.data.factory import get_data_provider
 from app.database import get_db
 from app.models.schemas import PriceCandle, Quote, TickerInfo
@@ -37,7 +36,7 @@ async def get_history(
     for _, row in history.iterrows():
         ts = row.get(timestamp_col)
         if ts is None:
-            ts = datetime.utcnow()
+            ts = utc_now()
         candles.append(
             PriceCandle(
                 timestamp=ts.to_pydatetime() if hasattr(ts, "to_pydatetime") else ts,

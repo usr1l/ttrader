@@ -6,6 +6,25 @@ from pydantic import BaseModel, Field, field_validator
 
 Direction = Literal["LONG", "SHORT", "NEUTRAL"]
 Timeframe = Literal["SHORT_TERM", "LONG_TERM"]
+SentimentLabel = Literal["positive", "neutral", "negative"]
+SentimentSourceKind = Literal["social", "news"]
+
+
+class SentimentScore(BaseModel):
+    """Output of SentimentScorer.score().
+
+    - `polarity` is derived from class probabilities as `P(positive) - P(negative)`.
+    - `confidence` is the probability of the argmax class.
+    - `probabilities` carries the full distribution so Phase 8 briefs can reason
+      about near-miss classifications (e.g. 0.52 positive / 0.45 neutral).
+    """
+
+    label: SentimentLabel
+    polarity: float = Field(ge=-1.0, le=1.0)
+    confidence: float = Field(ge=0.0, le=1.0)
+    model: str
+    probabilities: dict[str, float]
+    source_kind: SentimentSourceKind
 
 
 class WatchlistBase(BaseModel):

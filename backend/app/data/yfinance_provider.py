@@ -1,9 +1,9 @@
 import asyncio
-from datetime import datetime
 
 import pandas as pd
 import yfinance as yf
 
+from app.common.time import utc_now
 from app.data.cache import TTLCache
 from app.data.provider import DataProvider
 from app.models.schemas import OptionContract, OptionsChain, Quote, TickerInfo
@@ -72,7 +72,7 @@ class YFinanceProvider(DataProvider):
             change=change,
             change_percent=change_pct,
             volume=volume,
-            timestamp=datetime.utcnow(),
+            timestamp=utc_now(),
         )
 
     def _fetch_history(self, ticker: str, period: str, interval: str) -> pd.DataFrame:

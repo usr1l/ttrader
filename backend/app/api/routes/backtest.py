@@ -1,10 +1,9 @@
-from datetime import datetime
-
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
 from app.backtesting.engine import BacktestEngine
+from app.common.time import utc_now
 from app.data.factory import get_data_provider
 from app.data.history_store import HistoryStore
 from app.database import get_db
@@ -117,7 +116,7 @@ async def calibrate_weights(payload: BacktestRunAllRequest, db: Session = Depend
     non_zero_scores = [score for score in raw_scores.values() if score > 0]
     mean_score = sum(non_zero_scores) / len(non_zero_scores) if non_zero_scores else 1.0
     updates: list[CalibratedWeight] = []
-    now = datetime.utcnow()
+    now = utc_now()
     for config in enabled_configs:
         runs = per_strategy_runs.get(config.name, [])
         if not runs:

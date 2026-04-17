@@ -359,7 +359,10 @@ async def complete(
         )
 
         if use_disk_cache:
-            llm_cache.put(cache_key, result, ttl_seconds=disk_cache_ttl_seconds)
+            result_cache_key = llm_cache.make_key(
+                attempt_model, messages, max_tokens, temperature
+            )
+            llm_cache.put(result_cache_key, result, ttl_seconds=disk_cache_ttl_seconds)
 
         return result
 

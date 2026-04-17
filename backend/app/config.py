@@ -40,6 +40,12 @@ class Settings(BaseSettings):
     llm_cache_enabled: bool = True
     llm_cache_dir: str = ".cache/llm"
 
+    # Phase 2 — Local sentiment scoring
+    sentiment_warmup_enabled: bool = False
+    sentiment_social_model_id: str = "cardiffnlp/twitter-roberta-base-sentiment-latest"
+    sentiment_news_model_id: str = "ProsusAI/finbert"
+    huggingface_api_token: str | None = None
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [item.strip() for item in self.cors_origins.split(",") if item.strip()]

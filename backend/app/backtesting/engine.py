@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from sqlalchemy.orm import Session
 
+from app.common.time import utc_now
 from app.data.history_store import HistoryStore
 from app.models.db import BacktestRun, BacktestTrade
 from app.models.schemas import BacktestResult
@@ -65,7 +66,7 @@ class BacktestEngine:
             max_drawdown_pct=metrics["max_drawdown_pct"],
             sharpe_ratio=metrics["sharpe_ratio"],
             total_return_pct=metrics["total_return_pct"],
-            created_at=datetime.utcnow(),
+            created_at=utc_now(),
         )
         db.add(run)
         db.commit()
@@ -289,7 +290,7 @@ class BacktestEngine:
             max_drawdown_pct=0.0,
             sharpe_ratio=0.0,
             total_return_pct=0.0,
-            created_at=datetime.utcnow(),
+            created_at=utc_now(),
         )
         db.add(run)
         db.commit()
@@ -304,7 +305,7 @@ class BacktestEngine:
         for col in required:
             if col not in df.columns:
                 if col == "Datetime":
-                    df[col] = datetime.utcnow()
+                    df[col] = utc_now()
                 else:
                     df[col] = 0.0
         return df[required].dropna().reset_index(drop=True)
@@ -314,4 +315,4 @@ class BacktestEngine:
             return value
         if hasattr(value, "to_pydatetime"):
             return value.to_pydatetime()
-        return datetime.utcnow()
+        return utc_now()

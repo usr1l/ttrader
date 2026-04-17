@@ -32,8 +32,21 @@ def _isolated_db_and_settings(monkeypatch, tmp_path) -> Iterator[None]:
         monkeypatch.delenv(k, raising=False)
     monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
 
-    # Reload modules that cached settings at import time
+    # Isolate settings from the committed backend/.env (which may hold real
+    # provider keys in a dev environment). Point env_file at a nonexistent
+    # path so only monkeypatched env vars feed into Settings.
     from app import config, database
+    from pydantic_settings import SettingsConfigDict
+
+    monkeypatch.setattr(
+        config.Settings,
+        "model_config",
+        SettingsConfigDict(
+            env_file=str(tmp_path / "__no_env__"),
+            env_file_encoding="utf-8",
+            extra="ignore",
+        ),
+    )
 
     config.get_settings.cache_clear()
     # Rebuild engine with the new URL

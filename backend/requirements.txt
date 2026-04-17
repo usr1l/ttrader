@@ -18,6 +18,15 @@ litellm>=1.55
 openai>=1.50
 anthropic>=0.40
 
+# Phase 2 — Local sentiment scoring
+# NOTE: install torch CPU-only via:
+#   pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+# That saves ~1.5GB vs the default CUDA wheel.
+vaderSentiment>=3.3
+transformers>=4.46
+torch>=2.4
+huggingface-hub>=0.26
+
 # dev
 pytest>=8
 pytest-asyncio>=0.23

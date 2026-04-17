@@ -3,6 +3,7 @@ from datetime import datetime
 from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
+from app.common.time import utc_now
 from app.database import Base
 
 
@@ -14,7 +15,7 @@ class Watchlist(Base):
     name: Mapped[str] = mapped_column(String(255), default="")
     sector: Mapped[str] = mapped_column(String(255), default="")
     active: Mapped[bool] = mapped_column(Boolean, default=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
 
 
 class PriceHistory(Base):
@@ -45,7 +46,7 @@ class Signal(Base):
     stop_loss: Mapped[float] = mapped_column(Float)
     timeframe: Mapped[str] = mapped_column(String(16), index=True)
     metadata_json: Mapped[dict] = mapped_column("metadata", JSON, default=dict)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
 
 
 class StrategyConfig(Base):
@@ -66,7 +67,7 @@ class ScanResult(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
     scan_type: Mapped[str] = mapped_column(String(32), index=True)
-    scan_time: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
+    scan_time: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
     results: Mapped[dict] = mapped_column(JSON, default=dict)
     signals_generated: Mapped[int] = mapped_column(Integer, default=0)
 
@@ -90,7 +91,7 @@ class BacktestRun(Base):
     max_drawdown_pct: Mapped[float] = mapped_column(Float, default=0.0)
     sharpe_ratio: Mapped[float] = mapped_column(Float, default=0.0)
     total_return_pct: Mapped[float] = mapped_column(Float, default=0.0)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
 
 
 class BacktestTrade(Base):
@@ -115,7 +116,7 @@ class LLMUsage(Base):
     __tablename__ = "llm_usage"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
     task: Mapped[str] = mapped_column(String(64), index=True)
     caller: Mapped[str] = mapped_column(String(128))
     model: Mapped[str] = mapped_column(String(128), index=True)

@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 import pandas as pd
 from sqlalchemy import and_, desc
 from sqlalchemy.orm import Session
 
+from app.common.time import utc_now
 from app.data.provider import DataProvider
 from app.models.db import PriceHistory
 
@@ -37,7 +38,7 @@ class HistoryStore:
         return refreshed if not refreshed.empty else fetched
 
     def _load_cached_history(self, db: Session, ticker: str, interval: str, period: str) -> pd.DataFrame:
-        since_dt = datetime.utcnow() - self._period_to_timedelta(period)
+        since_dt = utc_now() - self._period_to_timedelta(period)
         rows = (
             db.query(PriceHistory)
             .filter(

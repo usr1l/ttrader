@@ -1,9 +1,9 @@
 import logging
-from datetime import datetime
 
 from sqlalchemy import desc
 from sqlalchemy.orm import Session
 
+from app.common.time import utc_now
 from app.core.aggregator import SignalAggregator
 from app.core.position_sizer import PositionSizer
 from app.data.history_store import HistoryStore
@@ -80,7 +80,7 @@ class MarketScanner:
         db.add(
             ScanResult(
                 scan_type=scan_type,
-                scan_time=datetime.utcnow(),
+                scan_time=utc_now(),
                 results={"movers": movers, "aggregated_signals": aggregated_signals},
                 signals_generated=generated_signals,
             )

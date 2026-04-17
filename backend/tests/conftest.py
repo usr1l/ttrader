@@ -65,6 +65,18 @@ def _isolated_db_and_settings(monkeypatch, tmp_path) -> Iterator[None]:
     # Create all tables (tests don't need Alembic overhead)
     database.Base.metadata.create_all(bind=new_engine)
 
+    # Stamp the DB at the current Alembic head so lifespan's upgrade_to_head
+    # is a no-op when a test constructs the FastAPI app.
+    from pathlib import Path
+    from alembic import command
+    from alembic.config import Config as AlembicConfig
+
+    backend_root = Path(__file__).resolve().parents[1]
+    alembic_cfg = AlembicConfig(str(backend_root / "alembic.ini"))
+    alembic_cfg.set_main_option("script_location", str(backend_root / "migrations"))
+    alembic_cfg.set_main_option("sqlalchemy.url", new_url)
+    command.stamp(alembic_cfg, "head")
+
     cost_meter.clear_cache()
     yield
     cost_meter.clear_cache()

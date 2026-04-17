@@ -5,6 +5,7 @@ from app.api.routes import (
     llm,
     options,
     scanner,
+    sentiment,
     signals,
     stocks,
     strategies,
@@ -21,4 +22,5 @@ api_router.include_router(strategies.router, prefix="/strategies", tags=["strate
 api_router.include_router(scanner.router, prefix="/scanner", tags=["scanner"])
 api_router.include_router(backtest.router, prefix="/backtest", tags=["backtest"])
 api_router.include_router(llm.router, prefix="/llm", tags=["llm"])
+api_router.include_router(sentiment.router, prefix="/sentiment", tags=["sentiment"])
 api_router.include_router(ws.router, tags=["ws"])

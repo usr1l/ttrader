@@ -6,11 +6,13 @@ from apscheduler.triggers.cron import CronTrigger
 from dateutil import tz
 
 from app.api.routes.ws import manager
+from app.common.logging import get_logger
 from app.config import get_settings
 from app.core.engine import scanner
 from app.database import SessionLocal
 
 settings = get_settings()
+log = get_logger("scheduler.jobs")
 _scheduler = BackgroundScheduler(timezone=settings.market_timezone)
 
 
@@ -52,6 +54,32 @@ def _intraday_scan() -> None:
     _run_scan_job("intraday")
 
 
+def _sentiment_scrape_reddit_job() -> None:
+    """Pull newer Reddit submissions into `raw_mentions`.
+
+    Wrapped in an error boundary — a failure here must not kill the scheduler
+    or affect other jobs. The ingestion service itself persists error state
+    into `scraper_cursor` for later inspection.
+    """
+    from app.sentiment.scrapers import run_reddit_scrape
+
+    db = SessionLocal()
+    try:
+        result = run_reddit_scrape(db)
+        log.info(
+            "scheduler.reddit_scrape.done",
+            ok=result.ok,
+            fetched=result.fetched,
+            inserted=result.inserted,
+            skipped=result.skipped_duplicate,
+            cursor_after=result.cursor_after,
+        )
+    except Exception as exc:  # pragma: no cover — belt & braces
+        log.warning("scheduler.reddit_scrape.exception", error=str(exc))
+    finally:
+        db.close()
+
+
 def start_scheduler() -> None:
     if _scheduler.running:
         return
@@ -66,6 +94,14 @@ def start_scheduler() -> None:
         _intraday_scan,
         trigger=CronTrigger.from_crontab(settings.scanner_intraday_cron, timezone=settings.market_timezone),
         id="intraday_scan",
+        replace_existing=True,
+    )
+    _scheduler.add_job(
+        _sentiment_scrape_reddit_job,
+        trigger=CronTrigger.from_crontab(
+            settings.sentiment_scrape_reddit_cron, timezone=settings.market_timezone
+        ),
+        id="sentiment_scrape_reddit",
         replace_existing=True,
     )
     _scheduler.start()

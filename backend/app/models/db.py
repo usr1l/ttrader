@@ -130,3 +130,46 @@ class LLMUsage(Base):
     cache_hit: Mapped[bool] = mapped_column(Boolean, default=False)
     status: Mapped[str] = mapped_column(String(16), default="ok", index=True)
     error_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
+
+
+class RawMention(Base):
+    """One row per (submission, ticker) pair from any ingestion source.
+
+    Multi-ticker posts fan out to N rows with the same `external_id` but
+    different `ticker` values — hence the composite unique constraint.
+    """
+
+    __tablename__ = "raw_mentions"
+    __table_args__ = (
+        UniqueConstraint("source", "external_id", "ticker", name="uq_raw_mentions_source_extid_ticker"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    source: Mapped[str] = mapped_column(String(32), index=True)  # "reddit" in v1
+    external_id: Mapped[str] = mapped_column(String(64), index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    author: Mapped[str] = mapped_column(String(128), default="")
+    title: Mapped[str] = mapped_column(String(512), default="")
+    text: Mapped[str] = mapped_column(String, default="")  # TEXT (title + selftext)
+    url: Mapped[str] = mapped_column(String(512), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, index=True)  # source-reported time
+    fetched_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
+    raw_json: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class ScraperCursor(Base):
+    """Per-source watermark + failure counters for incremental ingestion.
+
+    `last_seen_id` is source-defined: for Reddit it's the max submission
+    `created_utc` (as a string) observed during the last successful run.
+    """
+
+    __tablename__ = "scraper_cursor"
+
+    source: Mapped[str] = mapped_column(String(32), primary_key=True)
+    last_seen_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    last_run_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_success_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_error_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_error_message: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    consecutive_failures: Mapped[int] = mapped_column(Integer, default=0)

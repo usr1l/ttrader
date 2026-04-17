@@ -46,6 +46,19 @@ class Settings(BaseSettings):
     sentiment_news_model_id: str = "ProsusAI/finbert"
     huggingface_api_token: str | None = None
 
+    # Phase 3 — Reddit ingestion
+    reddit_client_id: str | None = None
+    reddit_client_secret: str | None = None
+    reddit_user_agent: str = "ttrader/0.1 by ttrader-dev"
+    reddit_subreddits: str = "wallstreetbets,stocks,options,investing,StockMarket"
+    reddit_fetch_limit: int = 100
+    reddit_initial_lookback: int = 25
+    sentiment_scrape_reddit_cron: str = "*/5 * * * *"
+
+    @property
+    def reddit_subreddit_list(self) -> list[str]:
+        return [s.strip() for s in self.reddit_subreddits.split(",") if s.strip()]
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [item.strip() for item in self.cors_origins.split(",") if item.strip()]

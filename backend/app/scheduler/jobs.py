@@ -80,6 +80,58 @@ def _sentiment_scrape_reddit_job() -> None:
         db.close()
 
 
+def _sentiment_score_unscored_job() -> None:
+    """Score newly-ingested raw_mentions via BERT (+ optional LLM escalation)."""
+    from app.sentiment.pipeline import score_new_mentions
+
+    db = SessionLocal()
+    try:
+        result = asyncio.run(score_new_mentions(db))
+        log.info(
+            "scheduler.pipeline.done",
+            fetched=result.fetched,
+            scored=result.scored,
+            escalated=result.escalated,
+            budget_blocked=result.budget_blocked,
+            errors=result.errors,
+        )
+    except Exception as exc:  # pragma: no cover
+        log.warning("scheduler.pipeline.exception", error=str(exc))
+    finally:
+        db.close()
+
+
+def _run_rollup(windows: list[str]) -> None:
+    from app.sentiment.aggregator import rollup_all
+
+    db = SessionLocal()
+    try:
+        result = rollup_all(db, windows)
+        log.info(
+            "scheduler.rollup.done",
+            windows=windows,
+            tickers=result.tickers_rolled,
+            inserted=result.inserted,
+            updated=result.updated,
+        )
+    except Exception as exc:  # pragma: no cover
+        log.warning("scheduler.rollup.exception", windows=windows, error=str(exc))
+    finally:
+        db.close()
+
+
+def _sentiment_rollup_short_job() -> None:
+    _run_rollup(["5m", "1h"])
+
+
+def _sentiment_rollup_medium_job() -> None:
+    _run_rollup(["24h"])
+
+
+def _sentiment_rollup_long_job() -> None:
+    _run_rollup(["7d"])
+
+
 def start_scheduler() -> None:
     if _scheduler.running:
         return
@@ -103,6 +155,48 @@ def start_scheduler() -> None:
         ),
         id="sentiment_scrape_reddit",
         replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+    )
+    _scheduler.add_job(
+        _sentiment_score_unscored_job,
+        trigger=CronTrigger.from_crontab(
+            settings.sentiment_pipeline_cron, timezone=settings.market_timezone
+        ),
+        id="sentiment_score_unscored",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+    )
+    _scheduler.add_job(
+        _sentiment_rollup_short_job,
+        trigger=CronTrigger.from_crontab(
+            settings.sentiment_rollup_short_cron, timezone=settings.market_timezone
+        ),
+        id="sentiment_rollup_short",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+    )
+    _scheduler.add_job(
+        _sentiment_rollup_medium_job,
+        trigger=CronTrigger.from_crontab(
+            settings.sentiment_rollup_medium_cron, timezone=settings.market_timezone
+        ),
+        id="sentiment_rollup_medium",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+    )
+    _scheduler.add_job(
+        _sentiment_rollup_long_job,
+        trigger=CronTrigger.from_crontab(
+            settings.sentiment_rollup_long_cron, timezone=settings.market_timezone
+        ),
+        id="sentiment_rollup_long",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
     )
     _scheduler.start()
 

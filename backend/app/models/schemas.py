@@ -27,6 +27,100 @@ class SentimentScore(BaseModel):
     source_kind: SentimentSourceKind
 
 
+SentimentWindow = Literal["5m", "1h", "24h", "7d"]
+SentimentTopic = Literal["earnings", "fda", "macro", "rumor", "other"]
+
+
+class MentionScoreRead(BaseModel):
+    """Final + base verdicts persisted for a mention."""
+
+    id: int
+    mention_id: int
+    ticker: str
+    source_kind: SentimentSourceKind
+    label: SentimentLabel
+    polarity: float
+    confidence: float
+    model: str
+    probabilities: dict[str, float] | None
+    base_label: SentimentLabel
+    base_polarity: float
+    base_confidence: float
+    base_model: str
+    base_probabilities: dict[str, float]
+    escalated: bool
+    topic: SentimentTopic
+    keywords: list[str]
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class SentimentMentionRead(BaseModel):
+    """A raw mention joined to its score, for the mentions feed."""
+
+    id: int
+    source: str
+    external_id: str
+    ticker: str
+    author: str
+    title: str
+    text: str
+    url: str
+    created_at: datetime
+
+    label: SentimentLabel | None = None
+    polarity: float | None = None
+    confidence: float | None = None
+    topic: SentimentTopic | None = None
+    escalated: bool | None = None
+
+
+class SentimentRollupRead(BaseModel):
+    window: SentimentWindow
+    as_of: datetime
+    mention_count: int
+    positive_pct: float
+    negative_pct: float
+    neutral_pct: float
+    avg_polarity: float
+    net_polarity: float
+    velocity: float
+    source_mix: dict[str, int] = Field(default_factory=dict)
+    top_posts: dict[str, list[int]] = Field(default_factory=dict)
+
+    model_config = {"from_attributes": True}
+
+
+class SentimentTickerResponse(BaseModel):
+    ticker: str
+    last_updated: datetime | None = None
+    windows: dict[str, SentimentRollupRead | None] = Field(default_factory=dict)
+
+
+class SentimentVelocityPoint(BaseModel):
+    as_of: datetime
+    avg_polarity: float
+    net_polarity: float
+    mention_count: int
+    velocity: float
+
+
+class SentimentPipelineRunResponse(BaseModel):
+    scored: int
+    escalated: int
+    budget_blocked: int
+    errors: int
+    fetched: int
+
+
+class SentimentRollupRunResponse(BaseModel):
+    tickers_rolled: int
+    windows_processed: list[SentimentWindow]
+    inserted: int
+    updated: int
+
+
 class WatchlistBase(BaseModel):
     ticker: str = Field(min_length=1, max_length=16)
     name: str = ""

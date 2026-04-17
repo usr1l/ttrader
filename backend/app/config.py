@@ -55,6 +55,14 @@ class Settings(BaseSettings):
     reddit_initial_lookback: int = 25
     sentiment_scrape_reddit_cron: str = "*/5 * * * *"
 
+    # Phase 4 — Scoring pipeline + rollups
+    reddit_high_signal_score_threshold: int = 50
+    sentiment_pipeline_batch_size: int = 200
+    sentiment_pipeline_cron: str = "*/1 * * * *"
+    sentiment_rollup_short_cron: str = "*/1 * * * *"
+    sentiment_rollup_medium_cron: str = "*/5 * * * *"
+    sentiment_rollup_long_cron: str = "0 * * * *"
+
     @property
     def reddit_subreddit_list(self) -> list[str]:
         return [s.strip() for s in self.reddit_subreddits.split(",") if s.strip()]

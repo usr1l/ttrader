@@ -173,3 +173,72 @@ class ScraperCursor(Base):
     last_error_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     last_error_message: Mapped[str | None] = mapped_column(String(512), nullable=True)
     consecutive_failures: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class MentionScore(Base):
+    """Final + base-model verdicts for one raw mention.
+
+    Every row preserves BERT's original output in the `base_*` columns so we
+    can audit BERT-vs-LLM disagreement and replay recalibration without
+    re-scoring. When `escalated=True`, the scalar verdict fields are the
+    LLM's output and `probabilities_json` is null (LLM doesn't return a
+    distribution); the full BERT distribution lives in `base_probabilities_json`.
+    """
+
+    __tablename__ = "mention_scores"
+    __table_args__ = (
+        UniqueConstraint("mention_id", name="uq_mention_scores_mention_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    mention_id: Mapped[int] = mapped_column(
+        ForeignKey("raw_mentions.id", ondelete="CASCADE"), index=True
+    )
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    source_kind: Mapped[str] = mapped_column(String(16))  # "social" | "news"
+
+    # Final verdict (== base verdict unless escalated)
+    label: Mapped[str] = mapped_column(String(16), index=True)
+    polarity: Mapped[float] = mapped_column(Float)
+    confidence: Mapped[float] = mapped_column(Float)
+    model: Mapped[str] = mapped_column(String(128), index=True)
+    probabilities_json: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
+    # Base (BERT) verdict — always preserved for auditing
+    base_label: Mapped[str] = mapped_column(String(16))
+    base_polarity: Mapped[float] = mapped_column(Float)
+    base_confidence: Mapped[float] = mapped_column(Float)
+    base_model: Mapped[str] = mapped_column(String(128))
+    base_probabilities_json: Mapped[dict] = mapped_column(JSON, default=dict)
+
+    escalated: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    topic: Mapped[str] = mapped_column(String(32), default="other", index=True)
+    keywords_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
+
+
+class SentimentRollup(Base):
+    """Per-ticker, per-window aggregated sentiment snapshot."""
+
+    __tablename__ = "sentiment_rollups"
+    __table_args__ = (
+        UniqueConstraint("ticker", "window", "as_of", name="uq_sentiment_rollups_ticker_window_as_of"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    window: Mapped[str] = mapped_column(String(8), index=True)  # "5m" | "1h" | "24h" | "7d"
+    as_of: Mapped[datetime] = mapped_column(DateTime, index=True)
+
+    mention_count: Mapped[int] = mapped_column(Integer, default=0)
+    positive_pct: Mapped[float] = mapped_column(Float, default=0.0)
+    negative_pct: Mapped[float] = mapped_column(Float, default=0.0)
+    neutral_pct: Mapped[float] = mapped_column(Float, default=0.0)
+    avg_polarity: Mapped[float] = mapped_column(Float, default=0.0)
+    net_polarity: Mapped[float] = mapped_column(Float, default=0.0)
+    velocity: Mapped[float] = mapped_column(Float, default=0.0)
+
+    source_mix_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    top_posts_json: Mapped[dict] = mapped_column(JSON, default=dict)
+
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)

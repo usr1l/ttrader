@@ -2,31 +2,37 @@
 from __future__ import annotations
 
 import pytest
-from fastapi.testclient import TestClient
+import httpx
 
 
-def _client():
+def _app():
     # Import here so conftest fixtures have already patched settings
     from app.main import app
 
-    return TestClient(app)
+    return app
 
 
-def test_scrape_reddit_404_in_prod(monkeypatch) -> None:
+async def _post(path: str) -> httpx.Response:
+    transport = httpx.ASGITransport(app=_app())
+    async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as client:
+        return await client.post(path)
+
+
+@pytest.mark.asyncio
+async def test_scrape_reddit_404_in_prod(monkeypatch) -> None:
     monkeypatch.setenv("DEBUG", "false")
     from app import config as cfg
 
     cfg.get_settings.cache_clear()
 
-    with _client() as client:
-        resp = client.post("/api/sentiment/scrape/reddit")
+    resp = await _post("/api/sentiment/scrape/reddit")
     assert resp.status_code == 404
 
 
-def test_scrape_reddit_in_debug_returns_summary() -> None:
+@pytest.mark.asyncio
+async def test_scrape_reddit_in_debug_returns_summary() -> None:
     # conftest already sets DEBUG=true-ish defaults via the isolated fixture
-    with _client() as client:
-        resp = client.post("/api/sentiment/scrape/reddit")
+    resp = await _post("/api/sentiment/scrape/reddit")
     # No REDDIT_CLIENT_ID configured in tests → ok=false, missing_credentials
     assert resp.status_code == 200
     body = resp.json()

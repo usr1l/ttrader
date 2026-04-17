@@ -80,6 +80,7 @@ echo "Starting frontend on port $FRONTEND_PORT"
   cd "$ROOT_DIR/frontend"
   # AGENTS.md requires loading nvm before npm commands.
   source "$HOME/.nvm/nvm.sh"
+  unset VITE_API_BASE_URL
   exec npm run dev
 ) &
 frontend_pid=$!

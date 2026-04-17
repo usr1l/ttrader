@@ -14,7 +14,6 @@ export function SearchCommand({ onSelect }: Props) {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
-  const dialogRef = useRef<HTMLDivElement>(null)
   const { recent } = useRecent()
 
   const { data: results, isFetching } = useSearch(query)
@@ -39,6 +38,7 @@ export function SearchCommand({ onSelect }: Props) {
   }, [recent])
 
   const rows = query.trim() ? (results ?? []) : suggestions
+  const activeIndex = rows.length === 0 ? 0 : Math.min(active, rows.length - 1)
 
   // Open with Cmd/Ctrl+K. Close with Esc.
   useEffect(() => {
@@ -58,23 +58,28 @@ export function SearchCommand({ onSelect }: Props) {
   }, [open])
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 10)
-    else {
-      setQuery('')
-      setActive(0)
-    }
-  }, [open])
+    if (!open) return
 
-  useEffect(() => {
-    setActive(0)
-  }, [query])
+    const timeoutId = window.setTimeout(() => inputRef.current?.focus(), 10)
+    return () => window.clearTimeout(timeoutId)
+  }, [open])
 
   function pick(ticker: string) {
     onSelect(ticker.toUpperCase())
+    setQuery('')
+    setActive(0)
     setOpen(false)
   }
 
   function handleKey(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (rows.length === 0) {
+      if (e.key === 'Enter' && query.trim()) {
+        e.preventDefault()
+        pick(query.trim().toUpperCase())
+      }
+      return
+    }
+
     if (e.key === 'ArrowDown') {
       e.preventDefault()
       setActive((i) => Math.min(i + 1, rows.length - 1))
@@ -83,7 +88,7 @@ export function SearchCommand({ onSelect }: Props) {
       setActive((i) => Math.max(i - 1, 0))
     } else if (e.key === 'Enter') {
       e.preventDefault()
-      const choice = rows[active]
+      const choice = rows[activeIndex]
       if (choice) pick(choice.ticker)
       else if (query.trim()) pick(query.trim().toUpperCase())
     }
@@ -92,7 +97,10 @@ export function SearchCommand({ onSelect }: Props) {
   return (
     <>
       <button
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setActive(0)
+          setOpen(true)
+        }}
         className="group flex h-9 w-full items-center gap-2.5 rounded-md border border-line bg-bg-raised/60 px-3 text-ink-mute transition-colors hover:border-line-strong hover:bg-bg-elevated/80 sm:w-[380px]"
       >
         <IconSearch className="h-[15px] w-[15px] text-ink-mute" />
@@ -106,26 +114,33 @@ export function SearchCommand({ onSelect }: Props) {
         <div
           className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
           onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(false)
+            if (e.target === e.currentTarget) {
+              setQuery('')
+              setActive(0)
+              setOpen(false)
+            }
           }}
         >
-          <div
-            ref={dialogRef}
-            className="w-full max-w-[620px] overflow-hidden rounded-xl border border-line-strong bg-bg-raised shadow-pop animate-fade-in"
-          >
+          <div className="w-full max-w-[620px] overflow-hidden rounded-xl border border-line-strong bg-bg-raised shadow-pop animate-fade-in">
             <div className="flex items-center gap-3 border-b border-line px-4 py-3">
               <IconSearch className="h-4 w-4 text-ink-mute" />
               <input
                 ref={inputRef}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setActive(0)
+                  setQuery(e.target.value)
+                }}
                 onKeyDown={handleKey}
                 placeholder="Search ticker symbol or company name…"
                 className="flex-1 bg-transparent text-[15px] text-ink-bright placeholder:text-ink-faint focus:outline-none"
               />
               {query && (
                 <button
-                  onClick={() => setQuery('')}
+                  onClick={() => {
+                    setActive(0)
+                    setQuery('')
+                  }}
                   className="rounded p-1 text-ink-mute hover:bg-bg-hover hover:text-ink"
                 >
                   <IconClose className="h-4 w-4" />
@@ -164,7 +179,7 @@ export function SearchCommand({ onSelect }: Props) {
               )}
 
               {rows.map((row, i) => {
-                const isActive = i === active
+                const isActive = i === activeIndex
                 const kind = (row as { _kind?: string })._kind
                 return (
                   <button

@@ -28,17 +28,25 @@ type Props = {
 export function TickerHeader({ ticker, quote, isLoading, isPinned, onTogglePin }: Props) {
   const [flash, setFlash] = useState<'up' | 'down' | null>(null)
   const prevPrice = useRef<number | null>(null)
+  const price = quote?.price
 
   useEffect(() => {
-    if (!quote) return
-    if (prevPrice.current !== null && prevPrice.current !== quote.price) {
-      setFlash(quote.price > prevPrice.current ? 'up' : 'down')
-      const t = setTimeout(() => setFlash(null), 800)
-      prevPrice.current = quote.price
-      return () => clearTimeout(t)
+    if (price === undefined) return
+
+    const previousPrice = prevPrice.current
+    prevPrice.current = price
+
+    if (previousPrice !== null && previousPrice !== price) {
+      const nextFlash = price > previousPrice ? 'up' : 'down'
+      const showTimer = window.setTimeout(() => setFlash(nextFlash), 0)
+      const clearTimer = window.setTimeout(() => setFlash(null), 800)
+
+      return () => {
+        window.clearTimeout(showTimer)
+        window.clearTimeout(clearTimer)
+      }
     }
-    prevPrice.current = quote.price
-  }, [quote])
+  }, [price])
 
   const isUp = (quote?.change ?? 0) >= 0
   const tone = changeColor(quote?.change ?? 0)
@@ -118,6 +126,7 @@ export function TickerHeader({ ticker, quote, isLoading, isPinned, onTogglePin }
           </div>
           <div className="flex items-center gap-1.5">
             <button
+              type="button"
               onClick={onTogglePin}
               className={`flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium transition-colors ${
                 isPinned
@@ -132,11 +141,11 @@ export function TickerHeader({ ticker, quote, isLoading, isPinned, onTogglePin }
               )}
               {isPinned ? 'Pinned' : 'Pin'}
             </button>
-            <button className="flex h-8 items-center gap-1.5 rounded-md border border-line bg-bg-elevated/60 px-2.5 text-[12px] font-medium text-ink-mute transition-colors hover:border-line-strong hover:text-ink">
+            <button type="button" className="flex h-8 items-center gap-1.5 rounded-md border border-line bg-bg-elevated/60 px-2.5 text-[12px] font-medium text-ink-mute transition-colors hover:border-line-strong hover:text-ink">
               <IconBell className="h-3.5 w-3.5" />
               Alert
             </button>
-            <button className="flex h-8 items-center gap-1.5 rounded-md border border-line bg-bg-elevated/60 px-2.5 text-[12px] font-medium text-ink-mute transition-colors hover:border-line-strong hover:text-ink">
+            <button type="button" className="flex h-8 items-center gap-1.5 rounded-md border border-line bg-bg-elevated/60 px-2.5 text-[12px] font-medium text-ink-mute transition-colors hover:border-line-strong hover:text-ink">
               <IconShare className="h-3.5 w-3.5" />
               Share
             </button>

@@ -99,6 +99,7 @@ class LocalSentimentScorer(SentimentScorer):
         s = get_settings()
         self._social_model_id = social_model_id or s.sentiment_social_model_id
         self._news_model_id = news_model_id or s.sentiment_news_model_id
+        self._huggingface_api_token = s.huggingface_api_token
         self._pipelines: dict[SourceKind, Any] = {}
         self._locks: dict[SourceKind, Lock] = {"social": Lock(), "news": Lock()}
 
@@ -126,6 +127,7 @@ class LocalSentimentScorer(SentimentScorer):
                 "sentiment-analysis",
                 model=model_id,
                 tokenizer=model_id,
+                token=self._huggingface_api_token,
                 top_k=None,  # return all class scores (replaces deprecated return_all_scores=True)
                 device=-1,   # CPU
             )

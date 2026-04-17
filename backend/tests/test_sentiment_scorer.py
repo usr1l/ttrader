@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from app.models.schemas import SentimentScore
+from app import config as cfg
 from app.sentiment import factory
 from app.sentiment.scorer import LocalSentimentScorer
 
@@ -115,6 +116,36 @@ def test_factory_singleton() -> None:
     a = factory.get_sentiment_scorer()
     b = factory.get_sentiment_scorer()
     assert a is b
+
+
+def test_pipeline_loader_passes_huggingface_token(monkeypatch) -> None:
+    captured: dict[str, Any] = {}
+
+    def _fake_pipeline(*args, **kwargs):
+        captured["kwargs"] = kwargs
+        return _FakePipeline(
+            [
+                {"label": "LABEL_0", "score": 0.1},
+                {"label": "LABEL_1", "score": 0.2},
+                {"label": "LABEL_2", "score": 0.7},
+            ]
+        )
+
+    monkeypatch.setenv("HUGGINGFACE_API_TOKEN", "hf-test-token")
+    cfg.get_settings.cache_clear()
+    import transformers
+    import transformers.pipelines
+
+    monkeypatch.setattr(transformers, "pipeline", _fake_pipeline)
+    monkeypatch.setattr(transformers.pipelines, "pipeline", _fake_pipeline)
+
+    try:
+        s = LocalSentimentScorer()
+        s._get_pipeline("social")
+
+        assert captured["kwargs"]["token"] == "hf-test-token"
+    finally:
+        cfg.get_settings.cache_clear()
 
 
 def test_pipeline_output_can_be_tiebroken_positive_over_negative() -> None:

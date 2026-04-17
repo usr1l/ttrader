@@ -1,4 +1,4 @@
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -50,8 +50,11 @@ async def lifespan(_: FastAPI):
     try:
         yield
     finally:
-        if warmup_task is not None and not warmup_task.done():
-            warmup_task.cancel()
+        if warmup_task is not None:
+            if not warmup_task.done():
+                warmup_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await warmup_task
         stop_scheduler()
         await close_http_client()
 

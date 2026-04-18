@@ -64,6 +64,7 @@ class RedditPublicScraper(Scraper):
         max_ts_seen: float | None = None
         fetched_count = 0
         mention_post_count = 0
+        failed_subreddits = 0
 
         client = self._get_client()
         owns_client = self.http_client is None
@@ -79,6 +80,7 @@ class RedditPublicScraper(Scraper):
                         error=type(exc).__name__,
                         message=str(exc)[:200],
                     )
+                    failed_subreddits += 1
                     continue
 
                 for child in listing:
@@ -108,6 +110,7 @@ class RedditPublicScraper(Scraper):
             new_cursor=new_cursor,
             fetched_count=fetched_count,
             mention_post_count=mention_post_count,
+            cursor_is_complete=failed_subreddits == 0,
         )
 
     @retry_http(max_attempts=3)

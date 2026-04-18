@@ -151,6 +151,7 @@ def test_per_subreddit_failure_does_not_abort_others() -> None:
     # wallstreetbets 500'd (retried 3x inside tenacity, all fail), but stocks succeeded
     tickers = [m.ticker for m in batch.mentions]
     assert tickers == ["META"]
+    assert batch.cursor_is_complete is False
 
 
 def test_retry_on_429_then_success() -> None:

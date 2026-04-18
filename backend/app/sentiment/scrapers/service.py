@@ -182,7 +182,15 @@ def run_reddit_scrape(
 
     inserted, skipped = _insert_batch(db, batch.mentions)
 
-    if batch.new_cursor is not None and inserted + skipped > 0:
+    if not batch.cursor_is_complete:
+        log.warning(
+            "reddit.scrape.cursor_held",
+            reason="partial_fetch",
+            fetched=batch.fetched_count,
+            inserted=inserted,
+            skipped=skipped,
+        )
+    if batch.cursor_is_complete and batch.new_cursor is not None and inserted + skipped > 0:
         # Only advance cursor if we actually processed rows (inserted or dedup'd).
         # Avoids cursor skipping ahead on a pure-fetch with no ticker hits.
         cursor.last_seen_id = batch.new_cursor

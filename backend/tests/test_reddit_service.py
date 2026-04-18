@@ -235,3 +235,28 @@ def test_empty_batch_does_not_advance_cursor() -> None:
     assert cursor is not None
     assert cursor.last_seen_id is None
     assert cursor.last_run_at is not None
+
+
+def test_incomplete_batch_holds_cursor_even_with_inserts() -> None:
+    def _build(cursor):
+        return FetchBatch(
+            mentions=[_mk_mention("p1", "NVDA", 1000.0)],
+            new_cursor="1000",
+            fetched_count=1,
+            mention_post_count=1,
+            cursor_is_complete=False,
+        )
+
+    scraper = _FakeScraper(builder=_build)
+    with database.SessionLocal() as db:
+        result = run_reddit_scrape(db, scraper=scraper)
+
+    assert result.ok is True
+    assert result.inserted == 1
+    assert result.cursor_after is None
+
+    with database.SessionLocal() as db:
+        cursor = db.query(ScraperCursor).filter_by(source="reddit").one()
+        rows = db.query(RawMention).count()
+    assert rows == 1
+    assert cursor.last_seen_id is None

@@ -4,7 +4,9 @@ import {
   CandlestickSeries,
   CrosshairMode,
   HistogramSeries,
+  type IRange,
   LineStyle,
+  type Time,
   createChart,
   type IChartApi,
   type ISeriesApi,
@@ -45,8 +47,8 @@ export function PriceChart({ candles, isLoading, range, onChangeRange }: Props) 
   const volumeSeriesRef = useRef<ISeriesApi<'Histogram'> | null>(null)
   const [mode, setMode] = useState<ChartMode>('area')
   const [hover, setHover] = useState<PriceCandle | null>(null)
-  // Guards the chart → tab sync against the fitContent() pulse that fires
-  // right after new data loads (otherwise zoom would ping-pong with refetches).
+  // Guards the chart -> tab sync against the fitContent() pulse that fires
+  // right after new data loads.
   const suppressSyncRef = useRef(false)
   const onChangeRangeRef = useRef(onChangeRange)
   const rangeKeyRef = useRef(range.key)
@@ -142,13 +144,16 @@ export function PriceChart({ candles, isLoading, range, onChangeRange }: Props) 
     })
     volumeSeriesRef.current = volume
 
-    const handleVisibleRangeChange = (r: { from: UTCTimestamp; to: UTCTimestamp } | null) => {
+    const handleVisibleRangeChange = (r: IRange<Time> | null) => {
       if (!r) return
       if (suppressSyncRef.current) {
         suppressSyncRef.current = false
         return
       }
-      const spanDays = ((r.to as number) - (r.from as number)) / 86400
+      const from = toUnixSeconds(r.from)
+      const to = toUnixSeconds(r.to)
+      if (from === null || to === null || to <= from) return
+      const spanDays = (to - from) / 86400
       const next = pickRangeForSpanDays(spanDays)
       if (next && next.key !== rangeKeyRef.current) {
         onChangeRangeRef.current(next)
@@ -316,23 +321,54 @@ export function PriceChart({ candles, isLoading, range, onChangeRange }: Props) 
   )
 }
 
-const RANGE_DAYS: Record<RangeKey, number> = {
-  '1D': 1,
-  '5D': 5,
-  '1M': 30,
-  '3M': 90,
-  '6M': 180,
-  YTD: 273,
-  '1Y': 365,
-  '5Y': 1825,
+function toUnixSeconds(time: Time): number | null {
+  if (typeof time === 'number') return time
+  if (typeof time === 'string') {
+    const millis = Date.parse(`${time}T00:00:00Z`)
+    return Number.isFinite(millis) ? millis / 1000 : null
+  }
+  if (
+    typeof time === 'object' &&
+    time !== null &&
+    typeof time.year === 'number' &&
+    typeof time.month === 'number' &&
+    typeof time.day === 'number'
+  ) {
+    return Date.UTC(time.year, time.month - 1, time.day) / 1000
+  }
+  return null
 }
 
-function pickRangeForSpanDays(days: number): RangeSpec | null {
+function rangeDaysForKey(key: RangeKey, now: Date = new Date()): number {
+  switch (key) {
+    case '1D':
+      return 1
+    case '5D':
+      return 5
+    case '1M':
+      return 30
+    case '3M':
+      return 90
+    case '6M':
+      return 180
+    case 'YTD': {
+      const startOfYear = Date.UTC(now.getUTCFullYear(), 0, 1)
+      const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+      return Math.max(1, (today - startOfYear) / 86400000 + 1)
+    }
+    case '1Y':
+      return 365
+    case '5Y':
+      return 1825
+  }
+}
+
+function pickRangeForSpanDays(days: number, now: Date = new Date()): RangeSpec | null {
   if (!Number.isFinite(days) || days <= 0) return null
   let best: RangeSpec | null = null
   let bestErr = Infinity
   for (const r of RANGES) {
-    const err = Math.abs(Math.log(RANGE_DAYS[r.key]) - Math.log(days))
+    const err = Math.abs(Math.log(rangeDaysForKey(r.key, now)) - Math.log(days))
     if (err < bestErr) {
       bestErr = err
       best = r
@@ -385,4 +421,3 @@ function ChartModeButton({
     </button>
   )
 }
-

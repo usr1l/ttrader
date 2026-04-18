@@ -30,6 +30,9 @@ huggingface-hub>=0.26
 # Phase 3 — Reddit ingestion
 praw>=7.7
 
+# Phase 5a — Local historical cache (Parquet cold storage)
+pyarrow>=18.0
+
 # dev
 pytest>=8
 pytest-asyncio>=0.23

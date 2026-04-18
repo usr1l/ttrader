@@ -132,6 +132,43 @@ def _sentiment_rollup_long_job() -> None:
     _run_rollup(["7d"])
 
 
+def _options_snapshot_job() -> None:
+    """Nightly per-watchlist-ticker options chain snapshot + unusual detection."""
+    from app.options.snapshotter import run_nightly_snapshot
+
+    db = SessionLocal()
+    try:
+        result = asyncio.run(run_nightly_snapshot(db))
+        log.info(
+            "scheduler.options_snapshot.done",
+            tickers=result.tickers_run,
+            contracts_written=result.contracts_written,
+            flagged=result.flagged_inserted,
+            errors=result.errors,
+        )
+    except Exception as exc:  # pragma: no cover
+        log.warning("scheduler.options_snapshot.exception", error=str(exc))
+    finally:
+        db.close()
+
+
+def _history_compaction_job() -> None:
+    """Nightly SQLite → Parquet roll-out for retention-expired rows."""
+    from app.data.history_cache import compact_all
+
+    db = SessionLocal()
+    try:
+        results = compact_all(db)
+        log.info(
+            "scheduler.compaction.done",
+            results=[{"kind": r.kind, "partitions": r.partitions_written, "rows": r.rows_moved} for r in results],
+        )
+    except Exception as exc:  # pragma: no cover
+        log.warning("scheduler.compaction.exception", error=str(exc))
+    finally:
+        db.close()
+
+
 def start_scheduler() -> None:
     if _scheduler.running:
         return
@@ -194,6 +231,26 @@ def start_scheduler() -> None:
             settings.sentiment_rollup_long_cron, timezone=settings.market_timezone
         ),
         id="sentiment_rollup_long",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+    )
+    _scheduler.add_job(
+        _options_snapshot_job,
+        trigger=CronTrigger.from_crontab(
+            settings.options_snapshot_cron, timezone=settings.market_timezone
+        ),
+        id="options_snapshot",
+        replace_existing=True,
+        max_instances=1,
+        coalesce=True,
+    )
+    _scheduler.add_job(
+        _history_compaction_job,
+        trigger=CronTrigger.from_crontab(
+            settings.options_compaction_cron, timezone=settings.market_timezone
+        ),
+        id="history_compaction",
         replace_existing=True,
         max_instances=1,
         coalesce=True,

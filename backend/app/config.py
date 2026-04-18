@@ -66,6 +66,31 @@ class Settings(BaseSettings):
     sentiment_rollup_medium_cron: str = "*/5 * * * *"
     sentiment_rollup_long_cron: str = "0 * * * *"
 
+    # Phase 5a — Unusual options + local historical cache
+    # Storage
+    history_data_dir: str = "~/.ttrader/history"
+    history_hot_retention_days: int = 30  # SQLite keeps last N days; older → Parquet
+
+    # Nightly schedule
+    options_snapshot_cron: str = "15 18 * * 1-5"  # 6:15pm ET, after close
+    options_compaction_cron: str = "0 3 * * *"  # 3am daily, SQLite→Parquet
+    options_snapshot_universe: str = "watchlist"  # "watchlist" | "sp100" (later)
+
+    # Unusual-ness thresholds (tunable)
+    unusual_vol_oi_ratio: float = 2.0
+    unusual_min_volume: int = 500
+    unusual_iv_z_sigma: float = 2.0
+    unusual_pc_ratio_upper: float = 1.5
+    unusual_pc_ratio_lower: float = 0.5
+    unusual_single_contract_multiple: float = 10.0
+    unusual_iv_baseline_days: int = 30
+
+    @property
+    def history_data_path(self) -> str:
+        """Expanded absolute path for the historical data directory."""
+        import os
+        return os.path.expanduser(self.history_data_dir)
+
     @property
     def reddit_subreddit_list(self) -> list[str]:
         return [s.strip() for s in self.reddit_subreddits.split(",") if s.strip()]

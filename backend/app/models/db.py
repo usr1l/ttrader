@@ -242,3 +242,95 @@ class SentimentRollup(Base):
     top_posts_json: Mapped[dict] = mapped_column(JSON, default=dict)
 
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
+
+
+class OptionsHistory(Base):
+    """Per-contract daily snapshot row.
+
+    Hot layer only — rows older than `HISTORY_HOT_RETENTION_DAYS` are rolled
+    out to Parquet partitions by the nightly compaction job.
+    """
+
+    __tablename__ = "options_history"
+    __table_args__ = (
+        UniqueConstraint(
+            "ticker",
+            "snapshot_date",
+            "contract_symbol",
+            name="uq_options_history_ticker_date_contract",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    snapshot_date: Mapped[datetime] = mapped_column(DateTime, index=True)
+    contract_symbol: Mapped[str] = mapped_column(String(32), index=True)
+    expiration: Mapped[str] = mapped_column(String(16))
+    strike: Mapped[float] = mapped_column(Float)
+    side: Mapped[str] = mapped_column(String(8))  # "call" | "put"
+    bid: Mapped[float | None] = mapped_column(Float, nullable=True)
+    ask: Mapped[float | None] = mapped_column(Float, nullable=True)
+    last_price: Mapped[float | None] = mapped_column(Float, nullable=True)
+    volume: Mapped[int] = mapped_column(Integer, default=0)
+    open_interest: Mapped[int] = mapped_column(Integer, default=0)
+    iv: Mapped[float | None] = mapped_column(Float, nullable=True)
+    in_the_money: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    spot_price: Mapped[float | None] = mapped_column(Float, nullable=True)
+    raw_json: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class UnusualOption(Base):
+    """One row per flagged unusual-options hit.
+
+    Sparse by design — only contracts that trip a heuristic land here.
+    """
+
+    __tablename__ = "unusual_options"
+    __table_args__ = (
+        UniqueConstraint(
+            "ticker",
+            "as_of",
+            "contract_symbol",
+            name="uq_unusual_options_ticker_asof_contract",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    as_of: Mapped[datetime] = mapped_column(DateTime, index=True)
+    contract_symbol: Mapped[str] = mapped_column(String(32))
+    expiration: Mapped[str] = mapped_column(String(16))
+    strike: Mapped[float] = mapped_column(Float)
+    side: Mapped[str] = mapped_column(String(8))  # "call" | "put"
+    volume: Mapped[int] = mapped_column(Integer, default=0)
+    open_interest: Mapped[int] = mapped_column(Integer, default=0)
+    vol_oi_ratio: Mapped[float | None] = mapped_column(Float, nullable=True)
+    iv: Mapped[float | None] = mapped_column(Float, nullable=True)
+    iv_z: Mapped[float | None] = mapped_column(Float, nullable=True)
+    spot_price: Mapped[float | None] = mapped_column(Float, nullable=True)
+    unusual_reasons_json: Mapped[dict] = mapped_column(JSON, default=dict)  # list[str]
+    score: Mapped[float] = mapped_column(Float, default=0.0)
+    raw_json: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class DataCacheCursor(Base):
+    """Per-(ticker, kind) watermark for resumable historical backfills.
+
+    `kind` distinguishes equity OHLCV vs options-chain backfills so the two
+    can progress independently.
+    """
+
+    __tablename__ = "data_cache_cursor"
+    __table_args__ = (
+        UniqueConstraint("ticker", "kind", name="uq_data_cache_cursor_ticker_kind"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    kind: Mapped[str] = mapped_column(String(16), index=True)  # "equity" | "options"
+    earliest_date: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    latest_date: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_run_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_error_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    last_error_message: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    rows_written: Mapped[int] = mapped_column(Integer, default=0)

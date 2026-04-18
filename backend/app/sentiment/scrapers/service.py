@@ -18,8 +18,9 @@ from app.common.logging import get_logger
 from app.common.time import utc_now
 from app.config import get_settings
 from app.models.db import RawMention, ScraperCursor
-from app.sentiment.scrapers.base import FetchBatch, RawMentionInput
+from app.sentiment.scrapers.base import FetchBatch, RawMentionInput, Scraper
 from app.sentiment.scrapers.reddit import RedditScraper
+from app.sentiment.scrapers.reddit_public import RedditPublicScraper
 
 log = get_logger("sentiment.scrapers.service")
 
@@ -40,24 +41,44 @@ class RedditScrapeResult:
         return asdict(self)
 
 
-def build_reddit_scraper() -> RedditScraper | None:
-    """Construct a RedditScraper from settings. Returns None if creds missing."""
-    s = get_settings()
-    if not s.reddit_client_id or not s.reddit_client_secret:
-        return None
-    import praw  # imported here so tests/environments without the dep still load
+def build_reddit_scraper() -> Scraper | None:
+    """Construct the active Reddit scraper from settings.
 
-    reddit = praw.Reddit(
-        client_id=s.reddit_client_id,
-        client_secret=s.reddit_client_secret,
-        user_agent=s.reddit_user_agent,
-        ratelimit_seconds=10,
-        check_for_updates=False,
-    )
-    reddit.read_only = True
-    return RedditScraper(
-        reddit=reddit,
+    Dispatches on `REDDIT_AUTH_MODE`:
+      - "public" (default): no-auth `RedditPublicScraper` against reddit.com/*/new.json
+      - "oauth": PRAW-based `RedditScraper` — requires client_id + client_secret
+
+    Returns None only when OAuth mode is selected but credentials are missing
+    (so the service layer can degrade gracefully). The public path is always
+    constructible since it needs no credentials.
+    """
+    s = get_settings()
+    mode = (s.reddit_auth_mode or "public").lower()
+
+    if mode == "oauth":
+        if not s.reddit_client_id or not s.reddit_client_secret:
+            return None
+        import praw  # imported here so tests/environments without the dep still load
+
+        reddit = praw.Reddit(
+            client_id=s.reddit_client_id,
+            client_secret=s.reddit_client_secret,
+            user_agent=s.reddit_user_agent,
+            ratelimit_seconds=10,
+            check_for_updates=False,
+        )
+        reddit.read_only = True
+        return RedditScraper(
+            reddit=reddit,
+            subreddits=s.reddit_subreddit_list,
+            fetch_limit=s.reddit_fetch_limit,
+            initial_lookback=s.reddit_initial_lookback,
+        )
+
+    # Default: public, no-auth path
+    return RedditPublicScraper(
         subreddits=s.reddit_subreddit_list,
+        user_agent=s.reddit_user_agent,
         fetch_limit=s.reddit_fetch_limit,
         initial_lookback=s.reddit_initial_lookback,
     )
@@ -105,7 +126,7 @@ def _insert_batch(db: Session, mentions: list[RawMentionInput]) -> tuple[int, in
 
 def run_reddit_scrape(
     db: Session,
-    scraper: RedditScraper | None = None,
+    scraper: Scraper | None = None,
 ) -> RedditScrapeResult:
     """Execute one ingestion pass and persist results.
 

@@ -31,6 +31,11 @@ def _isolated_db_and_settings(monkeypatch, tmp_path) -> Iterator[None]:
     for k in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.delenv("OLLAMA_BASE_URL", raising=False)
+    # Default tests to oauth mode so a test that forgets to mock httpx doesn't
+    # accidentally call real Reddit. Public-path tests inject their own client.
+    monkeypatch.setenv("REDDIT_AUTH_MODE", "oauth")
+    monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
+    monkeypatch.delenv("REDDIT_CLIENT_SECRET", raising=False)
 
     # Isolate settings from the committed backend/.env (which may hold real
     # provider keys in a dev environment). Point env_file at a nonexistent

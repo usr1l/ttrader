@@ -25,3 +25,8 @@ build/
 
 # Phase 1
 .cache/
+
+# SQLite WAL sidecars
+*.db-wal
+*.db-shm
+*.db-journal

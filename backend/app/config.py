@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     huggingface_api_token: str | None = None
 
     # Phase 3 — Reddit ingestion
+    # auth_mode: "public" uses reddit.com/r/X/new.json (no auth, ~60 req/min),
+    #           "oauth" uses PRAW with client_id/secret (100 req/min).
+    reddit_auth_mode: str = "public"
     reddit_client_id: str | None = None
     reddit_client_secret: str | None = None
     reddit_user_agent: str = "ttrader/0.1 by ttrader-dev"

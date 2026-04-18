@@ -107,6 +107,14 @@ async def escalate(text: str, ticker: str, *, caller: str = "sentiment.pipeline"
     except (LLMProviderError, NoLLMProviderConfigured) as exc:
         log.debug("escalation.provider_error", error=type(exc).__name__, ticker=ticker)
         return EscalationOutcome(False, False, False, True, None)
+    except Exception as exc:  # ANY other fault (DB lock, network, JSON) → fallback
+        log.warning(
+            "escalation.unexpected_error",
+            error=type(exc).__name__,
+            message=str(exc)[:200],
+            ticker=ticker,
+        )
+        return EscalationOutcome(False, False, False, True, None)
 
     parsed = _parse_llm_output(response.text)
     if parsed is None:

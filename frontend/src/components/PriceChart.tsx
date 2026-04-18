@@ -11,6 +11,7 @@ import {
   type UTCTimestamp,
 } from 'lightweight-charts'
 import type { PriceCandle, RangeKey, RangeSpec } from '../types'
+import { RANGES } from '../lib/ranges'
 import { TimeframeTabs } from './TimeframeTabs'
 import { IconActivity, IconCandle } from './icons'
 import { formatNumber } from '../lib/format'
@@ -44,6 +45,17 @@ export function PriceChart({ candles, isLoading, range, onChangeRange }: Props) 
   const volumeSeriesRef = useRef<ISeriesApi<'Histogram'> | null>(null)
   const [mode, setMode] = useState<ChartMode>('area')
   const [hover, setHover] = useState<PriceCandle | null>(null)
+  // Guards the chart → tab sync against the fitContent() pulse that fires
+  // right after new data loads (otherwise zoom would ping-pong with refetches).
+  const suppressSyncRef = useRef(false)
+  const onChangeRangeRef = useRef(onChangeRange)
+  const rangeKeyRef = useRef(range.key)
+  useEffect(() => {
+    onChangeRangeRef.current = onChangeRange
+  }, [onChangeRange])
+  useEffect(() => {
+    rangeKeyRef.current = range.key
+  }, [range.key])
 
   // Build series data
   const { candleData, areaData, volumeData, last } = useMemo(() => {
@@ -130,7 +142,22 @@ export function PriceChart({ candles, isLoading, range, onChangeRange }: Props) 
     })
     volumeSeriesRef.current = volume
 
+    const handleVisibleRangeChange = (r: { from: UTCTimestamp; to: UTCTimestamp } | null) => {
+      if (!r) return
+      if (suppressSyncRef.current) {
+        suppressSyncRef.current = false
+        return
+      }
+      const spanDays = ((r.to as number) - (r.from as number)) / 86400
+      const next = pickRangeForSpanDays(spanDays)
+      if (next && next.key !== rangeKeyRef.current) {
+        onChangeRangeRef.current(next)
+      }
+    }
+    chart.timeScale().subscribeVisibleTimeRangeChange(handleVisibleRangeChange)
+
     return () => {
+      chart.timeScale().unsubscribeVisibleTimeRangeChange(handleVisibleRangeChange)
       chart.remove()
       chartRef.current = null
       priceSeriesRef.current = null
@@ -186,6 +213,7 @@ export function PriceChart({ candles, isLoading, range, onChangeRange }: Props) 
       ;(priceSeries as ISeriesApi<'Area'>).setData(areaData)
     }
     volumeSeries.setData(volumeData)
+    suppressSyncRef.current = true
     chart.timeScale().fitContent()
   }, [mode, candleData, areaData, volumeData])
 
@@ -286,6 +314,31 @@ export function PriceChart({ candles, isLoading, range, onChangeRange }: Props) 
       </div>
     </div>
   )
+}
+
+const RANGE_DAYS: Record<RangeKey, number> = {
+  '1D': 1,
+  '5D': 5,
+  '1M': 30,
+  '3M': 90,
+  '6M': 180,
+  YTD: 273,
+  '1Y': 365,
+  '5Y': 1825,
+}
+
+function pickRangeForSpanDays(days: number): RangeSpec | null {
+  if (!Number.isFinite(days) || days <= 0) return null
+  let best: RangeSpec | null = null
+  let bestErr = Infinity
+  for (const r of RANGES) {
+    const err = Math.abs(Math.log(RANGE_DAYS[r.key]) - Math.log(days))
+    if (err < bestErr) {
+      bestErr = err
+      best = r
+    }
+  }
+  return best
 }
 
 function Stat({

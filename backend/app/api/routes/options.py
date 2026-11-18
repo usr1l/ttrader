@@ -2,20 +2,45 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta
-from typing import Any
+from json import JSONDecodeError
+from typing import Annotated, Any
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
+from pydantic import BaseModel, Field, ValidationError, field_validator
 from sqlalchemy import and_, desc, func
 
 from app import database
 from app.common.time import utc_now
 from app.config import get_settings
 from app.data.factory import get_data_provider
+from app.market_structure.parsers import symbol
+from app.options.counts import count_fields
+from app.options.activity import OptionsActivity, options_activity
 from app.data.history_cache import read_options_history
 from app.models.db import UnusualOption
 from app.models.schemas import OptionsChain
+from app.training.polygon import polygon_status
 
 router = APIRouter()
+
+TickerSymbol = Annotated[str, Field(min_length=1, max_length=16, strict=True)]
+
+
+class BackfillRunRequest(BaseModel):
+    tickers: list[TickerSymbol] = Field(min_length=1, max_length=100)
+    years: int = Field(default=1, ge=1, le=10, strict=True)
+    options: bool = Field(default=False, strict=True)
+
+    @field_validator("tickers")
+    @classmethod
+    def normalize_tickers(cls, value: list[str]) -> list[str]:
+        tickers: list[str] = []
+        for raw in value:
+            ticker = raw.strip().upper()
+            if not ticker:
+                raise ValueError("tickers must contain non-empty strings")
+            tickers.append(ticker)
+        return tickers
 
 
 def _require_debug() -> None:
@@ -23,7 +48,41 @@ def _require_debug() -> None:
         raise HTTPException(status_code=404)
 
 
+def _validation_detail(exc: ValidationError) -> list[dict[str, str]]:
+    return [
+        {
+            "field": ".".join(str(part) for part in err["loc"]),
+            "message": str(err["msg"]),
+        }
+        for err in exc.errors()
+    ]
+
+
+async def _read_backfill_request(request: Request) -> BackfillRunRequest:
+    try:
+        raw = await request.json()
+    except JSONDecodeError:
+        raise HTTPException(status_code=400, detail="invalid JSON body")
+
+    try:
+        return BackfillRunRequest.model_validate(raw)
+    except ValidationError as exc:
+        raise HTTPException(status_code=400, detail=_validation_detail(exc))
+
+
 # ---------- Live chain passthroughs (unchanged from earlier phases) ----------
+
+
+@router.get("/{ticker}/activity", response_model=OptionsActivity)
+async def get_activity(ticker: str, expiration: str | None = None) -> OptionsActivity:
+    try:
+        ticker = symbol(ticker)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    try:
+        return await options_activity(ticker, expiration)
+    except Exception as exc:
+        raise HTTPException(502, "Options snapshot is unavailable from the data provider") from exc
 
 
 @router.get("/{ticker}/expirations", response_model=list[str])
@@ -47,6 +106,7 @@ def _unusual_row_to_dict(row: UnusualOption) -> dict[str, Any]:
     reasons = []
     if isinstance(row.unusual_reasons_json, dict):
         reasons = list(row.unusual_reasons_json.get("reasons", []))
+    counts = count_fields(row.volume, row.open_interest, row.legacy_counts)
     return {
         "ticker": row.ticker,
         "as_of": row.as_of.isoformat(),
@@ -54,9 +114,8 @@ def _unusual_row_to_dict(row: UnusualOption) -> dict[str, Any]:
         "expiration": row.expiration,
         "strike": row.strike,
         "side": row.side,
-        "volume": row.volume,
-        "open_interest": row.open_interest,
-        "vol_oi_ratio": row.vol_oi_ratio,
+        **counts,
+        "vol_oi_ratio": row.vol_oi_ratio if counts["volume"] is not None and counts["open_interest"] else None,
         "iv": row.iv,
         "iv_z": row.iv_z,
         "spot_price": row.spot_price,
@@ -141,13 +200,13 @@ async def get_options_history(
     with database.SessionLocal() as db:
         result = read_options_history(db, ticker, start_dt, end_dt)
 
-    rows = result.df.head(limit).to_dict(orient="records") if not result.df.empty else []
-    # Coerce datetimes to iso strings for JSON
+    records = result.df.head(limit)
+    # Normalize Arrow/pandas nulls for JSON, including other partial quote fields.
+    rows = records.astype(object).where(records.notna(), None).to_dict(orient="records")
     for row in rows:
-        for key in ("snapshot_date",):
-            val = row.get(key)
-            if hasattr(val, "isoformat"):
-                row[key] = val.isoformat()
+        row.update(count_fields(row["volume"], row["open_interest"], row.pop("legacy_counts")))
+        row.pop("raw_json", None)
+        row["snapshot_date"] = row["snapshot_date"].isoformat()
 
     return {
         "ticker": ticker.upper(),
@@ -158,6 +217,11 @@ async def get_options_history(
         "rows_returned": len(rows),
         "rows": rows,
     }
+
+
+@router.get("/provider/status")
+async def get_options_provider_status() -> dict[str, Any]:
+    return polygon_status().to_dict()
 
 
 # ---------- Dev-only ----------
@@ -187,4 +251,41 @@ async def trigger_compaction() -> dict[str, Any]:
             {"kind": r.kind, "partitions_written": r.partitions_written, "rows_moved": r.rows_moved}
             for r in results
         ]
+    }
+
+
+@router.post("/backfill/run")
+async def trigger_backfill(request: Request) -> dict[str, Any]:
+    """Backfill equity OHLCV (and optionally today's options snapshot) for tickers.
+
+    Body: { tickers: [string], years?: int (default 1), options?: bool }
+    Dev-only. Runs synchronously, typically 1-3s per ticker.
+    """
+    _require_debug()
+    body = await _read_backfill_request(request)
+    from app.cli.backfill import _backfill_equity, _backfill_options_today
+
+    per: list[dict[str, Any]] = []
+    total_equity = 0
+    total_options = 0
+    for t in body.tickers:
+        equity_rows, err = await _backfill_equity(t, body.years)
+        total_equity += equity_rows
+        entry: dict[str, Any] = {
+            "ticker": t,
+            "equity_inserted": equity_rows,
+            "equity_error": err,
+        }
+        if body.options:
+            opt_rows, opt_err = await _backfill_options_today(t)
+            entry["options_inserted"] = opt_rows
+            entry["options_error"] = opt_err
+            total_options += opt_rows
+        per.append(entry)
+
+    return {
+        "tickers_run": len(body.tickers),
+        "equity_rows_total": total_equity,
+        "options_rows_total": total_options,
+        "per_ticker": per,
     }

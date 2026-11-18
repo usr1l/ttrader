@@ -100,8 +100,8 @@ def _chain_to_rows(
                     "bid": c.bid,
                     "ask": c.ask,
                     "last_price": c.last_price,
-                    "volume": int(c.volume or 0),
-                    "open_interest": int(c.open_interest or 0),
+                    "volume": c.volume,
+                    "open_interest": c.open_interest,
                     "iv": c.implied_volatility,
                     "in_the_money": c.in_the_money,
                     "spot_price": spot_price,
@@ -126,9 +126,9 @@ def _persist_options_history(db: Session, rows: list[dict[str, Any]]) -> int:
     return inserted
 
 
-def _avg_volume_lookup(db: Session, ticker: str, days: int = 30) -> dict[str, float]:
+def _avg_volume_lookup(db: Session, ticker: str, as_of: datetime, days: int = 30) -> dict[str, float]:
     """30-day average volume per contract_symbol for the large-print trigger."""
-    cutoff = utc_now() - timedelta(days=days)
+    cutoff = as_of - timedelta(days=days)
     rows = (
         db.query(
             OptionsHistory.contract_symbol,
@@ -138,12 +138,15 @@ def _avg_volume_lookup(db: Session, ticker: str, days: int = 30) -> dict[str, fl
             and_(
                 OptionsHistory.ticker == ticker.upper(),
                 OptionsHistory.snapshot_date >= cutoff,
+                OptionsHistory.snapshot_date < as_of,
+                OptionsHistory.volume.is_not(None),
+                ~((OptionsHistory.legacy_counts.is_(True)) & (OptionsHistory.volume == 0)),
             )
         )
         .group_by(OptionsHistory.contract_symbol)
         .all()
     )
-    return {r.contract_symbol: float(r.avg_vol or 0.0) for r in rows}
+    return {r.contract_symbol: float(r.avg_vol) for r in rows}
 
 
 def _persist_unusual_hits(
@@ -167,8 +170,8 @@ def _persist_unusual_hits(
                         expiration=str(r.get("expiration", "")),
                         strike=float(r.get("strike", 0) or 0),
                         side=str(r.get("side", "")),
-                        volume=int(r.get("volume") or 0),
-                        open_interest=int(r.get("open_interest") or 0),
+                        volume=int(r["volume"]) if pd.notna(r.get("volume")) else None,
+                        open_interest=int(r["open_interest"]) if pd.notna(r.get("open_interest")) else None,
                         vol_oi_ratio=float(r["vol_oi_ratio"]) if pd.notna(r.get("vol_oi_ratio")) else None,
                         iv=float(r["iv"]) if pd.notna(r.get("iv")) else None,
                         iv_z=float(r["iv_z"]) if pd.notna(r.get("iv_z")) else None,
@@ -208,10 +211,12 @@ async def _snapshot_one_ticker(db: Session, ticker: str) -> TickerSnapshotResult
         )
 
     rows: list[dict[str, Any]] = []
+    incomplete: list[str] = []
     for exp in expirations:
         try:
             chain = await provider.get_options_chain(ticker, expiration=exp)
         except Exception as exc:
+            incomplete.append(exp)
             log.warning(
                 "snapshotter.chain.failed",
                 ticker=ticker,
@@ -220,23 +225,26 @@ async def _snapshot_one_ticker(db: Session, ticker: str) -> TickerSnapshotResult
                 message=str(exc)[:200],
             )
             continue
+        if not chain.calls or not chain.puts:
+            incomplete.append(exp)
         rows.extend(_chain_to_rows(chain, spot_price=spot, snapshot_date=snapshot_date))
 
+    coverage_error = "incomplete expirations: " + ", ".join(incomplete) if incomplete else None
     if not rows:
         return TickerSnapshotResult(
             ticker=ticker,
             contracts_written=0,
             flagged_inserted=0,
-            error="no_contracts",
+            error=coverage_error or "no_contracts",
         )
 
     written = _persist_options_history(db, rows)
 
     # Detection — needs baseline + avg-vol lookups
     baseline = compute_iv_baseline(db, ticker, as_of=snapshot_date)
-    avg_vol = _avg_volume_lookup(db, ticker)
-    df = pd.DataFrame(rows)
-    result = detect(df, iv_baseline=baseline, avg_volume_by_contract=avg_vol)
+    avg_vol = _avg_volume_lookup(db, ticker, snapshot_date)
+    df = pd.DataFrame(rows, dtype=object)
+    result = detect(df, iv_baseline=baseline, avg_volume_by_contract=avg_vol, complete_chain=not incomplete)
     flagged_inserted = _persist_unusual_hits(db, ticker, snapshot_date, result.flagged)
 
     log.info(
@@ -253,6 +261,7 @@ async def _snapshot_one_ticker(db: Session, ticker: str) -> TickerSnapshotResult
         ticker=ticker,
         contracts_written=written,
         flagged_inserted=flagged_inserted,
+        error=coverage_error,
     )
 
 

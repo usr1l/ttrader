@@ -11,20 +11,12 @@ export function StatsGrid({ quote, candles }: Props) {
   const stats = useMemo(() => computeStats(quote, candles), [quote, candles])
 
   return (
-    <div className="rounded-lg border border-line bg-bg-raised/60">
-      <div className="flex items-center justify-between border-b border-line px-3 py-2">
-        <h3 className="text-[11.5px] font-semibold uppercase tracking-wider text-ink">
-          Key stats
-        </h3>
-        <span className="text-[10px] font-medium uppercase tracking-wider text-ink-faint">
-          Session
-        </span>
-      </div>
-      <dl className="grid grid-cols-2 divide-x divide-y divide-line">
+    <>
+      <dl className="grid grid-cols-3 divide-x divide-y divide-line sm:grid-cols-4 lg:grid-cols-5">
         {stats.map((s) => (
           <div
             key={s.label}
-            className="flex flex-col justify-between gap-0.5 px-3 py-2.5 first:border-t-0"
+            className="flex flex-col justify-between gap-0.5 px-2.5 py-1.5 first:border-t-0"
           >
             <dt className="text-[10.5px] uppercase tracking-wider text-ink-faint">
               {s.label}
@@ -39,7 +31,7 @@ export function StatsGrid({ quote, candles }: Props) {
           </div>
         ))}
       </dl>
-    </div>
+    </>
   )
 }
 
@@ -67,15 +59,24 @@ function computeStats(
   )
 
   const today = sorted[sorted.length - 1]
-  const dayHigh = Math.max(...sorted.map((c) => c.high))
-  const dayLow = Math.min(...sorted.map((c) => c.low))
-  const high52 = dayHigh // Best we have given history window
-  const low52 = dayLow
-  const totalVol = sorted.reduce((sum, c) => sum + (c.volume ?? 0), 0)
-  const avgVol = sorted.length > 0 ? totalVol / sorted.length : 0
+  const dayHigh = today?.high ?? 0
+  const dayLow = today?.low ?? 0
+  const latestTime = today ? new Date(today.timestamp).getTime() : 0
+  const yearAgo = latestTime - 365 * 24 * 60 * 60 * 1000
+  const trailingYear = sorted.filter(
+    (c) => new Date(c.timestamp).getTime() >= yearAgo,
+  )
+  const high52 = trailingYear.length
+    ? Math.max(...trailingYear.map((c) => c.high))
+    : dayHigh
+  const low52 = trailingYear.length
+    ? Math.min(...trailingYear.map((c) => c.low))
+    : dayLow
+  const totalVol = trailingYear.reduce((sum, c) => sum + (c.volume ?? 0), 0)
+  const avgVol = trailingYear.length > 0 ? totalVol / trailingYear.length : 0
   const vwap =
-    sorted.length > 0
-      ? sorted.reduce(
+    trailingYear.length > 0
+      ? trailingYear.reduce(
           (sum, c) => sum + ((c.high + c.low + c.close) / 3) * c.volume,
           0,
         ) / Math.max(totalVol, 1)

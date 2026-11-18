@@ -7,6 +7,7 @@ pandas
 numpy
 ta
 yfinance
+scikit-learn>=1.5
 python-dateutil
 
 # Phase 1 — LLM facade + foundations
@@ -32,6 +33,7 @@ praw>=7.7
 
 # Phase 5a — Local historical cache (Parquet cold storage)
 pyarrow>=18.0
+filelock>=3.16
 
 # dev
 pytest>=8

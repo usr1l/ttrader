@@ -108,3 +108,98 @@ def test_hot_row_counts(_cache_dir) -> None:
     with database.SessionLocal() as db:
         counts = history_cache.hot_row_counts(db)
     assert set(counts.keys()) == {"equity_ohlcv", "options_chain"}
+
+
+def test_corrupt_partition_aborts_before_cleanup(_cache_dir: Path):
+    day = datetime(2024, 1, 5)
+    path = history_cache._partition_path("equity_ohlcv", "TEST", 2024, 1)
+    damaged = b"recoverable evidence"
+    path.write_bytes(damaged)
+    with database.SessionLocal() as db:
+        history_cache.write_equity_ohlcv_hot(db, "TEST", [_candle(day)])
+        with pytest.raises(history_cache.pa.ArrowInvalid):
+            history_cache.compact_equity_ohlcv(db, cutoff=day + timedelta(days=1))
+        assert db.query(PriceHistory).count() == 1
+    assert path.read_bytes() == damaged
+
+
+def test_bad_staged_output_does_not_replace_original(_cache_dir: Path, monkeypatch):
+    day = datetime(2024, 1, 5)
+    path = history_cache._partition_path("equity_ohlcv", "TEST", 2024, 1)
+    frame = pd.DataFrame([dict(_candle(day), ticker="TEST", timeframe="1d")])
+    history_cache._write_partition(path, frame)
+    original = path.read_bytes()
+    write = history_cache.pq.write_table
+
+    # A readable file with the wrong data must also fail verification.
+    monkeypatch.setattr(history_cache.pq, "write_table",
+                        lambda table, where, **kw: write(table.slice(0, 0), where, **kw))
+    with pytest.raises(ValueError, match="verification"):
+        history_cache._write_partition(path, frame)
+    assert path.read_bytes() == original
+
+
+def test_compaction_retries_after_publication_without_duplicate_rows(_cache_dir, monkeypatch):
+    day = datetime(2024, 1, 5)
+    cutoff = day + timedelta(days=1)
+    publish = history_cache._publish_partition
+
+    def interrupted(path, frame):
+        publish(path, frame)
+        raise RuntimeError("power interrupted after publication")
+
+    with database.SessionLocal() as db:
+        history_cache.write_equity_ohlcv_hot(db, "TEST", [_candle(day)])
+        with monkeypatch.context() as m:
+            m.setattr(history_cache, "_publish_partition", interrupted)
+            with pytest.raises(RuntimeError, match="interrupted"):
+                history_cache.compact_equity_ohlcv(db, cutoff=cutoff)
+    with database.SessionLocal() as db:
+        before = history_cache.read_equity_ohlcv(db, "TEST", day, cutoff)
+        assert (before.rows_hot, before.rows_cold, len(before.df)) == (1, 1, 1)
+        assert history_cache.compact_equity_ohlcv(db, cutoff=cutoff).rows_moved == 1
+        after = history_cache.read_equity_ohlcv(db, "TEST", day, cutoff)
+        assert (after.rows_hot, after.rows_cold, len(after.df)) == (0, 1, 1)
+
+
+def test_compaction_leaves_changed_and_new_rows_hot(_cache_dir, monkeypatch):
+    day = datetime(2024, 1, 5)
+    tomorrow = day + timedelta(days=1)
+    cutoff = tomorrow + timedelta(days=1)
+    publish = history_cache._publish_partition
+
+    def writer_race(path, frame):
+        publish(path, frame)
+        with database.SessionLocal() as writer:
+            writer.query(PriceHistory).one().close = 100.5
+            history_cache.write_equity_ohlcv_hot(writer, "TEST", [_candle(tomorrow)])
+
+    with database.SessionLocal() as db:
+        history_cache.write_equity_ohlcv_hot(db, "TEST", [_candle(day)])
+        with monkeypatch.context() as m:
+            m.setattr(history_cache, "_publish_partition", writer_race)
+            assert history_cache.compact_equity_ohlcv(db, cutoff=cutoff).rows_moved == 0
+        after_race = history_cache.read_equity_ohlcv(db, "TEST", day, cutoff)
+        assert (after_race.rows_hot, after_race.rows_cold) == (2, 1)
+        assert list(after_race.df.close) == [100.5, 100.0]
+        assert history_cache.compact_equity_ohlcv(db, cutoff=cutoff).rows_moved == 2
+        final = history_cache.read_equity_ohlcv(db, "TEST", day, cutoff)
+        assert list(final.df.close) == [100.5, 100.0]
+
+
+def test_conflicting_partition_writers_preserve_both_batches(_cache_dir):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    path = history_cache._partition_path("equity_ohlcv", "TEST", 2024, 1)
+    simultaneous = Barrier(2)
+
+    def append(day):
+        frame = pd.DataFrame([dict(_candle(datetime(2024, 1, day)), timeframe="1d")])
+        simultaneous.wait(timeout=10)
+        history_cache._write_partition(path, frame)
+
+    with ThreadPoolExecutor(2) as workers:
+        list(workers.map(append, [3, 4]))
+    archived = history_cache.pq.read_table(path)
+    assert sorted(ts.day for ts in archived["timestamp"].to_pylist()) == [3, 4]

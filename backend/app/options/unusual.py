@@ -45,6 +45,7 @@ def detect(
     *,
     iv_baseline: IVBaseline | None = None,
     avg_volume_by_contract: dict[str, float] | None = None,
+    complete_chain: bool = True,
 ) -> DetectionResult:
     """Flag unusual contracts.
 
@@ -66,20 +67,17 @@ def detect(
 
     df = contracts.copy()
 
-    # --- vol/OI ratio (always computable) ---
-    df["vol_oi_ratio"] = df.apply(
-        lambda r: (
-            float(r["volume"]) / float(r["open_interest"])
-            if r.get("open_interest") and r.get("volume") is not None and r["open_interest"] > 0
-            else None
-        ),
-        axis=1,
-    )
-
+    legacy = df.get("legacy_counts", pd.Series(False, index=df.index))
+    for field in ("volume", "open_interest"):
+        counts = df[field].astype("Int64")
+        df[field] = counts.mask(legacy & counts.eq(0))
+    volume = df["volume"]
+    oi = df["open_interest"]
+    df["vol_oi_ratio"] = volume / oi.where(oi > 0)
     sweep_hit = (
-        (df["vol_oi_ratio"].fillna(0) > settings.unusual_vol_oi_ratio)
-        & (df["volume"].fillna(0) > settings.unusual_min_volume)
-    )
+        (df["vol_oi_ratio"] > settings.unusual_vol_oi_ratio)
+        & (volume > settings.unusual_min_volume)
+    ).fillna(False)
 
     # --- IV z-score (gated on baseline) ---
     iv_hit = pd.Series(False, index=df.index)
@@ -98,9 +96,11 @@ def detect(
 
     # --- put/call volume skew (one value per ticker) ---
     pc_hit = pd.Series(False, index=df.index)
-    for ticker, sub in df.groupby("ticker"):
-        call_vol = float(sub[sub["side"] == "call"]["volume"].fillna(0).sum())
-        put_vol = float(sub[sub["side"] == "put"]["volume"].fillna(0).sum())
+    for _, sub in df.groupby("ticker"):
+        if not complete_chain or sub["volume"].isna().any() or set(sub["side"]) != {"call", "put"}:
+            continue
+        call_vol = float(sub[sub["side"] == "call"]["volume"].sum())
+        put_vol = float(sub[sub["side"] == "put"]["volume"].sum())
         if call_vol <= 0:
             continue
         pc = put_vol / call_vol
@@ -115,9 +115,9 @@ def detect(
     if avg_volume_by_contract:
         def _is_large(r: pd.Series) -> bool:
             avg = avg_volume_by_contract.get(str(r.get("contract_symbol", "")), 0.0)
-            if avg <= 0:
+            if avg <= 0 or pd.isna(r["volume"]):
                 return False
-            return float(r["volume"] or 0) > settings.unusual_single_contract_multiple * avg
+            return float(r["volume"]) > settings.unusual_single_contract_multiple * avg
         large_hit = df.apply(_is_large, axis=1)
 
     # --- compose reasons + score ---

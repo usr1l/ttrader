@@ -161,6 +161,7 @@ class PriceCandle(BaseModel):
 
 class Quote(BaseModel):
     ticker: str
+    exchange: str | None = None
     price: float
     previous_close: float
     change: float
@@ -176,6 +177,20 @@ class TickerInfo(BaseModel):
     currency: str = "USD"
 
 
+class SecurityIdentifiers(BaseModel):
+    ticker: str
+    name: str | None = None
+    exchange: str | None = None
+    currency: str | None = None
+    country: str | None = None
+    sector: str | None = None
+    security_type: str | None = None
+    cik: str | None = None
+    isin: str | None = None
+    figi: str | None = None
+    sources: list[str] = Field(default_factory=list)
+
+
 class OptionContract(BaseModel):
     contract_symbol: str
     strike: float
@@ -186,6 +201,7 @@ class OptionContract(BaseModel):
     open_interest: int | None = None
     implied_volatility: float | None = None
     in_the_money: bool | None = None
+    last_trade_at: datetime | None = None
 
 
 class OptionsChain(BaseModel):
@@ -330,3 +346,94 @@ class ScanResultRead(BaseModel):
     signals_generated: int
 
     model_config = {"from_attributes": True}
+
+
+TrainingRunStatus = Literal["queued", "running", "completed", "failed", "blocked"]
+ForecastLineStyle = Literal["solid", "dashed", "dotted"]
+
+
+class ProviderStatusRead(BaseModel):
+    provider: str
+    configured: bool
+    options_history_available: bool
+    entitlement_status: Literal["available", "missing_key", "disabled", "unknown", "error"] = "unknown"
+    messages: list[str] = Field(default_factory=list)
+
+
+class TrainingRunCreate(BaseModel):
+    ticker: str = Field(min_length=1, max_length=16)
+    years: int = Field(default=2, ge=1, le=10)
+    include_options: bool = True
+    publish: bool = True
+
+    @field_validator("ticker")
+    @classmethod
+    def normalize_training_ticker(cls, value: str) -> str:
+        return value.strip().upper()
+
+
+class TrainingRunRead(BaseModel):
+    id: int
+    ticker: str
+    status: TrainingRunStatus
+    years: int
+    provider: str
+    started_at: datetime | None
+    finished_at: datetime | None
+    missing_data: list[str] = Field(default_factory=list)
+    metrics: dict[str, Any] = Field(default_factory=dict)
+    selected_model_id: int | None = None
+    error_message: str | None = None
+    provider_status: ProviderStatusRead | None = None
+    created_at: datetime
+    updated_at: datetime
+
+
+class ForecastLine(BaseModel):
+    key: str
+    label: str
+    price: float
+    color: str
+    style: ForecastLineStyle = "solid"
+    description: str = ""
+
+
+class ForecastTradeSetup(BaseModel):
+    direction: Direction
+    entry_price: float
+    buy_zone_low: float
+    buy_zone_high: float
+    target_price: float
+    stop_loss: float
+    exit_price: float
+    reward_risk: float
+    confidence: float = Field(ge=0.0, le=1.0)
+    position_size_note: str
+
+
+class ForecastFactor(BaseModel):
+    name: str
+    value: float
+    score: float = Field(ge=-1.0, le=1.0)
+    direction: Direction
+    description: str
+
+
+class ForecastModelStatus(BaseModel):
+    status: Literal["ready", "no_model", "blocked", "stale", "error"]
+    model_id: int | None = None
+    ticker: str
+    trained_at: datetime | None = None
+    provider: str | None = None
+    metrics: dict[str, Any] = Field(default_factory=dict)
+    missing_data: list[str] = Field(default_factory=list)
+    message: str = ""
+
+
+class StockForecastResponse(BaseModel):
+    ticker: str
+    as_of: datetime
+    model_status: ForecastModelStatus
+    lines: list[ForecastLine] = Field(default_factory=list)
+    trade_setup: ForecastTradeSetup | None = None
+    factors: list[ForecastFactor] = Field(default_factory=list)

@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# TTrader Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend is a React, TypeScript, Vite, Tailwind, React Query, Axios, and TradingView Lightweight Charts app for the local TTrader workspace.
 
-Currently, two official plugins are available:
+## Current Surface
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `src/App.tsx` opens Research and remembers the last selected ticker. Trading mounts the existing quote, signal, forecast and training panels.
+- `src/components/SearchCommand.tsx` handles ticker search, recent tickers, and trending shortcuts.
+- `src/components/TickerHeader.tsx` shows the active ticker, quote, pin state, and quote metadata.
+- `src/components/PriceChart.tsx` renders price, volume and optional synchronized RSI and MACD panes. Clicking a bar or using the arrow keys selects its original OHLCV in either chart style.
+- `src/components/SignalsList.tsx` shows recent stored signals for the selected ticker.
+- `src/components/WatchlistRail.tsx` shows local pinned tickers.
+- `src/components/DevPanel.tsx` exposes debug-only backfill, snapshot, compaction, Reddit scrape, sentiment scoring, rollup, and unusual options tools.
+- `src/hooks/useTickerData.ts` contains the React Query quote, history, signal, and search hooks.
+- `src/lib/api.ts` contains the frontend API client.
+- `src/components/research/` contains GME/SPY context, FINRA short activity, SEC fails/import/event analysis, and options snapshots.
+- `src/components/ResizableSplit.tsx` provides persisted chart/research and Decision-panel sizes. Drag the dividers or use arrow keys; double-click or Enter resets.
+- `src/lib/researchApi.ts` and `src/hooks/useResearch.ts` connect research and extended-hours data.
 
-## React Compiler
+Research starts with GME on first use. Use **Track security** to add a ticker to the server-side tracked list. Tracking and watchlist pins are independent. Unattended enrollment backfill is pending.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Select a bar, choose **Add observation**, and save the note with any source URLs or files. **Add dated event** also accepts a calendar date or a timestamp with a UTC offset. Reopening an entry restores its chart selection, shows its saved inputs and compares available corrections. **Range and data cutoff** restricts candles, factors, timeline entries and public market reports. A cutoff before the first verified collection can produce an empty result.
 
-## Expanding the ESLint configuration
+## Development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+source ~/.nvm/nvm.sh
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The configured Vite dev URL is `http://localhost:3000`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Checks
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+source ~/.nvm/nvm.sh
+npm run build
+npm run lint
+node --experimental-strip-types --test tests/research.test.ts tests/research-cutoff.test.mjs
+npm run test:journal
 ```
+
+The browser test starts a fixture provider and a disposable backend on loopback. It requires the backend virtual environment and Playwright Chromium, or a Chrome executable supplied through `CHROME_BIN`.

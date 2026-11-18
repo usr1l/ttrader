@@ -1,1 +1,4 @@
 """Database and API schemas."""
+
+from app.models import market_structure as _market_structure  # noqa: F401
+from app.models import journal as _journal  # noqa: F401

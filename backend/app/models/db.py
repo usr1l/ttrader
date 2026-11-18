@@ -271,8 +271,9 @@ class OptionsHistory(Base):
     bid: Mapped[float | None] = mapped_column(Float, nullable=True)
     ask: Mapped[float | None] = mapped_column(Float, nullable=True)
     last_price: Mapped[float | None] = mapped_column(Float, nullable=True)
-    volume: Mapped[int] = mapped_column(Integer, default=0)
-    open_interest: Mapped[int] = mapped_column(Integer, default=0)
+    volume: Mapped[int | None] = mapped_column(Integer)
+    open_interest: Mapped[int | None] = mapped_column(Integer)
+    legacy_counts: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     iv: Mapped[float | None] = mapped_column(Float, nullable=True)
     in_the_money: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     spot_price: Mapped[float | None] = mapped_column(Float, nullable=True)
@@ -302,8 +303,9 @@ class UnusualOption(Base):
     expiration: Mapped[str] = mapped_column(String(16))
     strike: Mapped[float] = mapped_column(Float)
     side: Mapped[str] = mapped_column(String(8))  # "call" | "put"
-    volume: Mapped[int] = mapped_column(Integer, default=0)
-    open_interest: Mapped[int] = mapped_column(Integer, default=0)
+    volume: Mapped[int | None] = mapped_column(Integer)
+    open_interest: Mapped[int | None] = mapped_column(Integer)
+    legacy_counts: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     vol_oi_ratio: Mapped[float | None] = mapped_column(Float, nullable=True)
     iv: Mapped[float | None] = mapped_column(Float, nullable=True)
     iv_z: Mapped[float | None] = mapped_column(Float, nullable=True)
@@ -334,3 +336,93 @@ class DataCacheCursor(Base):
     last_error_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     last_error_message: Mapped[str | None] = mapped_column(String(512), nullable=True)
     rows_written: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class TrainingRun(Base):
+    __tablename__ = "training_runs"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    status: Mapped[str] = mapped_column(String(16), default="queued", index=True)
+    years: Mapped[int] = mapped_column(Integer, default=1)
+    provider: Mapped[str] = mapped_column(String(32), default="yfinance")
+    started_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    missing_data_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    metrics_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    selected_model_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    error_message: Mapped[str | None] = mapped_column(String(512), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+
+
+class TrainedModel(Base):
+    __tablename__ = "trained_models"
+    __table_args__ = (
+        UniqueConstraint("ticker", "model_key", name="uq_trained_models_ticker_key"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    run_id: Mapped[int | None] = mapped_column(ForeignKey("training_runs.id", ondelete="SET NULL"), nullable=True, index=True)
+    model_key: Mapped[str] = mapped_column(String(128), index=True)
+    model_kind: Mapped[str] = mapped_column(String(64))
+    artifact_path: Mapped[str] = mapped_column(String(512))
+    feature_columns_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    metrics_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    metadata_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    selected: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)
+
+
+class OptionsOHLCV(Base):
+    __tablename__ = "options_ohlcv"
+    __table_args__ = (
+        UniqueConstraint(
+            "contract_symbol",
+            "timestamp",
+            "timeframe",
+            name="uq_options_ohlcv_contract_timeframe",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    contract_symbol: Mapped[str] = mapped_column(String(32), index=True)
+    timestamp: Mapped[datetime] = mapped_column(DateTime, index=True)
+    timeframe: Mapped[str] = mapped_column(String(16), default="1d", index=True)
+    open: Mapped[float] = mapped_column(Float)
+    high: Mapped[float] = mapped_column(Float)
+    low: Mapped[float] = mapped_column(Float)
+    close: Mapped[float] = mapped_column(Float)
+    volume: Mapped[int] = mapped_column(Integer, default=0)
+    vwap: Mapped[float | None] = mapped_column(Float, nullable=True)
+    transactions: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    open_interest: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    iv: Mapped[float | None] = mapped_column(Float, nullable=True)
+    delta: Mapped[float | None] = mapped_column(Float, nullable=True)
+    gamma: Mapped[float | None] = mapped_column(Float, nullable=True)
+    theta: Mapped[float | None] = mapped_column(Float, nullable=True)
+    vega: Mapped[float | None] = mapped_column(Float, nullable=True)
+    raw_json: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class OptionContractReference(Base):
+    __tablename__ = "option_contract_reference"
+    __table_args__ = (
+        UniqueConstraint("contract_symbol", name="uq_option_contract_reference_symbol"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    ticker: Mapped[str] = mapped_column(String(16), index=True)
+    contract_symbol: Mapped[str] = mapped_column(String(32), index=True)
+    expiration: Mapped[str] = mapped_column(String(16), index=True)
+    strike: Mapped[float] = mapped_column(Float)
+    side: Mapped[str] = mapped_column(String(8), index=True)
+    exercise_style: Mapped[str] = mapped_column(String(32), default="")
+    shares_per_contract: Mapped[int] = mapped_column(Integer, default=100)
+    primary_exchange: Mapped[str] = mapped_column(String(32), default="")
+    currency: Mapped[str] = mapped_column(String(8), default="USD")
+    active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+    raw_json: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now, index=True)

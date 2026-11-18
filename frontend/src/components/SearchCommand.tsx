@@ -47,7 +47,7 @@ export function SearchCommand({ onSelect }: Props) {
         e.preventDefault()
         setOpen(true)
       }
-      if (e.key === '/' && !open && document.activeElement?.tagName !== 'INPUT') {
+      if (e.key === '/' && !open && !document.activeElement?.closest('input, textarea, select, [contenteditable=true]')) {
         e.preventDefault()
         setOpen(true)
       }

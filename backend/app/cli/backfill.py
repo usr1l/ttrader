@@ -22,7 +22,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from app.common.logging import configure_logging, get_logger
 from app.common.time import utc_now
@@ -44,6 +44,15 @@ def _period_for_years(years: int) -> str:
     if years <= 5:
         return "5y"
     return "10y"
+
+
+def _normalize_timestamp_for_cache(value):
+    """Convert provider timestamps to naive UTC datetimes for SQLite storage."""
+    if hasattr(value, "to_pydatetime"):
+        value = value.to_pydatetime()
+    if isinstance(value, datetime) and value.tzinfo is not None:
+        return value.astimezone(timezone.utc).replace(tzinfo=None)
+    return value
 
 
 def _upsert_cursor(
@@ -95,17 +104,19 @@ async def _backfill_equity(ticker: str, years: int) -> tuple[int, str | None]:
         return 0, "empty_history"
 
     ts_col = "Datetime" if "Datetime" in df.columns else "Date"
-    candles = [
-        {
-            "timestamp": row.get(ts_col),
-            "open": row.get("Open", 0.0),
-            "high": row.get("High", 0.0),
-            "low": row.get("Low", 0.0),
-            "close": row.get("Close", 0.0),
-            "volume": row.get("Volume", 0),
-        }
-        for _, row in df.iterrows()
-    ]
+    candles: list[dict] = []
+    for _, row in df.iterrows():
+        ts = _normalize_timestamp_for_cache(row.get(ts_col))
+        candles.append(
+            {
+                "timestamp": ts,
+                "open": row.get("Open", 0.0),
+                "high": row.get("High", 0.0),
+                "low": row.get("Low", 0.0),
+                "close": row.get("Close", 0.0),
+                "volume": row.get("Volume", 0),
+            }
+        )
     with SessionLocal() as db:
         inserted = write_equity_ohlcv_hot(db, ticker, candles, timeframe="1d")
         earliest = min((c["timestamp"] for c in candles), default=None)
@@ -130,9 +141,9 @@ async def _backfill_options_today(ticker: str) -> tuple[int, str | None]:
         if per.error:
             _upsert_cursor(
                 db, ticker=ticker.upper(), kind="options",
-                rows=0, error=per.error,
+                rows=per.contracts_written, error=per.error,
             )
-            return 0, per.error
+            return per.contracts_written, per.error
         _upsert_cursor(
             db,
             ticker=ticker.upper(),

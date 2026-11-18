@@ -71,6 +71,18 @@ class Settings(BaseSettings):
     history_data_dir: str = "~/.ttrader/history"
     history_hot_retention_days: int = 30  # SQLite keeps last N days; older → Parquet
 
+    # Options history provider + local model artifacts
+    polygon_api_key: str | None = None
+    options_history_provider: str = "yfinance"  # "polygon" enables historical options bars
+    training_min_rows: int = 90
+    training_min_trades: int = 8
+    training_model_dir: str = "models"
+
+    # Public research sources. SEC recommends an identifying User-Agent with contact details.
+    sec_user_agent: str = "TTrader/0.1 personal research"
+    research_tickers: str = "GME"
+    research_refresh_cron: str = "15 19 * * 1-5"
+
     # Nightly schedule
     options_snapshot_cron: str = "15 18 * * 1-5"  # 6:15pm ET, after close
     options_compaction_cron: str = "0 3 * * *"  # 3am daily, SQLite→Parquet
@@ -90,6 +102,12 @@ class Settings(BaseSettings):
         """Expanded absolute path for the historical data directory."""
         import os
         return os.path.expanduser(self.history_data_dir)
+
+    @property
+    def training_artifact_path(self) -> str:
+        """Expanded absolute path for local model artifacts."""
+        import os
+        return os.path.join(self.history_data_path, self.training_model_dir)
 
     @property
     def reddit_subreddit_list(self) -> list[str]:

@@ -1,6 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../lib/api'
-import type { RangeSpec } from '../types'
+
+type HistoryRequest = {
+  period: string
+  interval: string
+  requestInterval?: string
+}
 
 export function useSearch(query: string) {
   return useQuery({
@@ -20,12 +25,24 @@ export function useQuote(ticker: string | null) {
   })
 }
 
-export function useHistory(ticker: string | null, range: RangeSpec) {
+export function useIdentifiers(ticker: string | null) {
   return useQuery({
-    queryKey: ['history', ticker, range.period, range.interval],
-    queryFn: () => api.history(ticker as string, range.period, range.interval),
+    queryKey: ['identifiers', ticker],
+    queryFn: () => api.identifiers(ticker as string),
+    enabled: !!ticker,
+    staleTime: 6 * 60 * 60 * 1000,
+  })
+}
+
+export function useHistory(ticker: string | null, request: HistoryRequest) {
+  const providerInterval = request.requestInterval ?? request.interval
+  return useQuery({
+    queryKey: ['history', ticker, request.period, providerInterval],
+    queryFn: () => api.history(ticker as string, request.period, providerInterval),
     enabled: !!ticker,
     staleTime: 30_000,
+    // Hold the outgoing candles while the selected interval loads.
+    placeholderData: (previous, query) => query?.queryKey[1] === ticker ? previous : undefined,
   })
 }
 

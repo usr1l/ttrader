@@ -74,3 +74,11 @@ export function changeColor(value: number): string {
   if (value < 0) return 'text-bear'
   return 'text-ink-mute'
 }
+
+// Model status → tone, shared by the Decision panel header tag and anywhere
+// else the training state is surfaced.
+export function statusTone(status: string): string {
+  if (status === 'ready') return 'text-bull'
+  if (status === 'error' || status === 'blocked') return 'text-bear'
+  return 'text-ink-faint'
+}

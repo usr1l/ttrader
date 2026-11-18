@@ -8,14 +8,7 @@ import {
   formatSigned,
   formatTime,
 } from '../lib/format'
-import {
-  IconArrowDown,
-  IconArrowUp,
-  IconBell,
-  IconBookmark,
-  IconShare,
-  IconStar,
-} from './icons'
+import { IconArrowDown, IconArrowUp, IconBell, IconBookmark, IconShare, IconStar } from './icons'
 
 type Props = {
   ticker: string
@@ -25,6 +18,8 @@ type Props = {
   onTogglePin: () => void
 }
 
+// One dense row. The previous two-block layout cost ~140px above the chart for
+// information that fits on a single line.
 export function TickerHeader({ ticker, quote, isLoading, isPinned, onTogglePin }: Props) {
   const [flash, setFlash] = useState<'up' | 'down' | null>(null)
   const prevPrice = useRef<number | null>(null)
@@ -52,123 +47,107 @@ export function TickerHeader({ ticker, quote, isLoading, isPinned, onTogglePin }
   const tone = changeColor(quote?.change ?? 0)
 
   return (
-    <section className="border-b border-line bg-bg-raised/40 px-4 py-4 sm:px-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        {/* Identity + Price */}
-        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-line-strong bg-bg-elevated font-mono text-[13px] font-semibold text-ink-bright">
-              {ticker.slice(0, 2)}
-            </div>
-            <div>
-              <div className="flex items-baseline gap-2">
-                <h1 className="font-mono text-2xl font-semibold tracking-tight text-ink-bright">
-                  {ticker}
-                </h1>
-                <span className="rounded border border-line bg-bg-elevated/80 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-ink-mute">
-                  NASDAQ
-                </span>
-                <span className="rounded border border-line bg-bg-elevated/80 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-ink-mute">
-                  {quote?.ticker ? 'USD' : '—'}
-                </span>
-              </div>
-              <div className="mt-0.5 text-[12px] text-ink-mute">
-                {ticker} · Common Stock · Real-time
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-end gap-4">
-            <div
-              className={`tabular text-[38px] font-semibold leading-none text-ink-bright transition-colors ${
-                flash === 'up'
-                  ? 'animate-flash-green rounded px-1'
-                  : flash === 'down'
-                    ? 'animate-flash-red rounded px-1'
-                    : ''
-              }`}
-            >
-              {isLoading && !quote ? (
-                <span className="skeleton inline-block h-9 w-32 rounded" />
-              ) : (
-                formatNumber(quote?.price ?? 0, 2)
-              )}
-            </div>
-            <div className="pb-1">
-              <div className={`flex items-center gap-1.5 text-[15px] font-semibold ${tone}`}>
-                {isUp ? (
-                  <IconArrowUp className="h-4 w-4" />
-                ) : (
-                  <IconArrowDown className="h-4 w-4" />
-                )}
-                <span className="tabular">{formatSigned(quote?.change ?? 0)}</span>
-                <span className="tabular">({formatPercent(quote?.change_percent ?? 0)})</span>
-              </div>
-              <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-mute">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inset-0 rounded-full bg-bull opacity-50 animate-pulse-dot" />
-                  <span className="relative rounded-full bg-bull h-full w-full" />
-                </span>
-                <span>
-                  Live · {quote ? formatTime(quote.timestamp) : '—'}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Meta chips + actions */}
-        <div className="flex flex-col items-start gap-3 lg:items-end">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px]">
-            <MetaChip label="Prev close" value={formatNumber(quote?.previous_close ?? 0)} />
-            <MetaChip label="Day change" value={formatSigned(quote?.change ?? 0)} tone={tone} />
-            <MetaChip label="Volume" value={formatCompact(quote?.volume ?? 0)} />
-          </div>
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={onTogglePin}
-              className={`flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-[12px] font-medium transition-colors ${
-                isPinned
-                  ? 'border-amber-flag/40 bg-amber-flag/10 text-amber-flag hover:bg-amber-flag/20'
-                  : 'border-line bg-bg-elevated/60 text-ink-mute hover:border-line-strong hover:text-ink'
-              }`}
-            >
-              {isPinned ? (
-                <IconBookmark className="h-3.5 w-3.5" fill="currentColor" />
-              ) : (
-                <IconStar className="h-3.5 w-3.5" />
-              )}
-              {isPinned ? 'Pinned' : 'Pin'}
-            </button>
-            <button type="button" className="flex h-8 items-center gap-1.5 rounded-md border border-line bg-bg-elevated/60 px-2.5 text-[12px] font-medium text-ink-mute transition-colors hover:border-line-strong hover:text-ink">
-              <IconBell className="h-3.5 w-3.5" />
-              Alert
-            </button>
-            <button type="button" className="flex h-8 items-center gap-1.5 rounded-md border border-line bg-bg-elevated/60 px-2.5 text-[12px] font-medium text-ink-mute transition-colors hover:border-line-strong hover:text-ink">
-              <IconShare className="h-3.5 w-3.5" />
-              Share
-            </button>
-          </div>
-        </div>
+    <header className="flex h-12 shrink-0 items-center gap-3 border-b border-line bg-bg-raised/40 px-3">
+      <div className="flex min-w-0 items-baseline gap-2">
+        <h1 className="font-mono text-[17px] font-semibold tracking-tight text-ink-bright">
+          {ticker}
+        </h1>
+        {quote?.exchange && <span className="hidden text-[10px] uppercase tracking-[0.12em] text-ink-faint sm:inline">
+          {({ NYQ: 'NYSE', NMS: 'NASDAQ', NGM: 'NASDAQ', NCM: 'NASDAQ', PCX: 'NYSE Arca' } as Record<string, string>)[quote.exchange] ?? quote.exchange}
+        </span>}
       </div>
-    </section>
+
+      <div className="flex items-baseline gap-2">
+        <span
+          className={`tabular text-[22px] font-semibold leading-none text-ink-bright ${
+            flash === 'up'
+              ? 'animate-flash-green rounded px-1'
+              : flash === 'down'
+                ? 'animate-flash-red rounded px-1'
+                : ''
+          }`}
+        >
+          {isLoading && !quote ? (
+            <span className="skeleton inline-block h-5 w-20 rounded" />
+          ) : (
+            formatNumber(quote?.price ?? 0, 2)
+          )}
+        </span>
+        <span className={`flex items-center gap-1 text-[12.5px] font-semibold ${tone}`}>
+          {isUp ? <IconArrowUp className="h-3 w-3" /> : <IconArrowDown className="h-3 w-3" />}
+          <span className="tabular">{formatSigned(quote?.change ?? 0)}</span>
+          <span className="tabular">({formatPercent(quote?.change_percent ?? 0)})</span>
+        </span>
+      </div>
+
+      <div className="hidden min-w-0 items-center gap-3 overflow-hidden xl:flex">
+        <Meta label="Prev" value={formatNumber(quote?.previous_close ?? 0)} />
+        <Meta label="Vol" value={formatCompact(quote?.volume ?? 0)} />
+        <span className="flex shrink-0 items-center gap-1 text-[10.5px] text-ink-faint">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inset-0 rounded-full bg-bull opacity-50 animate-pulse-dot" />
+            <span className="relative h-full w-full rounded-full bg-bull" />
+          </span>
+          {quote ? formatTime(quote.timestamp) : '—'}
+        </span>
+      </div>
+
+      <div className="ml-auto flex shrink-0 items-center gap-1">
+        <IconAction
+          label={isPinned ? 'Unpin' : 'Pin'}
+          onClick={onTogglePin}
+          active={isPinned}
+        >
+          {isPinned ? (
+            <IconBookmark className="h-3.5 w-3.5" fill="currentColor" />
+          ) : (
+            <IconStar className="h-3.5 w-3.5" />
+          )}
+        </IconAction>
+        <IconAction label="Alert">
+          <IconBell className="h-3.5 w-3.5" />
+        </IconAction>
+        <IconAction label="Share">
+          <IconShare className="h-3.5 w-3.5" />
+        </IconAction>
+      </div>
+    </header>
   )
 }
 
-function MetaChip({
+function Meta({ label, value }: { label: string; value: string }) {
+  return (
+    <span className="flex shrink-0 items-baseline gap-1">
+      <span className="text-[9.5px] uppercase tracking-[0.12em] text-ink-faint">{label}</span>
+      <span className="tabular font-mono text-[11.5px] text-ink">{value}</span>
+    </span>
+  )
+}
+
+function IconAction({
   label,
-  value,
-  tone = 'text-ink',
+  onClick,
+  active = false,
+  children,
 }: {
   label: string
-  value: string
-  tone?: string
+  onClick?: () => void
+  active?: boolean
+  children: React.ReactNode
 }) {
   return (
-    <div className="flex items-baseline gap-1.5">
-      <span className="text-[11px] uppercase tracking-wider text-ink-faint">{label}</span>
-      <span className={`tabular font-mono text-[12.5px] ${tone}`}>{value}</span>
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      title={label}
+      aria-label={label}
+      className={`flex h-7 w-7 items-center justify-center rounded border transition-colors ${
+        active
+          ? 'border-amber-flag/40 bg-amber-flag/10 text-amber-flag'
+          : 'border-line bg-bg-elevated/60 text-ink-faint hover:border-line-strong hover:text-ink'
+      }`}
+    >
+      {children}
+    </button>
   )
 }

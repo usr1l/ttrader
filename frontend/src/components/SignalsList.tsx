@@ -1,6 +1,6 @@
 import type { Signal } from '../types'
 import { formatNumber } from '../lib/format'
-import { IconActivity, IconTrendDown, IconTrendUp } from './icons'
+import { IconTrendDown, IconTrendUp } from './icons'
 
 type Props = {
   signals: Signal[]
@@ -9,18 +9,7 @@ type Props = {
 
 export function SignalsList({ signals, isLoading }: Props) {
   return (
-    <div className="rounded-lg border border-line bg-bg-raised/60">
-      <div className="flex items-center justify-between border-b border-line px-3 py-2">
-        <h3 className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-ink">
-          <IconActivity className="h-3.5 w-3.5 text-brand" />
-          Signals
-        </h3>
-        <span className="rounded-full bg-bg-elevated px-1.5 py-0.5 text-[10px] font-medium tabular text-ink-mute">
-          {signals.length}
-        </span>
-      </div>
-
-      <div className="max-h-[300px] overflow-y-auto">
+    <>
         {isLoading && signals.length === 0 && (
           <div className="space-y-2 p-3">
             {[0, 1].map((i) => (
@@ -41,7 +30,7 @@ export function SignalsList({ signals, isLoading }: Props) {
         {signals.map((s) => (
           <div
             key={s.id}
-            className="border-t border-line/70 px-3 py-2.5 first:border-t-0 hover:bg-bg-hover/40"
+            className="border-t border-line/70 px-2.5 py-2 first:border-t-0 hover:bg-bg-hover/40"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
@@ -59,8 +48,7 @@ export function SignalsList({ signals, isLoading }: Props) {
             </div>
           </div>
         ))}
-      </div>
-    </div>
+    </>
   )
 }
 

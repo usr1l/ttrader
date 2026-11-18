@@ -4,6 +4,7 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
+filelock = ">=3.16"
 fastapi = "*"
 sqlalchemy = "*"
 pydantic-settings = "*"
@@ -12,6 +13,7 @@ pandas = "*"
 numpy = "*"
 ta = "*"
 yfinance = "*"
+scikit-learn = "*"
 python-dateutil = "*"
 uvicorn = {extras = ["standard"], version = "*"}
 

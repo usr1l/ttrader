@@ -20,12 +20,14 @@ import os
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from typing import Literal
 
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
-from sqlalchemy import and_, delete, func
+from filelock import FileLock
+from sqlalchemy import String, and_, bindparam, cast, delete, extract, func, select
 from sqlalchemy.orm import Session
 
 from app.common.logging import get_logger
@@ -197,7 +199,7 @@ def read_options_history(
         .order_by(OptionsHistory.snapshot_date.asc())
         .all()
     )
-    hot_df = pd.DataFrame(
+    hot_df = pa.Table.from_pylist(
         [
             {
                 "ticker": r.ticker,
@@ -211,20 +213,23 @@ def read_options_history(
                 "last_price": r.last_price,
                 "volume": r.volume,
                 "open_interest": r.open_interest,
+                "legacy_counts": r.legacy_counts,
                 "iv": r.iv,
                 "in_the_money": r.in_the_money,
                 "spot_price": r.spot_price,
             }
             for r in rows
         ]
-    )
+    ).to_pandas(types_mapper=pd.ArrowDtype)
 
     cold_frames: list[pd.DataFrame] = []
     for path in _partitions_for_range("options_chain", ticker_u, start, end):
         try:
-            df = pq.read_table(path).to_pandas()
+            df = pq.read_table(path).to_pandas(types_mapper=pd.ArrowDtype)
             if df.empty:
                 continue
+            if "legacy_counts" not in df:
+                df["legacy_counts"] = True
             df = df[(df["snapshot_date"] >= start) & (df["snapshot_date"] <= end)]
             if not df.empty:
                 cold_frames.append(df)
@@ -255,132 +260,108 @@ class CompactionResult:
     rows_moved: int
 
 
-def _write_partition(path: Path, df: pd.DataFrame) -> None:
-    """Append to an existing partition or create a new one, deduped."""
+def _publish_partition(path: Path, incoming: pd.DataFrame) -> None:
+    """Publish a verified merge while the caller holds the partition lock."""
+    keys = (["snapshot_date", "contract_symbol"] if "contract_symbol" in incoming
+            else ["timestamp", "timeframe"])
+    frames = []
     if path.exists():
-        try:
-            existing = pq.read_table(path).to_pandas()
-            df = pd.concat([existing, df], ignore_index=True)
-        except Exception as exc:
-            log.warning("cache.compaction.read_old_failed", path=str(path), error=str(exc))
-    if "contract_symbol" in df.columns and "snapshot_date" in df.columns:
-        df = df.drop_duplicates(subset=["snapshot_date", "contract_symbol"], keep="last")
-    elif "timestamp" in df.columns and "timeframe" in df.columns:
-        df = df.drop_duplicates(subset=["timestamp", "timeframe"], keep="last")
-    table = pa.Table.from_pandas(df, preserve_index=False)
-    tmp = path.with_suffix(".parquet.tmp")
-    pq.write_table(table, tmp, compression="snappy")
-    os.replace(tmp, path)
+        # Propagate read failures. A damaged archive may contain the only copy.
+        previous = pq.read_table(path).to_pandas(types_mapper=pd.ArrowDtype)
+        if previous[keys].isna().any().any() or previous.duplicated(keys).any():
+            raise ValueError(f"Invalid historical keys in {path}")
+        if "contract_symbol" in incoming and "legacy_counts" not in previous:
+            previous["legacy_counts"] = True
+        frames.append(previous)
+    if incoming[keys].isna().any().any() or incoming.duplicated(keys).any():
+        raise ValueError(f"Invalid incoming keys for {path}")
+    frames.append(incoming)
+    merged = pd.concat(frames, ignore_index=True).drop_duplicates(keys, keep="last")
+    expected = pa.Table.from_pandas(merged, preserve_index=False)
+    with NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", delete=False) as stage:
+        temporary = Path(stage.name)
+    try:
+        pq.write_table(expected, temporary, compression="snappy")
+        if not pq.read_table(temporary).equals(expected):
+            raise ValueError(f"Staged archive failed verification for {path}")
+        with temporary.open("rb") as staged_file:
+            os.fsync(staged_file.fileno())
+        os.replace(temporary, path)
+        if os.name == "posix":
+            directory = os.open(path.parent, os.O_DIRECTORY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _write_partition(path: Path, df: pd.DataFrame) -> None:
+    """Merge with the current file under the same lock used by compaction."""
+    with FileLock(str(path) + ".lock"):
+        _publish_partition(path, df)
+
+
+def _compact(db: Session, kind: CacheKind, *, cutoff: datetime | None) -> CompactionResult:
+    cutoff = cutoff or (utc_now() - timedelta(days=get_settings().history_hot_retention_days))
+    if kind == "equity_ohlcv":
+        table = PriceHistory.__table__
+        timestamp = table.c.timestamp
+    else:
+        table = OptionsHistory.__table__
+        timestamp = table.c.snapshot_date
+    partitions = db.execute(
+        select(table.c.ticker, extract("year", timestamp), extract("month", timestamp))
+        .where(timestamp < cutoff).distinct()
+    ).all()
+    db.commit()
+
+    # Keep JSON's original representation both in the archive and in comparison
+    # with the hot row. Re-encoding decoded JSON can change whitespace or keys.
+    columns = [cast(c, String).label(c.name) if c.name == "raw_json" else c for c in table.c]
+    remove_exact = delete(table).where(*[
+        c.is_not_distinct_from(bindparam("saved_" + c.name, type_=c.type)) for c in columns
+    ])
+    written = moved = 0
+    for ticker, year, month in partitions:
+        first = datetime(year, month, 1)
+        following = first.replace(year=year + 1, month=1) if month == 12 else first.replace(month=month + 1)
+        path = _partition_path(kind, ticker, year, month)
+        with FileLock(str(path) + ".lock"):
+            # A previous compactor may have moved or replaced these rows while we waited.
+            rows = db.execute(select(*columns).where(
+                table.c.ticker == ticker, timestamp >= first, timestamp < min(following, cutoff)
+            )).mappings().all()
+            db.commit()
+            if not rows:
+                continue
+            # Construct directly from typed rows. Pandas float inference on a
+            # nullable integer column can round large counts before publication.
+            archive = {c.name: [r[c.name] for r in rows] for c in columns if c.name != "id"}
+            frame = pa.table(archive).to_pandas(types_mapper=pd.ArrowDtype)
+            _publish_partition(path, frame)
+            try:
+                result = db.execute(remove_exact, [
+                    {"saved_" + name: value for name, value in r.items()} for r in rows
+                ])
+                db.commit()
+            except Exception:
+                db.rollback()
+                raise
+            written += 1
+            moved += result.rowcount
+    log.info("cache.compaction.done", kind=kind, partitions_written=written,
+             rows_moved=moved, cutoff=cutoff.isoformat())
+    return CompactionResult(kind, written, moved)
 
 
 def compact_equity_ohlcv(db: Session, *, cutoff: datetime | None = None) -> CompactionResult:
-    settings = get_settings()
-    cutoff = cutoff or (utc_now() - timedelta(days=settings.history_hot_retention_days))
-
-    rows = (
-        db.query(PriceHistory)
-        .filter(PriceHistory.timestamp < cutoff)
-        .order_by(PriceHistory.ticker.asc(), PriceHistory.timestamp.asc())
-        .all()
-    )
-    if not rows:
-        return CompactionResult(kind="equity_ohlcv", partitions_written=0, rows_moved=0)
-
-    by_partition: dict[tuple[str, int, int], list[PriceHistory]] = {}
-    for r in rows:
-        key = (r.ticker.upper(), r.timestamp.year, r.timestamp.month)
-        by_partition.setdefault(key, []).append(r)
-
-    partitions_written = 0
-    rows_moved = 0
-    for (ticker, year, month), group in by_partition.items():
-        df = pd.DataFrame(
-            [
-                {
-                    "ticker": r.ticker,
-                    "timestamp": r.timestamp,
-                    "open": r.open,
-                    "high": r.high,
-                    "low": r.low,
-                    "close": r.close,
-                    "volume": r.volume,
-                    "timeframe": r.timeframe,
-                }
-                for r in group
-            ]
-        )
-        _write_partition(_partition_path("equity_ohlcv", ticker, year, month), df)
-        partitions_written += 1
-        rows_moved += len(group)
-
-    db.execute(delete(PriceHistory).where(PriceHistory.timestamp < cutoff))
-    db.commit()
-
-    log.info(
-        "cache.compaction.equity.done",
-        partitions_written=partitions_written,
-        rows_moved=rows_moved,
-        cutoff=cutoff.isoformat(),
-    )
-    return CompactionResult("equity_ohlcv", partitions_written, rows_moved)
+    return _compact(db, "equity_ohlcv", cutoff=cutoff)
 
 
 def compact_options_history(db: Session, *, cutoff: datetime | None = None) -> CompactionResult:
-    settings = get_settings()
-    cutoff = cutoff or (utc_now() - timedelta(days=settings.history_hot_retention_days))
-
-    rows = (
-        db.query(OptionsHistory)
-        .filter(OptionsHistory.snapshot_date < cutoff)
-        .order_by(OptionsHistory.ticker.asc(), OptionsHistory.snapshot_date.asc())
-        .all()
-    )
-    if not rows:
-        return CompactionResult(kind="options_chain", partitions_written=0, rows_moved=0)
-
-    by_partition: dict[tuple[str, int, int], list[OptionsHistory]] = {}
-    for r in rows:
-        key = (r.ticker.upper(), r.snapshot_date.year, r.snapshot_date.month)
-        by_partition.setdefault(key, []).append(r)
-
-    partitions_written = 0
-    rows_moved = 0
-    for (ticker, year, month), group in by_partition.items():
-        df = pd.DataFrame(
-            [
-                {
-                    "ticker": r.ticker,
-                    "snapshot_date": r.snapshot_date,
-                    "contract_symbol": r.contract_symbol,
-                    "expiration": r.expiration,
-                    "strike": r.strike,
-                    "side": r.side,
-                    "bid": r.bid,
-                    "ask": r.ask,
-                    "last_price": r.last_price,
-                    "volume": r.volume,
-                    "open_interest": r.open_interest,
-                    "iv": r.iv,
-                    "in_the_money": r.in_the_money,
-                    "spot_price": r.spot_price,
-                }
-                for r in group
-            ]
-        )
-        _write_partition(_partition_path("options_chain", ticker, year, month), df)
-        partitions_written += 1
-        rows_moved += len(group)
-
-    db.execute(delete(OptionsHistory).where(OptionsHistory.snapshot_date < cutoff))
-    db.commit()
-
-    log.info(
-        "cache.compaction.options.done",
-        partitions_written=partitions_written,
-        rows_moved=rows_moved,
-        cutoff=cutoff.isoformat(),
-    )
-    return CompactionResult("options_chain", partitions_written, rows_moved)
+    return _compact(db, "options_chain", cutoff=cutoff)
 
 
 def compact_all(db: Session, *, cutoff: datetime | None = None) -> list[CompactionResult]:

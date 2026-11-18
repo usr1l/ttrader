@@ -169,9 +169,34 @@ def _history_compaction_job() -> None:
         db.close()
 
 
+def _research_refresh_job() -> None:
+    from app.market_structure.parsers import symbol
+    from app.market_structure.service import refresh
+    from app.models.research_schemas import RefreshRequest
+
+    for raw in settings.research_tickers.split(","):
+        if not raw.strip():
+            continue
+        db = SessionLocal()
+        try:
+            ticker = symbol(raw)
+            result = asyncio.run(refresh(db, ticker, RefreshRequest()))
+            log.info("research.refresh.done", ticker=ticker, results=result.model_dump())
+        except Exception as exc:
+            log.warning("research.refresh.error", error=str(exc))
+        finally:
+            db.close()
+
+
 def start_scheduler() -> None:
     if _scheduler.running:
         return
+
+    _scheduler.add_job(
+        _research_refresh_job,
+        trigger=CronTrigger.from_crontab(settings.research_refresh_cron, timezone=settings.market_timezone),
+        id="research_refresh", replace_existing=True, max_instances=1, coalesce=True,
+    )
 
     _scheduler.add_job(
         _premarket_scan,

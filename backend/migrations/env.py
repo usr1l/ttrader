@@ -10,8 +10,13 @@ from app.models import db as _db_models  # noqa: F401 — ensure models are regi
 
 config = context.config
 
+# NOTE: keep `disable_existing_loggers=False`. `upgrade_to_head()` runs this
+# env inside the live FastAPI process during lifespan startup; the default
+# (True) would disable uvicorn's already-configured loggers, silently dropping
+# "Application startup complete." / "Uvicorn running on ..." and making a
+# perfectly healthy startup look hung at the last Alembic line.
 if config.config_file_name is not None:
-    fileConfig(config.config_file_name)
+    fileConfig(config.config_file_name, disable_existing_loggers=False)
 
 # Point Alembic at the app's configured database
 config.set_main_option("sqlalchemy.url", get_settings().database_url)

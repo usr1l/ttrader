@@ -7,6 +7,8 @@ from app.common.time import utc_now
 from app.data.cache import TTLCache
 from app.data.provider import DataProvider
 from app.models.schemas import OptionContract, OptionsChain, Quote, TickerInfo
+from app.models.market_sessions import SessionHistory
+from app.data.market_sessions import session_history
 
 
 class YFinanceProvider(DataProvider):
@@ -40,6 +42,24 @@ class YFinanceProvider(DataProvider):
     async def get_option_expirations(self, ticker: str) -> list[str]:
         return await asyncio.to_thread(self._fetch_option_expirations, ticker)
 
+    async def get_session_history(self, ticker: str, period: str, interval: str) -> SessionHistory:
+        key = f"sessions:{ticker.upper()}:{period}:{interval}"
+        cached = self.history_cache.get(key)
+        if cached is not None:
+            return cached
+        result = await asyncio.to_thread(self._fetch_session_history, ticker, period, interval)
+        self.history_cache.set(key, result)
+        return result
+
+    def _fetch_session_history(self, ticker: str, period: str, interval: str) -> SessionHistory:
+        tk = yf.Ticker(ticker.upper())
+        frame = tk.history(period=period, interval=interval, prepost=True, auto_adjust=False, raise_errors=True)
+        frame = frame.reset_index() if not frame.empty else pd.DataFrame()
+        metadata = tk.get_history_metadata() if not frame.empty else {}
+        result = session_history(ticker.upper(), frame, metadata)
+        result.zero_volume_ambiguous = True
+        return result
+
     async def search_ticker(self, query: str) -> list[TickerInfo]:
         # yfinance has limited search APIs; we return a minimal direct-symbol match.
         symbol = query.upper().strip()
@@ -67,6 +87,7 @@ class YFinanceProvider(DataProvider):
         change_pct = (change / previous * 100.0) if previous else 0.0
         return Quote(
             ticker=symbol,
+            exchange=str(data.get("exchange")) if data.get("exchange") else None,
             price=last_price,
             previous_close=previous,
             change=change,
@@ -81,6 +102,9 @@ class YFinanceProvider(DataProvider):
         if history.empty:
             return pd.DataFrame(columns=["Open", "High", "Low", "Close", "Volume"])
         history = history.reset_index()
+        history.attrs["retrieved_at"] = utc_now()
+        # yfinance fills null volume with zero before returning its price frame.
+        history.attrs["zero_volume_ambiguous"] = True
         return history
 
     def _fetch_option_expirations(self, ticker: str) -> list[str]:
@@ -110,6 +134,9 @@ class YFinanceProvider(DataProvider):
                 if pd.notna(row.get("impliedVolatility"))
                 else None,
                 in_the_money=bool(row.get("inTheMoney")) if pd.notna(row.get("inTheMoney")) else None,
+                last_trade_at=(row["lastTradeDate"].to_pydatetime()
+                               if pd.notna(row.get("lastTradeDate")) and hasattr(row["lastTradeDate"], "to_pydatetime")
+                               else None),
             )
 
         calls = [row_to_contract(row) for _, row in chain.calls.iterrows()]

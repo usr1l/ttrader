@@ -1,0 +1,74 @@
+.observation-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  font-size: 13px;
+}
+.observation-workspace h1 { font-size: 20px; font-weight: 650; }
+.observation-workspace h2, .observation-workspace h3, .observation-workspace h4 { font-weight: 600; }
+.observation-workspace h2 { margin-bottom: .6rem; color: #e8eaf0; }
+.tracked-securities { width: 10.5rem; flex-shrink: 0; padding: .9rem; overflow: auto; border-right: 1px solid #30343e; }
+.tracked-securities button { display: block; padding: .3rem .5rem; width: 100%; text-align: left; }
+.tracked-securities [aria-current=true], .journal-mobile-nav [aria-pressed=true], .journal-timeline [aria-current=true] {
+  color: #9dbfff; background: #17273d;
+}
+.journal-body { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+.journal-header, .journal-mobile-nav, .chart-controls, .chart-filters form, .journal-actions {
+  display: flex; align-items: center; gap: .65rem; flex-wrap: wrap;
+}
+.journal-header { border-bottom: 1px solid #30343e; padding: .5rem .8rem; }
+.journal-header .manual-event { margin-left: auto; }
+.journal-header button, .journal-actions button, .journal-details button, .chart-filters button, .journal-mobile-nav button {
+  border: 1px solid #3a414d; border-radius: 4px; padding: .3rem .6rem;
+}
+.journal-details button.primary { background: #294b75; color: #fff; }
+.journal-body button:disabled { opacity: .55; }
+.journal-content { flex: 1; min-height: 0; display: grid; gap: 1px; background: #30343e; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(18rem, 2fr) minmax(8rem, 1fr); }
+.journal-chart, .journal-timeline, .journal-details { background: #101318; min-height: 0; min-width: 0; }
+.journal-chart { display: flex; flex-direction: column; }
+.journal-chart-canvas { flex: 1; min-height: 0; }
+.journal-timeline, .journal-details { padding: .8rem; overflow: auto; }
+.journal-timeline .timeline-entry { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(5rem, .8fr) 3fr; gap: .65rem; width: 100%; padding: .55rem .35rem; border-top: 1px solid #30343e; text-align: left; align-items: baseline; }
+.journal-timeline .timeline-entry strong { font-weight: 500; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.journal-timeline time, .bar-evidence p, .chart-notice, .tracked-securities p { color: #a4a9b7; font-size: .75rem; }
+.journal-details { display: none; }
+[data-inspecting=true] .journal-content { grid-template-columns: minmax(0, 1fr) minmax(17rem, 30%); }
+[data-inspecting=true] .journal-details { display: block; grid-row: 1 / 3; grid-column: 2; }
+.chart-controls { padding: .4rem .65rem; font-size: .75rem; border-bottom: 1px solid #30343e; }
+.chart-controls input[type=checkbox] { accent-color: #639fff; vertical-align: middle; }
+.chart-filters { position: relative; }
+.chart-filters summary { cursor: pointer; }
+.chart-filters form { position: absolute; top: 1.55rem; z-index: 10; width: min(30rem, 90vw); background: #1a1e26; border: 1px solid #414955; border-radius: 5px; padding: .7rem; align-items: flex-end; }
+.chart-filters label, .observation-editor label { display: grid; gap: .2rem; }
+.observation-editor { display: grid; gap: .65rem; }
+.observation-editor textarea, .observation-editor input, .observation-editor select, .chart-filters input, .chart-filters select {
+  min-width: 0; border: 1px solid #3a414d; border-radius: 4px; padding: .35rem; color-scheme: dark; background: #171b22;
+}
+.chart-notice, .journal-chart > [role=alert] { margin: .2rem .65rem; }
+.observation-workspace [role=alert] { color: #ffadad; }
+.bar-evidence { border-top: 1px solid #30343e; padding: .65rem 0; }
+.bar-evidence dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: .5rem; margin: .55rem 0; }
+.bar-evidence dt { color: #adb3c0; font-size: .72rem; }
+.bar-evidence dd { font-variant-numeric: tabular-nums; }
+.saved-observation > p, .saved-observation > div { margin: .5rem 0; overflow-wrap: anywhere; }
+.saved-observation a { color: #9dbfff; text-decoration: underline; }
+.journal-note { white-space: pre-wrap; }
+.journal-mobile-nav { display: none; }
+
+@media (max-width: 767px) {
+  .observation-workspace { flex-direction: column; }
+  .tracked-securities { display: flex; align-items: center; gap: .4rem; width: 100%; overflow-x: auto; padding: .3rem .65rem; border-bottom: 1px solid #30343e; }
+  .tracked-securities h2, .tracked-securities p, .tracked-securities button { white-space: nowrap; font-size: .75rem; width: auto; margin: 0; }
+  .journal-mobile-nav { display: flex; padding: .35rem .6rem; }
+  .journal-content, [data-inspecting=true] .journal-content { display: flex; flex-direction: column; overflow: auto; }
+  .journal-content > * { display: none; }
+  [data-inspecting=true] .journal-details { display: none; }
+  [data-tab=Chart] .journal-chart { display: flex; flex: 1; min-height: 17rem; }
+  [data-tab=Timeline] .journal-timeline, [data-tab=Details] .journal-details { display: block; flex: 1; }
+  .journal-timeline .timeline-entry { grid-template-columns: 1fr auto; }
+  .journal-timeline .timeline-entry strong { grid-column: 1 / -1; }
+}
+
+
+.timeline-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.timeline-heading select { padding: .2rem; color-scheme: dark; background: #171b22; }

@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState, type FormEvent } from 'react'
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { PriceChart } from '../PriceChart'
-import { CANDLE_INTERVALS } from '../../lib/candleIntervals'
+import { CANDLE_INTERVALS, DEFAULT_CANDLE_INTERVAL } from '../../lib/candleIntervals'
+import type { CandleIntervalSpec } from '../../types'
 import { journalApi, journalError } from '../../lib/journalApi'
 import type { ChartView, ChartWindow, JournalEntry, ResearchBar } from '../../types/journal'
 import { BarEvidence, ObservationEditor, SavedObservation } from './ObservationDetails'
@@ -14,7 +15,13 @@ import { InvestigationPanel } from './InvestigationPanel'
 import { ImportPanel } from './ImportPanel'
 import './ObservationWorkspace.css'
 
-const defaultView: ChartView = {interval: '1d', period: '1y', session: 'regular', mode: 'candle', indicators: []}
+function initialHistoryPeriod(interval: CandleIntervalSpec, extended = false) {
+  if (extended) return '5d'
+  return interval.period === 'max' ? '1y' : interval.period
+}
+
+const defaultView: ChartView = {interval: DEFAULT_CANDLE_INTERVAL.key, period: initialHistoryPeriod(DEFAULT_CANDLE_INTERVAL),
+  session: 'regular', mode: 'candle', indicators: []}
 const intraday = ['1m', '2m', '5m', '15m', '30m', '1h']
 const emptyBars: ResearchBar[] = []
 type Tab = 'Chart' | 'Timeline' | 'Details'
@@ -29,10 +36,12 @@ function restoredView(entry: JournalEntry, cutoff?: string | null): ChartView {
   return {...entry.view, as_of: cutoff ?? entry.view.as_of, listing_id: entry.listing_id}
 }
 
-function exchangeDate(seconds?: number | null) {
-  if (seconds == null) return undefined
-  return new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York',
-    year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date(seconds * 1000))
+const formatDay = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York',
+  year: 'numeric', month: '2-digit', day: '2-digit'})
+
+function exchangeDate(timestamp?: number | string | null) {
+  if (timestamp == null) return undefined
+  return formatDay.format(typeof timestamp === 'string' ? Date.parse(timestamp) : timestamp * 1000)
 }
 
 function ChartFilters({view, apply}: {view: ChartView; apply: (changes: Partial<ChartView>) => void}) {
@@ -74,15 +83,18 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
   const [report, setReport] = useState('Timeline')
   const [investigationId,setInvestigationId] = useState<number|null>(null)
   const [tab, setTab] = useState<Tab>(initialEntry ? 'Details' : 'Chart')
-  const [restore, setRestore] = useState(0)
+  const [viewport, setViewport] = useState({reset: 0, fit: false})
   const chartRange = useRef<ChartWindow | null>(null)
-  const rememberRange = useCallback((range: ChartWindow) => { chartRange.current = range }, [])
   const queryClient = useQueryClient()
   const {period, interval, session, start, end, as_of} = view
+  const spec = CANDLE_INTERVALS.find(item => item.key === interval) ?? DEFAULT_CANDLE_INTERVAL
+  const initialPeriod = initialHistoryPeriod(spec, session === 'extended')
   const candleParams = {period, interval, session, start: start ?? exchangeDate(view.from),
     end: end ?? exchangeDate(view.to), as_of, listing_id: view.listing_id}
   const prices = useQuery({queryKey: ['research-candles', ticker, candleParams],
-    queryFn: () => journalApi.candles(ticker, candleParams), refetchInterval: as_of ? false : 60000})
+    queryFn: () => journalApi.candles(ticker, candleParams), refetchInterval: as_of ? false : 60000,
+    placeholderData: period === 'max' ? () => queryClient.getQueryData<Awaited<ReturnType<typeof journalApi.candles>>>(
+      ['research-candles', ticker, {...candleParams, period: initialPeriod}]) : undefined})
   const timeline = useInfiniteQuery({queryKey: ['journal', ticker, as_of ?? null],
     initialPageParam: 0, queryFn: ({pageParam}) => journalApi.timeline(ticker, as_of, pageParam, 50),
     getNextPageParam: (page, pages) => page.length === 50 ? pages.length * 50 : undefined,
@@ -92,8 +104,22 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
   const tracking = useMutation({mutationFn: (active: boolean) => journalApi.track(ticker, active),
     onSuccess: () => queryClient.invalidateQueries({queryKey: ['research-tracked']})})
   const active = tracked.data?.some(row => row.ticker === ticker && row.active) ?? false
-  const spec = CANDLE_INTERVALS.find(item => item.key === interval) ?? CANDLE_INTERVALS[7]
   const bars = prices.data?.candles ?? emptyBars
+  const nearLeft = bars[Math.min(4, bars.length - 1)]?.timestamp
+  const canExtend = period !== 'max' && !start && !end && view.from == null && view.to == null
+  const rememberRange = useCallback((range: ChartWindow) => {
+    chartRange.current = range
+    if (canExtend && nearLeft && range.from <= Date.parse(nearLeft) / 1000) {
+      setView(current => ({...current, period: 'max'}))
+    }
+  }, [canExtend, nearLeft])
+
+  function resetZoom(fit: boolean) {
+    if (fit) setView(current => ({...current, start: null, end: null, from: null, to: null, period: 'max'}))
+    else setView(current => ({...current, from: null, to: null}))
+    chartRange.current = null
+    setViewport(current => ({reset: current.reset + 1, fit}))
+  }
   const chartVersion = entry?.saved_bar && bars.find(bar => bar.timestamp === entry.saved_bar?.timestamp)?.version_id
   const retrospective = !!(entry && as_of && Date.parse(entry.edited_at || entry.created_at) > Date.parse(as_of))
   const details = useQuery({queryKey: ['journal-entry', entry?.id, as_of ?? null, chartVersion],
@@ -101,6 +127,7 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
   const displayed = details.data && entry && details.data.revision >= entry.revision ? details.data : entry
 
   function changeView(changes: Partial<ChartView>) {
+    setViewport(current => ({reset: current.reset + 1, fit: !!(changes.start || changes.end)}))
     setView(current => ({...current, listing_id: null, from: null, to: null, ...changes}))
     setSelected(null)
     setEntry(null)
@@ -124,7 +151,7 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
     setView(restoredView(row, as_of))
     chartRange.current = row.view.from != null && row.view.to != null ? {from: row.view.from, to: row.view.to} : null
     setEditor(null)
-    setRestore(n => n + 1)
+    setViewport(current => ({reset: current.reset + 1, fit: false}))
     setTab('Details')
   }
   function startForm(manual: boolean) {
@@ -144,7 +171,7 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
       return {...current, indicators: indicators.includes(indicator) ? indicators.filter(i => i !== indicator) : [...indicators, indicator]}
     })
   }
-  const chartKey = [ticker, interval, session, start, end, as_of, restore].join('|')
+  const chartKey = [ticker, interval, session, start, end, as_of, viewport.reset].join('|')
   return <main className="observation-workspace" data-tab={tab} data-expanded={expanded} data-inspecting={!!(selected || entry || editor)}>
     <aside className="tracked-securities" aria-label="Tracked securities">
       <h2>Tracked securities</h2>
@@ -172,19 +199,26 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
           {as_of && <p className="chart-notice">Public by {as_of}</p>}
           {prices.error && <p role="alert">{journalError(prices.error)}</p>}
           {(prices.data?.notes ?? []).map(note => <p key={note} className="chart-notice">{note}</p>)}
-          <div className="journal-chart-canvas"><PriceChart key={chartKey} isLoading={prices.isFetching}
+          <div className="journal-chart-canvas"><PriceChart key={chartKey} isLoading={prices.isFetching} isStale={prices.isPlaceholderData}
             candleInterval={spec} onChangeCandleInterval={s => {
               const extended = session === 'extended' && intraday.includes(s.key)
-              changeView({interval: s.key, period: extended ? '5d' : s.period === 'max' ? '1y' : s.period,
+              changeView({interval: s.key, period: initialHistoryPeriod(s, extended),
                 session: extended ? 'extended' : 'regular'})
             }}
             extendedHours={session === 'extended'} onChangeSessionMode={extended => {
               const next = extended && !intraday.includes(interval) ? '5m' : interval
               changeView({session: extended ? 'extended' : 'regular', interval: next,
-                period: extended ? '5d' : spec.period === 'max' ? '1y' : spec.period})
+                period: initialHistoryPeriod(spec, extended)})
             }}
-            research={{bars, view, selected, onSelect: selectBar, onWindow: rememberRange,
+            research={{bars, view, selected, fitOnOpen: viewport.fit, onSelect: selectBar, onWindow: rememberRange,
               onMode: mode => setView(current => ({...current, mode}))}} /></div>
+          <div className="chart-history-tools" role="group" aria-label="Chart history">
+            <button onClick={() => resetZoom(true)}>All history</button>
+            <button onClick={() => resetZoom(false)} disabled={!bars.length}>Recent bars</button>
+            {bars.length > 0 && <span>Loaded {exchangeDate(bars[0].timestamp)} to {exchangeDate(bars[bars.length - 1].timestamp)}</span>}
+            {period === 'max' && prices.isFetching && (prices.isPlaceholderData || !prices.data) &&
+              <span role="status">Loading older bars…</span>}
+          </div>
         </section>
         <section className="journal-timeline" aria-label="Timeline">
           <div className="timeline-heading"><h2>{report}</h2>

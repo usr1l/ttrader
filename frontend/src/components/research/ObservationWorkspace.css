@@ -39,6 +39,9 @@
 .chart-filters { position: relative; }
 .chart-filters summary { cursor: pointer; }
 .chart-filters form { position: absolute; top: 1.55rem; z-index: 10; width: min(30rem, 90vw); background: #1a1e26; border: 1px solid #414955; border-radius: 5px; padding: .7rem; align-items: flex-end; }
+.chart-history-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; padding: .25rem .65rem; color: #adb3c0; font-size: .75rem; }
+.chart-history-tools button { color: #e8eaf0; padding: .2rem .5rem; border: 1px solid #3a414d; border-radius: 4px; }
+.chart-history-tools span { font-variant-numeric: tabular-nums; }
 .chart-filters label, .observation-editor label { display: grid; gap: .2rem; }
 .observation-editor { display: grid; gap: .65rem; }
 .observation-editor textarea, .observation-editor input, .observation-editor select, .chart-filters input, .chart-filters select {

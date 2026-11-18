@@ -147,7 +147,8 @@ def capture(db: Session, ticker: str, interval: str, session: str, incoming: lis
         if owner_id == listing.id:
             prior = [r for r in prior if not alias_on(aliases, observation_day(r.timestamp))]
         rows.extend(_capture_series(db, owner, interval, session, points, retrieved_at, prior))
-    new_bars = [r for r in rows if r in db.new]
+    pending = db.new
+    new_bars = [r for r in rows if r in pending]
     db.flush()
     if interval in {"1d", "5m"}:
         from app.research.review import scan_candidates
@@ -233,7 +234,7 @@ def archived(db: Session, ticker: str, interval: str, session: str, as_of: datet
 def requested_period(period: str, interval: str, session: str, bounded: bool) -> str:
     if interval == "5d":
         return "max"
-    if not bounded:
+    if not bounded and period != "max":
         return period
     if interval == "1m":
         return "7d"

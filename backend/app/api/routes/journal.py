@@ -125,9 +125,9 @@ async def candles(ticker: str, period: Period = "1y", interval: Interval = "1d",
             incoming = eligible
         if incoming:
             captured = capture(db, ticker, interval, session, incoming, retrieved)
-            if listing_id is not None:
+            if listing_id is not None or period == "max":
                 captured = archived(db, ticker, interval, session, None, listing_id)
-            if start or end or interval == "5d" or listing_id is not None:
+            if start or end or period == "max" or interval == "5d" or listing_id is not None:
                 rows = select_window(captured, start, end, period, datetime.now(UTC))
             else:
                 observed_times = {p["timestamp"] for p in incoming}

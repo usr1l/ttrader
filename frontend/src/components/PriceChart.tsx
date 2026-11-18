@@ -35,6 +35,7 @@ import { useFactorPanes } from './research/useFactorPanes'
 type ResearchSelection = {
   bars: ResearchBar[]
   view: ChartView
+  fitOnOpen: boolean
   selected: ResearchBar | null
   onSelect: (bar: ResearchBar) => void
   onWindow: (range: ChartWindow) => void
@@ -333,6 +334,7 @@ export function PriceChart({
     })
   }, [extendedHours])
 
+  const fitOnOpen = research?.fitOnOpen
   // Push data into series. A candle-interval change resets the viewport to the
   // latest fixed number of candles. Refreshes preserve the user's zoom/pan.
   useEffect(() => {
@@ -361,7 +363,8 @@ export function PriceChart({
     if (shouldResetViewport) {
       const lastIndex = candleData.length - 1
       const firstIndex = Math.max(0, candleData.length - DEFAULT_VISIBLE_CANDLES)
-      ts.setVisibleRange({
+      if (fitOnOpen) ts.fitContent()
+      else ts.setVisibleRange({
         from: candleData[firstIndex].time,
         to: candleData[lastIndex].time,
       })
@@ -378,7 +381,7 @@ export function PriceChart({
     } else if (historical && before) {
       ts.setVisibleRange(before)
     }
-  }, [mode, candleData, areaData, volumeData, candleInterval.key, isStale])
+  }, [mode, candleData, areaData, volumeData, candleInterval.key, isStale, fitOnOpen])
 
   const windowFrom = research?.view.from
   const windowTo = research?.view.to

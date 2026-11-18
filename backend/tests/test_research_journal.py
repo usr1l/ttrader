@@ -282,3 +282,28 @@ def test_late_daily_correction_uses_receipts_for_its_own_date(feed):
         ids = [first.id, second.id]
         assert [r.id for r in receive(9, corrected)] == ids
         assert [r.id for r in receive(7, a)] == ids
+
+
+def test_full_intraday_history_keeps_archived_bars_outside_provider_window(feed, monkeypatch):
+    from app.data.market_sessions import session_history
+    from app.research.journal_bars import requested_period
+
+    stamp = pd.Timestamp("2024-03-04T17:00:00-05:00")
+    requests = []
+    async def sessions(ticker, period, interval):
+        requests.append(period)
+        frame = pd.DataFrame([dict(Datetime=stamp, Open=10, High=11, Low=9, Close=10, Volume=5)])
+        return session_history(ticker, frame)
+
+    monkeypatch.setattr(feed, "get_session_history", sessions, raising=False)
+    api = client()
+    params = dict(session="extended", interval="5m")
+    first, = candles(api, period="5d", **params)
+    stamp = pd.Timestamp("2026-07-07T17:00:00-04:00")
+    recent, = candles(api, period="5d", **params)
+    full = candles(api, period="max", **params)
+    assert [b["version_id"] for b in full] == [first["version_id"], recent["version_id"]]
+    assert requests == ["5d", "5d", "60d"]
+    assert requested_period("max", "1m", "regular", False) == "7d"
+    assert requested_period("max", "1h", "regular", False) == "2y"
+    assert requested_period("max", "1d", "regular", False) == "max"

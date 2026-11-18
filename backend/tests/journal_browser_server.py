@@ -29,12 +29,18 @@ class FixtureProvider:
             return pd.DataFrame(candles)
         if revision == "offline":
             raise ConnectionError("Fixture feed offline")
-        return pd.DataFrame([
+        # The bootstrap request has recent bars. An unbounded lookup also reaches
+        # a prior year while retaining the exact values of the overlapping rows.
+        rows = [
             {"Date": day, "Open": i + 10, "High": i + 14, "Low": i + 9,
              "Close": i + (13 if revision == "corrected" else 11),
              "Volume": i + (20000 if revision == "corrected" else 10000)}
             for i, day in enumerate(self.days)
-        ])
+        ]
+        if period == "max":
+            older = pd.bdate_range(end=self.days[0] - pd.Timedelta(days=1), periods=300)
+            rows = [dict(rows[0], Date=day) for day in older] + rows
+        return pd.DataFrame(rows)
 
     async def search_ticker(self, query):
         return [dict(ticker=query.upper(), name=query.upper(), currency="USD", exchange="TEST")]

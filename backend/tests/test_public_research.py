@@ -276,6 +276,11 @@ async def test_official_absence_has_exact_day_identity_and_raw_provenance(db):
     other = "20261001|000000001|OTHER|1|OTHER|1\n"
     url_args = ("GME", day, "36467W109", None)
     request = RefreshRequest(datasets=["fails"], fails_months=1)
+    def verified(text):
+        entries = text.splitlines()[1:]
+        trailer = (f"Trailer record count {len(entries)}\n"
+                   f"Trailer total quantity of shares {sum(int(x.split('|')[3]) for x in entries)}\n")
+        return _zip(text + trailer)
     async def refresh_zip(content):
         # Permit an immediate refresh for this fixture.
         from sqlalchemy import update
@@ -286,7 +291,7 @@ async def test_official_absence_has_exact_day_identity_and_raw_provenance(db):
             respx.get(url).mock(return_value=content)
             return (await refresh(db, "GME", request)).results[0]
     assert balance_evidence(db, *url_args).status == "unknown"
-    assert (await refresh_zip(httpx.Response(200, content=_zip(FTD_HEADER + other +
+    assert (await refresh_zip(httpx.Response(200, content=verified(FTD_HEADER + other +
         "20261001|36467W109|GME|0|GAMESTOP|24\n"))))["status"] == "ok"
     confirmed = balance_evidence(db, *url_args)
     assert confirmed.status == "reported" and confirmed.quantity == 0
@@ -295,7 +300,7 @@ async def test_official_absence_has_exact_day_identity_and_raw_provenance(db):
     malformed = _zip(FTD_HEADER + "20261001|missing fields\n")
     assert (await refresh_zip(httpx.Response(200, content=malformed)))["status"] == "error"
     assert balance_evidence(db, *url_args).status == "reported"
-    await refresh_zip(httpx.Response(200, content=_zip(FTD_HEADER + other)))
+    await refresh_zip(httpx.Response(200, content=verified(FTD_HEADER + other)))
     inferred = balance_evidence(db, *url_args)
     assert inferred.status == "inferred_zero" and inferred.quantity == 0
     assert inferred.version_id is None and inferred.identity_version_id == confirmed.version_id
@@ -303,10 +308,10 @@ async def test_official_absence_has_exact_day_identity_and_raw_provenance(db):
     assert db.scalar(select(func.count()).select_from(FailBalance)) == 0
     assert balance_evidence(db, "GME", date(2026, 10, 2), "36467W109", None).status == "unknown"
     assert balance_evidence(db, "GME", day, "000000002", None).status == "unknown"
-    await refresh_zip(httpx.Response(200, content=_zip(FTD_HEADER + other +
+    await refresh_zip(httpx.Response(200, content=verified(FTD_HEADER + other +
         "20261001|36467W109|NEW|12|NOW ANOTHER SYMBOL|24\n")))
     assert balance_evidence(db, *url_args).status == "unknown"
-    await refresh_zip(httpx.Response(200, content=_zip(FTD_HEADER + other)))
+    await refresh_zip(httpx.Response(200, content=verified(FTD_HEADER + other)))
     item = db.scalar(select(ResearchImport).where(ResearchImport.checksum == balance_evidence(db, *url_args).checksum))
     Path(item.archive_path).write_bytes(b"corrupt fixture")
     assert balance_evidence(db, *url_args).status == "unknown"

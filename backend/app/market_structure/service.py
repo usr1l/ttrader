@@ -83,7 +83,8 @@ async def refresh(db: Session, ticker: str, request: RefreshRequest) -> RefreshR
                         raise ValueError("SEC archive contains no settlement observations")
                     results.append(ingest(db, ticker, "fails", url, response.content,
                                           document.rows, document.coverage,
-                                          verified_days=document.settlement_days))
+                                          verified_days=document.settlement_days if document.verified_complete else (),
+                                          replace_complete=document.verified_complete))
             except Exception as exc:
                 results.append(record_error(db, ticker, "fails", url, f"{exc}. Original SEC ZIP import is available."))
     return RefreshResponse(ticker=ticker, results=results)

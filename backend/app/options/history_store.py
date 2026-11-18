@@ -42,7 +42,7 @@ def compute_iv_baseline(db: Session, ticker: str, *, as_of: datetime | None = No
     # Daily median IV across all contracts on that snapshot_date
     rows = (
         db.query(
-            OptionsHistory.snapshot_date,
+            func.date(OptionsHistory.snapshot_date).label("capture_day"),
             func.avg(OptionsHistory.iv).label("mean_iv"),
         )
         .filter(
@@ -51,8 +51,8 @@ def compute_iv_baseline(db: Session, ticker: str, *, as_of: datetime | None = No
             OptionsHistory.snapshot_date < end,
             OptionsHistory.iv.is_not(None),
         )
-        .group_by(OptionsHistory.snapshot_date)
-        .order_by(OptionsHistory.snapshot_date.asc())
+        .group_by(func.date(OptionsHistory.snapshot_date))
+        .order_by(func.date(OptionsHistory.snapshot_date).asc())
         .all()
     )
 

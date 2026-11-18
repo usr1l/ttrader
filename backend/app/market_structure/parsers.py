@@ -103,6 +103,7 @@ class FailsFile:
     coverage: tuple[date, date]
     settlement_days: tuple[date, ...]
     cusip_days: set[date]
+    verified_complete: bool
 
 
 def parse_fails_document(data: bytes, filename: str, ticker: str, *, check_cusip: str | None = None) -> FailsFile:
@@ -130,8 +131,17 @@ def parse_fails_document(data: bytes, filename: str, ticker: str, *, check_cusip
     seen = set()
     all_dates: set[date] = set()
     cusip_days = set()
+    count = total = 0
+    trailers = {}
     for item in reader:
         date_text = (item.get("SETTLEMENT DATE") or "").strip()
+        trailer = re.fullmatch(r"Trailer (record count|total quantity of shares) ([0-9]+)", date_text, re.I)
+        if not item.get("CUSIP") and trailer:
+            field = trailer[1].lower()
+            if field in trailers:
+                raise ValueError("Duplicate SEC trailer")
+            trailers[field] = int(trailer[2])
+            continue
         if not item.get("CUSIP") and date_text.lower().startswith(("file creation", "total records")):
             continue
         if None in item or any(value is None for value in item.values()):
@@ -146,6 +156,8 @@ def parse_fails_document(data: bytes, filename: str, ticker: str, *, check_cusip
             raise ValueError("SEC row has an invalid settlement date or CUSIP")
         if quantity != quantity.to_integral_value():
             raise ValueError("SEC fail quantity must be an integer")
+        count += 1
+        total += int(quantity)
         if cusip == check_cusip:
             cusip_days.add(settled)
         if item["SYMBOL"].strip().upper() != ticker:
@@ -159,7 +171,10 @@ def parse_fails_document(data: bytes, filename: str, ticker: str, *, check_cusip
                          description=(item.get("DESCRIPTION") or "").strip(),
                          reference_price=float(price) if price is not None else None))
     coverage = (min(all_dates), max(all_dates)) if all_dates else (start, end)
-    return FailsFile(rows, coverage, tuple(sorted(all_dates)), cusip_days)
+    if (("record count" in trailers and count != trailers["record count"])
+            or ("total quantity of shares" in trailers and total != trailers["total quantity of shares"])):
+        raise ValueError("SEC trailer totals differ from parsed records")
+    return FailsFile(rows, coverage, tuple(sorted(all_dates)), cusip_days, len(trailers) == 2)
 
 
 def parse_fails_file(data: bytes, filename: str, ticker: str) -> tuple[list[dict], tuple[date, date]]:

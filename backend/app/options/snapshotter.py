@@ -111,7 +111,7 @@ def _chain_to_rows(
     return rows
 
 
-def _persist_options_history(db: Session, rows: list[dict[str, Any]]) -> int:
+def _persist_options_history(db: Session, rows: list[dict[str, Any]], *, commit: bool = True) -> int:
     """Insert contract rows into options_history, dupes silently skipped."""
     inserted = 0
     for r in rows:
@@ -122,7 +122,8 @@ def _persist_options_history(db: Session, rows: list[dict[str, Any]]) -> int:
             inserted += 1
         except IntegrityError:
             continue
-    db.commit()
+    if commit:
+        db.commit()
     return inserted
 
 
@@ -154,6 +155,7 @@ def _persist_unusual_hits(
     ticker: str,
     as_of: datetime,
     flagged_df: pd.DataFrame,
+    *, commit: bool = True,
 ) -> int:
     if flagged_df.empty:
         return 0
@@ -185,7 +187,8 @@ def _persist_unusual_hits(
             inserted += 1
         except IntegrityError:
             continue
-    db.commit()
+    if commit:
+        db.commit()
     return inserted
 
 

@@ -150,7 +150,8 @@ def _normalized_values(rows: list[dict], ticker: str, date_field: str) -> dict[K
 def ingest(
     db: Session, ticker: str, dataset: str, url: str, raw: bytes, rows: list[dict],
     coverage: tuple[date, date] | None = None, *, manual: bool = False,
-    verified_days: tuple[date, ...] = (),
+    verified_days: tuple[date, ...] = (), commit: bool = True, retrieved_at: datetime | None = None,
+    replace_complete: bool = True,
 ) -> dict:
     _, date_field = DATASETS[dataset]
     values = _normalized_values(rows, ticker, date_field)
@@ -158,8 +159,8 @@ def ingest(
     path = archive_artifact(raw, checksum)
     status = "imported" if manual else "ok"
     try:
-        item = _artifact(db, ticker, dataset, url, checksum, status, utc_now())
-        now = utc_now()
+        item = _artifact(db, ticker, dataset, url, checksum, status, retrieved_at or utc_now())
+        now = retrieved_at or utc_now()
         item.retrieved_at, item.row_count, item.archive_path = now, len(rows), str(path)
         if coverage:
             item.coverage_start, item.coverage_end = coverage
@@ -176,7 +177,7 @@ def ingest(
                                       verified_days=[d.isoformat() for d in verified_days])
             db.add(release)
             db.flush()
-            if dataset == "fails" and previous is not None:
+            if dataset == "fails" and previous is not None and replace_complete:
                 # SEC members are complete replacement files. A shortened file can
                 # withdraw an edge date, but it cannot withdraw another URL's data.
                 previous_rows = db.execute(version_query(ticker, dataset).where(ResearchImport.source_url == url))
@@ -192,8 +193,12 @@ def ingest(
             # Restore source health after a transient failure without giving the
             # same bytes precedence over later corrections from overlapping files.
             db.add(ResearchRelease(import_id=item.id, observed_at=now, status="unchanged"))
-        db.commit()
+        if commit:
+            db.commit()
+        else:
+            db.flush()
     except Exception:
-        db.rollback()
+        if commit:
+            db.rollback()
         raise
     return {"dataset": dataset, "status": status, "rows": len(rows), "source_url": url}

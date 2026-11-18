@@ -79,6 +79,7 @@ class Settings(BaseSettings):
     training_model_dir: str = "models"
 
     # Public research sources. SEC recommends an identifying User-Agent with contact details.
+    fred_api_key: str | None = None
     sec_user_agent: str = "TTrader/0.1 personal research"
     research_tickers: str = ""
     research_provider_spacing_seconds: float = 1.0

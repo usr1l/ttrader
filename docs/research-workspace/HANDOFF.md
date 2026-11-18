@@ -21,6 +21,8 @@ FINRA short-interest and short-volume requests returned observations. The Octobe
 
 The checkpoint runs covered 127 distinct backend cases across the journal, public sources, queue, imports, investigations, sessions, identifiers, options and cache suites. Six frontend tests and two Playwright journeys passed. The browser journeys used the production build from an isolated Git export. A separate startup check ran the real scheduler without opening a browser and applied one shared report to two securities. Disposable SQLite checks preserved an existing watchlist entry across the upgrade from `b72e4d0396a1` to `0118e9150de4`, passed integrity and schema checks, and exercised a downgrade and re-upgrade of the review migration.
 
+The release audit ran against committed source files and disposable databases. All 262 backend tests, six frontend tests and two browser journeys passed. The app ran without the local GME study, optional strategy code or generated reports. SQLite retained the seeded watchlist through the audit migrations to `0119a0010003` and a downgrade and re-upgrade. Polygon authentication and pagination used a simulated provider. Live account entitlements remain unverified.
+
 Run these commands from the repository root. The backend reads database and archive settings during import. Set them before starting Python.
 
 ```bash
@@ -30,7 +32,7 @@ export HISTORY_DATA_DIR="$test_dir/archive"
 export SENTIMENT_WARMUP_ENABLED=false
 (
   cd backend
-  .venv/bin/python -m pytest -q tests/test_{research_journal,public_research,session_factors,collection_queue,collection_sources,manual_imports,research_review}.py
+  .venv/bin/python -m pytest -q
   .venv/bin/python -m alembic upgrade head
   .venv/bin/python -m alembic check
 )
@@ -57,7 +59,7 @@ Start with **one complete observation round trip plus its storage protections**.
 - [Price chart](../../frontend/src/components/PriceChart.tsx), [interval definitions](../../frontend/src/lib/candleIntervals.ts) and [research helpers](../../frontend/src/lib/research.ts). Existing overview statistics use daily candles. The chart already handles zoom, candle/area switching, volume and extended sessions. Lightweight Charts v5 supports synchronized panes and markers without a second chart library.
 - [Research API](../../backend/app/api/routes/research.py), [import service](../../backend/app/market_structure/service.py), [store](../../backend/app/market_structure/store.py), [parsers](../../backend/app/market_structure/parsers.py) and [models](../../backend/app/models/market_structure.py). Preserve old read endpoints as latest-value views. The refresh endpoint's in-process guard does not coordinate scheduler work. Current request limits do not implement a backfill to 2019.
 - [Scheduler](../../backend/app/scheduler/jobs.py), [startup](../../backend/app/main.py), [SQLite configuration](../../backend/app/database.py), [history cache](../../backend/app/data/history_cache.py), [history store](../../backend/app/data/history_store.py) and [options snapshotter](../../backend/app/options/snapshotter.py). The research cron reads a configured ticker list. Nightly options collection already serves a watchlist. Route overlapping research work through the durable queue without dropping prior consumers.
-- [Security lookup](../../backend/app/data/security_identifiers.py) resolves current identities. Add dated aliases for historical joins. [Wilder calculations](../../backend/app/research/gme/features.py) can be reused independently of GME-specific study rules. [Training service](../../backend/app/training/service.py) passes a current options snapshot into historical bar parsing. Keep that path out of point-in-time research.
+- [Security lookup](../../backend/app/data/security_identifiers.py) resolves current identities. Add dated aliases for historical joins. The original checkout contained Wilder calculations in the optional local file `backend/app/research/gme/features.py`. The shipped [journal factors](../../backend/app/research/journal_factors.py) implement the calculations for any ticker. The original training path copied current option snapshots onto historical bars. The audited [training service](../../backend/app/training/service.py) now stores historical aggregates with unknown open interest, implied volatility and Greeks.
 - [Existing public-research migration](../../backend/migrations/versions/b72e4d0396a1_add_public_research.py) and its parent are untracked in the handoff checkout. Check the actual Alembic heads before adding a migration. FastAPI applies migrations and starts scheduled jobs at startup. Use an isolated database, archive and controlled scheduler for verification.
 
 ## Original regression targets
@@ -70,4 +72,4 @@ Start with **one complete observation round trip plus its storage protections**.
 
 ## Coverage at the initial audit
 
-The audited [local price manifest](../../research/gme/data/audit.json) reports 1,973 GME daily rows from 2019-01-02 to 2026-11-05. The earlier read-only database check returned 212 GME short-interest rows from 2017-12-29 to 2026-10-15, 20 short-volume rows from 2026-10-09 to 2026-11-05, and 80 FTD rows from 2026-04-15 to 2026-10-14. These are checkout-specific counts. They do not establish continuous coverage, absence of events or what today's upstream sources will return. Preserve older local evidence and verify its provenance. Do not infer seven years of intraday or options data from daily-price coverage.
+The original checkout’s optional local price manifest (`research/gme/data/audit.json`) reports 1,973 GME daily rows from 2019-01-02 to 2026-11-05. The earlier read-only database check returned 212 GME short-interest rows from 2017-12-29 to 2026-10-15, 20 short-volume rows from 2026-10-09 to 2026-11-05, and 80 FTD rows from 2026-04-15 to 2026-10-14. These are checkout-specific counts. They do not establish continuous coverage, absence of events or what today's upstream sources will return. Preserve older local evidence and verify its provenance. Do not infer seven years of intraday or options data from daily-price coverage.

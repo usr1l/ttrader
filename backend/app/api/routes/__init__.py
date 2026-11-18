@@ -8,6 +8,7 @@ from app.api.routes import (
     source_evidence,
     options,
     research,
+    review,
     scanner,
     sentiment,
     signals,
@@ -23,6 +24,7 @@ api_router.include_router(stocks.router, prefix="/stocks", tags=["stocks"])
 api_router.include_router(watchlist.router, prefix="/watchlist", tags=["watchlist"])
 api_router.include_router(options.router, prefix="/options", tags=["options"])
 api_router.include_router(journal.router, prefix="/research", tags=["research journal"])
+api_router.include_router(review.router, prefix="/research", tags=["research review"])
 api_router.include_router(manual_imports.router, prefix="/research", tags=["evidence imports"])
 api_router.include_router(source_evidence.router, prefix="/research", tags=["source evidence"])
 api_router.include_router(research.router, prefix="/research", tags=["research"])

@@ -16,6 +16,7 @@ from app.data.market_sessions import EASTERN
 from app.models.journal import JournalBar, JournalListing
 from app.models.journal_schemas import INTRADAY
 from app.research.journal_factors import compute_factors
+from app.research.sessions import market_bounds
 from app.research.journal_identity import alias_on, aliases_for, ensure_listing, observation_day
 
 SOURCE = "yfinance"
@@ -114,11 +115,21 @@ def five_day_bars(rows: list[dict]) -> list[dict]:
 
 
 def capture(db: Session, ticker: str, interval: str, session: str, incoming: list[dict],
-            retrieved_at: datetime) -> list[JournalBar]:
+            retrieved_at: datetime, *, origin: str = "capture") -> list[JournalBar]:
     listing = ensure_listing(db, ticker)
     aliases = aliases_for(db, ticker)
     groups = {}
     for point in incoming:
+        if interval in {"1d", "5m"}:
+            moment = datetime.fromisoformat(point["timestamp"])
+            if interval == "1d":
+                bounds = market_bounds(observation_day(point["timestamp"]))
+                end = bounds[1] if bounds else None
+            else:
+                end = moment + timedelta(minutes=5)
+            if end and utc_iso(end) > utc_iso(retrieved_at):
+                # The first post-close observation creates a final version even if OHLCV is identical.
+                point = {**point, "interval_unfinished": True}
         alias = alias_on(aliases, observation_day(point["timestamp"]))
         owner = db.get(JournalListing, alias.listing_id) if alias else listing
         observed = {**point, "source_ticker": ticker, "security_id": owner.security_key,
@@ -136,7 +147,16 @@ def capture(db: Session, ticker: str, interval: str, session: str, incoming: lis
         if owner_id == listing.id:
             prior = [r for r in prior if not alias_on(aliases, observation_day(r.timestamp))]
         rows.extend(_capture_series(db, owner, interval, session, points, retrieved_at, prior))
+    new_bars = [r for r in rows if r in db.new]
     db.flush()
+    if interval in {"1d", "5m"}:
+        from app.research.review import scan_candidates
+
+        # A recently observed unfinished bar may reappear with identical values after close.
+        recent = utc_iso(utc_now() - timedelta(days=2))
+        observed = {point["timestamp"] for point in incoming if point["timestamp"] >= recent}
+        selected = {row.id for row in new_bars} | {r.id for r in rows if r.timestamp in observed}
+        scan_candidates(db, rows, selected, retrieved_at, origin)
     return sorted(rows, key=lambda row: row.timestamp)
 
 

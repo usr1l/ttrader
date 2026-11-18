@@ -36,7 +36,7 @@ def persist_uploads(db: Session, draft: JournalDraft) -> list[dict]:
     return items
 
 
-def save(db: Session, draft: JournalDraft, entry_id: int | None = None) -> dict:
+def save(db: Session, draft: JournalDraft, entry_id: int | None = None, *, commit: bool = True) -> dict:
     listing = ensure_listing(db, draft.ticker)
     request_id = str(draft.request_id) if draft.request_id and entry_id is None else None
     request_digest = None
@@ -108,7 +108,8 @@ def save(db: Session, draft: JournalDraft, entry_id: int | None = None) -> dict:
     db.add(current)
     db.flush()
     result = render_entry(db, entry, current)
-    db.commit()
+    if commit:
+        db.commit()
     return result
 
 

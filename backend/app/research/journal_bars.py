@@ -22,7 +22,7 @@ from app.research.journal_identity import alias_on, aliases_for, ensure_listing,
 SOURCE = "yfinance"
 BASIS = "Yahoo OHLC with auto_adjust=False; provider share volume"
 IDENTITY = "Provider symbol; historical listing identity unverified"
-FACTOR_METHOD = "RSI14 MACD12/26/9 EMA20 ATR14 return1 drawdown60 vol20 relvol20, session-aware v2"
+FACTOR_METHOD = "RSI14 MACD12/26/9 EMA20 ATR14 return1 drawdown60 vol20 relvol20, contiguous sessions v3"
 
 
 def utc_iso(value: datetime) -> str:

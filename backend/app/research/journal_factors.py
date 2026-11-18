@@ -4,6 +4,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from app.research.sessions import sessions_between
+
 
 def wilder_average(values: pd.Series, period: int = 14) -> pd.Series:
     """Seed with a full simple mean, then use Wilder's recursive smoothing.
@@ -80,6 +82,16 @@ def compute_factors(bars: list[dict], interval: str = "1d") -> list[dict[str, fl
         result = pd.concat([_price_factors(group) for _, group in frame.groupby(breaks.cumsum(), sort=False)]).sort_index()
         slot = local.dt.hour * 60 + local.dt.minute
         prior = frame.volume.groupby([session, slot]).transform(lambda col: col.shift().rolling(20).mean())
+    elif interval == "1d":
+        days = pd.to_datetime(frame.timestamp, utc=True).dt.tz_convert("America/New_York").dt.date
+        ordinal = {day: i for i, day in enumerate(sessions_between(days.min(), days.max()))}
+        positions = days.map(ordinal).dropna()
+        # Never turn a multi-session move across missing observations into a daily return.
+        segments = positions.diff().ne(1).cumsum()
+        eligible = frame.loc[positions.index]
+        pieces = [_price_factors(group) for _, group in eligible.groupby(segments, sort=False)]
+        result = (pd.concat(pieces) if pieces else _price_factors(frame.iloc[:0])).reindex(frame.index)
+        prior = eligible.volume.groupby(segments).transform(lambda v: v.shift().rolling(20).mean())
     else:
         result = _price_factors(frame)
         prior = frame.volume.shift(1).rolling(20).mean()

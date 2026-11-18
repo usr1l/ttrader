@@ -43,10 +43,22 @@ def test_intraday_prior_clock_slot_and_overnight_reset():
 
 
 def test_flat_series_and_missing_volume_preserve_warm_up():
-    rows = [candle(datetime(2026, 1, 1) + timedelta(days=i)) for i in range(61)]
+    dates = sessions_between(date(2026, 1, 1), date(2026, 4, 10))[:61]
+    rows = [candle(datetime(d.year, d.month, d.day, tzinfo=ET)) for d in dates]
     rows[49]["volume"] = None
     values = compute_factors(rows)
     assert values[13]["atr14"] == pytest.approx(2)
     assert values[58]["drawdown60_pct"] is None
     assert values[-1]["drawdown60_pct"] == values[-1]["volatility20_pct"] == 0
     assert values[-1]["relative_volume20"] is None
+
+
+def test_daily_returns_cross_holidays_but_restart_after_a_missing_session():
+    dates = [date(2026, 11, d) for d in (25, 26, 27, 30)] + [date(2026, 12, 2)]
+    rows = [candle(datetime(d.year, d.month, d.day, tzinfo=ET), close=n)
+            for d, n in zip(dates, [10, 1000, 11, 22, 30])]
+    values = compute_factors(rows)
+    assert all(v is None for v in values[1].values())  # Thanksgiving
+    assert values[2]["return_pct"] == pytest.approx(10)
+    assert values[3]["return_pct"] == 100
+    assert values[4]["return_pct"] is None  # Tuesday's bar is missing.

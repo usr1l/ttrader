@@ -17,9 +17,15 @@ The frontend is a React, TypeScript, Vite, Tailwind, React Query, Axios, and Tra
 - `src/components/ResizableSplit.tsx` provides persisted chart/research and Decision-panel sizes. Drag the dividers or use arrow keys; double-click or Enter resets.
 - `src/lib/researchApi.ts` and `src/hooks/useResearch.ts` connect research and extended-hours data.
 
-Research starts with GME on first use. Use **Track security** to add a ticker to the server-side tracked list. Tracking and watchlist pins are independent. Unattended enrollment backfill is pending.
+Research starts with GME on first use. Use **Track security** to add a ticker to the server-side tracked list. Tracking and watchlist pins are independent. Enrollment queues public history from January 2019 or a documented later listing date. Keep the backend running for collection. The browser can close.
 
 Select a bar, choose **Add observation**, and save the note with any source URLs or files. **Add dated event** also accepts a calendar date or a timestamp with a UTC offset. Reopening an entry restores its chart selection, shows its saved inputs and compares available corrections. **Range and data cutoff** restricts candles, factors, timeline entries and public market reports. A cutoff before the first verified collection can produce an empty result.
+
+In the panel below the chart, **Collection** shows observed coverage, internal gaps and jobs for the selected ticker. Inspect an individual source or expiration, retry a failure or pause a job. A dated ticker assignment requires a security identifier, listing identifier, exchange, inclusive dates and a supporting URL.
+
+**Import evidence** accepts UTF-8 CSV/TSV or a single-sheet XLSX. Specify the source, unit and evidence class. Preview the column mapping and prior versions, then confirm. Use stable external IDs for corrections. A complete population declaration applies only to the specified source, ticker, venue, condition and dates. Confirming it withdraws omitted records for that population. **Evidence** shows the normalized fields, original file and earlier versions.
+
+**Inbox** lists triggers under the rule version and inputs that produced them. A rescan places older episodes under Historical backfill. Accept an episode to add a journal entry, or annotate or dismiss it. **Investigations** pins the event definition, security universe, benchmark, matching rules, exclusions, outcomes and source versions. A few reported prints can establish examples. Measuring frequency requires documented coverage of matching and nonmatching days. Export a saved comparison as CSV or JSON. **Weekly digest** shows local review and journal activity.
 
 ## Development
 

@@ -274,3 +274,165 @@ def test_historical_bulk_artifact_remains_replayable_after_provider_ttl(source):
     queue("BBB", [b])
     assert run(source)
     assert len(source.fetches) == 1 and source.applied[-1] == (b, "BBB", CURRENT)
+
+
+def test_real_finra_adapter_fans_one_report_into_two_reproducible_series(tmp_path, monkeypatch):
+    import httpx
+    import respx
+    from app.market_structure.parsers import FINRA_VOLUME
+    from app.models.market_structure import ResearchImport, ShortSaleVolume
+    monkeypatch.setenv("HISTORY_DATA_DIR", str(tmp_path / "archive"))
+    get_settings.cache_clear()
+    issue = Batch("short_volume", None, DAY, DAY, lane="backfill")
+    queue("AAA", [issue])
+    queue("BBB", [issue])
+    raw = (b"Date|Symbol|ShortVolume|ShortExemptVolume|TotalVolume|Market\n"
+           b"20250703|AAA|10|2|40|Q\n20250703|BBB|12|3|48|Q\n")
+    with respx.mock(assert_all_called=True) as mock:
+        file = mock.get(f"{FINRA_VOLUME}CNMSshvol20250703.txt").mock(return_value=httpx.Response(200, content=raw))
+        assert asyncio.run(worker.run_one())
+        assert file.call_count == 1
+    with database.SessionLocal() as db:
+        amounts = db.scalars(select(ShortSaleVolume).order_by(ShortSaleVolume.ticker)).all()
+        assert [(r.ticker, int(r.short_volume)) for r in amounts] == [("AAA", 10), ("BBB", 12)]
+        imports = db.scalars(select(ResearchImport)).all()
+        assert len(imports) == 2 and len({r.checksum for r in imports}) == 1
+        assert Path(imports[0].archive_path).read_bytes() == raw
+        assert set(db.scalars(select(CollectionTarget.status))) == {"complete"}
+
+
+def test_pending_historical_index_revalidates_after_publication_lag(source):
+    b = Batch("fails", None, DAY - timedelta(days=30), DAY - timedelta(days=16), lane="backfill")
+    id_, = queue("AAA", [b])
+    source.outcomes[("", "AAA")] = Outcome("pending", "File not yet listed", retry_after=60)
+    assert run(source) and status("AAA", id_) == "pending"
+    assert not run(source)
+    source.clock.advance(seconds=61)
+    source.outcomes[("", "AAA")] = Outcome()
+    assert run(source) and status("AAA", id_) == "complete"
+    assert len(source.fetches) == 2
+
+
+def test_historical_poll_opportunity_keeps_both_lanes_moving(source):
+    queue("AAA", [Batch("short_volume", None, DAY - timedelta(days=1), DAY - timedelta(days=1), lane="backfill"),
+                  Batch("options", "AAA", DAY, DAY)])
+    assert asyncio.run(worker.run_one(clock=source.clock, prefer_backfill=True))
+    assert source.fetches[0].lane == "backfill"
+    assert run(source)
+    assert source.fetches[1].lane == "current"
+
+
+def test_later_listing_evidence_replans_enrollment_without_erasing_old_jobs(source):
+    day = datetime(2019, 2, 1, 17)
+    with database.SessionLocal() as db:
+        plan_tracking(db, "AAA", moment=day)
+        db.commit()
+        before = {job["id"] for job in list_jobs(db, "AAA", "daily_prices", None, 100, 0)["jobs"]}
+        plan_tracking(db, "AAA", moment=day, listing_date=date(2019, 1, 15),
+                      listing_source="https://fixture.example/listed")
+        db.commit()
+        prices = list_jobs(db, "AAA", "daily_prices", None, 100, 0)["jobs"]
+        assert before <= {job["id"] for job in prices}
+        assert any(job["status"] == "excluded" for job in prices)
+        assert min(job["start"] for job in prices if job["status"] == "queued") == date(2019, 1, 15)
+        assert coverage(db, "AAA", None, None, None)["listing_date"] == date(2019, 1, 15)
+        plan_tracking(db, "AAA", moment=day, listing_date=date(2019, 1, 2),
+                      listing_source="https://fixture.example/correction")
+        db.commit()
+        prices = list_jobs(db, "AAA", "daily_prices", None, 100, 0)["jobs"]
+        assert min(job["start"] for job in prices if job["status"] == "queued") == date(2019, 1, 2)
+
+
+def test_coverage_includes_prior_manual_history_with_no_collection_job(tmp_path, monkeypatch):
+    from app.market_structure.parsers import parse_short_volume
+    from app.market_structure.revisions import ingest
+    monkeypatch.setenv("HISTORY_DATA_DIR", str(tmp_path / "archive"))
+    get_settings.cache_clear()
+    with database.SessionLocal() as db:
+        for stamp, day in (("20250702", DAY - timedelta(days=1)), ("20250703", DAY)):
+            raw = f"Date|Symbol|ShortVolume|ShortExemptVolume|TotalVolume|Market\n{stamp}|AAA|2|1|8|Q\n"
+            ingest(db, "AAA", "short_volume", f"https://fixture.example/{stamp}", raw.encode(),
+                   parse_short_volume(raw, "AAA", day), (day, day))
+        summary, = coverage(db, "AAA", "short_volume", DAY, DAY)["datasets"]
+        assert (summary["first"], summary["last"], summary["observations"]) == (DAY, DAY, 1)
+        assert summary["counts"] == {} and summary["last_success"]
+
+
+def test_weekend_request_keeps_option_observation_date_and_last_equity_session(source):
+    with database.SessionLocal() as db:
+        manual_refresh(db, "AAA", {"daily_prices", "options"}, moment=datetime(2025, 7, 5, 15))
+        db.commit()
+        jobs = list_jobs(db, "AAA", None, None, 10, 0)["jobs"]
+        assert {job["dataset"]: job["start"] for job in jobs} == {"daily_prices": DAY, "options": date(2025, 7, 5)}
+
+
+def test_legacy_cache_counts_keep_unreadable_archives_and_separate_hot_cold_rows(source):
+    import pandas as pd
+    from app.data.history_cache import _partition_path, _write_partition
+    from app.models.db import PriceHistory
+    with database.SessionLocal() as db:
+        row = dict(ticker="AAA", timestamp=CURRENT, timeframe="1d", open=10, high=12, low=9, close=11, volume=20)
+        db.add(PriceHistory(**row))
+        db.commit()
+        path = _partition_path("equity_ohlcv", "AAA", DAY.year, DAY.month)
+        _write_partition(path, pd.DataFrame([row]))
+        _partition_path("equity_ohlcv", "AAA", DAY.year, DAY.month - 1).write_bytes(b"corrupt")
+        summary, = coverage(db, "AAA", "daily_prices", None, None, "1d")["legacy_cache"]
+        assert summary["sqlite_rows"] == 1 and summary["parquet_rows"] == 1
+        assert summary["recorded_days"] == 1 and summary["unreadable_partitions"] == ["2025-06"]
+        assert summary["first"] == summary["last"] == DAY.isoformat()
+
+
+def test_rate_limited_work_waits_for_provider_gate_inside_tick(source):
+    queue("AAA", [Batch("daily_prices", "AAA", DAY, DAY, "1d"), Batch("minute_prices", "AAA", DAY, DAY, "1m")])
+    assert run(source)
+    with database.SessionLocal() as db:
+        assert worker._provider_wait(db, source.clock()) == get_settings().research_provider_spacing_seconds
+    source.clock.advance(seconds=2)
+    assert run(source) and len(source.fetches) == 2
+
+
+def test_after_close_watchlist_catchup_only_reopens_an_earlier_snapshot(source):
+    from datetime import UTC
+    from app.research.collection_planner import catch_up_watchlist
+    job, = queue("AAA", [Batch("options", "AAA", DAY, DAY)], WATCHLIST)
+    assert run(source)
+    source.clock.advance(hours=7)
+    cutoff = source.clock().replace(tzinfo=UTC) - timedelta(minutes=45)
+    with database.SessionLocal() as db:
+        catch_up_watchlist(db, ["AAA"], cutoff, source.clock())
+        db.commit()
+    assert status("AAA", job) == "queued"
+    assert run(source)
+    assert len(source.fetches) == 2 and source.applied[-1][-1] == source.clock()
+    with database.SessionLocal() as db:
+        catch_up_watchlist(db, ["AAA"], cutoff, source.clock())
+        db.commit()
+    assert status("AAA", job) == "complete"
+
+
+def test_manual_only_coverage_uses_corrected_days_and_omits_withdrawn_measurements(tmp_path, monkeypatch):
+    from base64 import b64encode
+    from app.api.routes import manual_imports
+    monkeypatch.setenv("HISTORY_DATA_DIR", str(tmp_path / "archive"))
+    get_settings.cache_clear()
+    app = FastAPI()
+    app.include_router(manual_imports.router)
+    app.include_router(collection.router)
+    with TestClient(app) as api:
+        def submit(data):
+            draft = dict(ticker="BRK.B", dataset="print", source="Fixture exchange", unit="shares",
+                         filename="trades.csv", content_base64=b64encode(data.encode()).decode())
+            preview = api.post("/imports/preview", json=draft)
+            assert preview.status_code == 200, preview.text
+            result = api.post("/imports/confirm", json={**draft, "preview_token":preview.json()["preview_token"]})
+            assert result.status_code == 200, result.text
+        submit("id,date,size,operation\na,2024-05-01,100,report\nb,2024-05-02,70,report\n")
+        submit("id,date,size,operation\na,2024-05-03,110,report\nb,2024-05-02,,withdraw\n")
+        current, = api.get("/BRK.B/coverage").json()["datasets"]
+        assert current["dataset"] == "print" and current["counts"] == {}
+        assert (current["first"], current["last"], current["observations"]) == ("2024-05-03", "2024-05-03", 1)
+        assert not api.get("/BRK.B/coverage?end=2024-05-01").json()["datasets"]
+        submit("id,date,size,operation\na,2024-05-03,,withdraw\n")
+        withdrawn, = api.get("/BRK.B/coverage").json()["datasets"]
+        assert withdrawn["observations"] == 0 and withdrawn["first"] is None and withdrawn["last_success"]

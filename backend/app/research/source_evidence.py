@@ -104,6 +104,16 @@ def persist_rows(db: Session, *, dataset: str, scope: str, artifact, rows: list[
     return result
 
 
+def latest_evidence_query(*filters):
+    """Select the same active assertion for browsing, coverage, and withdrawals."""
+    ranked = select(SourceEvidence.id.label("id"), func.row_number().over(
+        partition_by=(SourceEvidence.dataset, SourceEvidence.scope, SourceEvidence.key),
+        order_by=(case((SourceEvidence.dataset.in_(("macro", "company_facts")), SourceEvidence.publication_day)).desc(),
+                  SourceEvidence.available_at.desc(), SourceEvidence.revision.desc())).label("rank")
+    ).where(*filters).subquery()
+    return select(SourceEvidence).join(ranked, ranked.c.id == SourceEvidence.id).where(ranked.c.rank == 1)
+
+
 def source_versions(db: Session, *, dataset=None, scope=None, ticker=None, start=None, end=None,
                     as_of=None, version_id=None, limit=500, offset=0, history=False):
     filters = []
@@ -121,12 +131,7 @@ def source_versions(db: Session, *, dataset=None, scope=None, ticker=None, start
     if history or version_id is not None:
         query = select(SourceEvidence).where(*filters)
     else:
-        ranked = select(SourceEvidence.id.label("id"), func.row_number().over(
-            partition_by=(SourceEvidence.dataset, SourceEvidence.scope, SourceEvidence.key),
-            order_by=(case((SourceEvidence.dataset.in_(("macro", "company_facts")), SourceEvidence.publication_day)).desc(),
-                      SourceEvidence.available_at.desc(), SourceEvidence.revision.desc())).label("rank")
-        ).where(*filters).subquery()
-        query = select(SourceEvidence).join(ranked, ranked.c.id == SourceEvidence.id).where(ranked.c.rank == 1)
+        query = latest_evidence_query(*filters)
     if start:
         query = query.where(SourceEvidence.day >= start)
     if end:

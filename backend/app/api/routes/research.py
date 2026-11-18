@@ -13,14 +13,12 @@ from app.data.factory import get_data_provider
 from app.database import get_db
 from app.market_structure.analysis import analyze_fail_events
 from app.market_structure.parsers import MAX_UPLOAD_BYTES, parse_fails_file, symbol
-from app.market_structure.service import refresh
 from app.market_structure.store import balance_evidence, fails, ingest, row_versions, short_activity
 from app.models.research_schemas import (
     BalanceEvidence, EventAnalysisResponse, FailsResponse, PublicRowVersion, RefreshRequest, RefreshResponse, ShortActivityResponse,
 )
 
 router = APIRouter()
-_refreshing: set[str] = set()
 
 
 def _ticker(ticker: str) -> str:
@@ -60,13 +58,17 @@ def get_balance(
 @router.post("/{ticker}/refresh", response_model=RefreshResponse)
 async def refresh_research(ticker: str, payload: RefreshRequest, db: Session = Depends(get_db)) -> RefreshResponse:
     ticker = _ticker(ticker)
-    if ticker in _refreshing:
-        raise HTTPException(409, "A public-data refresh is already running for this ticker")
-    _refreshing.add(ticker)
-    try:
-        return await refresh(db, ticker, payload)
-    finally:
-        _refreshing.discard(ticker)
+    from app.research.collection_planner import legacy_refresh
+    from app.research.collection_status import job_info
+    from app.models.collection import CollectionJob, CollectionTarget
+    from app.common.time import utc_now
+
+    ids = legacy_refresh(db, ticker, payload)
+    now = utc_now()
+    results = [job_info(db.get(CollectionJob, job_id), db.get(CollectionTarget, (job_id, ticker)), now)
+               for job_id in ids]
+    db.commit()
+    return RefreshResponse(ticker=ticker, results=results)
 
 
 @router.post("/{ticker}/fails/import", response_model=RefreshResponse)

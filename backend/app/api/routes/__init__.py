@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from app.api.routes import (
     backtest,
+    collection,
     journal,
     llm,
     manual_imports,
@@ -23,6 +24,7 @@ api_router = APIRouter()
 api_router.include_router(stocks.router, prefix="/stocks", tags=["stocks"])
 api_router.include_router(watchlist.router, prefix="/watchlist", tags=["watchlist"])
 api_router.include_router(options.router, prefix="/options", tags=["options"])
+api_router.include_router(collection.router, prefix="/research", tags=["research collection"])
 api_router.include_router(journal.router, prefix="/research", tags=["research journal"])
 api_router.include_router(review.router, prefix="/research", tags=["research review"])
 api_router.include_router(manual_imports.router, prefix="/research", tags=["evidence imports"])

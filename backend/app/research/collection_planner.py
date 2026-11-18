@@ -77,10 +77,39 @@ def _backfill(db: Session, ticker: str, start: date, end: date, today: date, dat
                     for first, last in _periods(start, end, unit)), TRACKING)
 
 
-def current_jobs(ticker: str, day: date, datasets: set[str]):
+def historical_recheck(db: Session, ticker: str, floor: date, today: date, now: datetime) -> None:
+    """Rotate historical revision checks through archived years and report months."""
+    yesterday = today - DAY
+    if yesterday < floor:
+        return
+    years = yesterday.year - floor.year + 1
+    year = floor.year + today.toordinal() % years
+    start = max(floor, date(year, 1, 1))
+    end = min(yesterday, date(year, 12, 31))
+    recheck = now - timedelta(hours=24)
+    batches = [Batch(ds, None if ds in SHARED else ticker, start, end,
+                     "1d" if ds == "daily_prices" else "", lane="backfill")
+               for ds in ("daily_prices", "short_interest", "filings", "fed", "macro")]
+    n_months = (yesterday.year - floor.year) * 12 + yesterday.month - floor.month + 1
+    from dateutil.relativedelta import relativedelta
+    month = floor.replace(day=1) + relativedelta(months=today.toordinal() % n_months)
+    first = max(floor, month)
+    last = min(yesterday, month + relativedelta(months=1) - DAY)
+    batches.extend(Batch("fails", None, a, b, lane="backfill") for a, b in _periods(first, last, "half_month"))
+    for session in sessions_between(first, last):
+        batches.append(Batch("short_volume", None, session, session, lane="backfill"))
+        if session >= today - relativedelta(years=2):
+            batches.append(Batch("flex", None, session, session, lane="backfill"))
+    enqueue(db, ticker, batches, TRACKING, recheck_before=recheck)
+
+
+def current_jobs(ticker: str, market_day: date, datasets: set[str], *, calendar_day: date | None = None):
     for ds in DATASETS:
         if ds not in datasets:
             continue
+        # Option snapshots and calendar releases carry their actual retrieval
+        # or announcement date, including weekends and exchange holidays.
+        day = market_day if ds in {"daily_prices", "minute_prices", "short_volume", "flex"} else (calendar_day or market_day)
         if ds == "fails":
             first, last = _fails_window(day)
             yield Batch(ds, None, first, last)
@@ -97,16 +126,31 @@ def plan_tracking(db: Session, ticker: str, *, moment: datetime | None = None,
     local = _now_local(now)
     today = local.date()
     state = db.get(CollectionEnrollment, ticker)
+    changed_boundary = False
     if state is None:
         state = CollectionEnrollment(ticker=ticker, start_date=listing_date, listing_source=listing_source)
         db.add(state)
-    elif listing_date is not None and state.start_date != listing_date:
-        raise ValueError("An enrolled listing date cannot change without reconciling historical coverage")
+    elif listing_date is not None:
+        changed_boundary = state.start_date != listing_date
+        state.start_date, state.listing_source = listing_date, listing_source
     floor = max(FLOOR, state.start_date or FLOOR)
     first = max(floor, state.last_planned + DAY if state.last_planned else floor)
-    # Calendar dates advance even during shutdown. The previous local day may have
-    # stopped mid-session; plan it again using canonical keys when restarting.
-    if state.last_planned and state.last_planned < today:
+    if changed_boundary:
+        owned = (CollectionTarget.ticker == ticker) & (CollectionTarget.consumers == TRACKING)
+        # Keep previously acquired evidence and explicit watchlist/manual requests.
+        # Replace overlapping work with properly clipped ranges, and reactivate
+        # eligible work if the date moves earlier on a subsequent correction.
+        early = select(CollectionJob.id).where(CollectionJob.start < floor)
+        db.execute(update(CollectionTarget).where(owned, CollectionTarget.job_id.in_(early),
+                   CollectionTarget.status.notin_(("cancelled", "paused"))).values(
+                   status="excluded", next_at=None, message="Outside the supplied listing window"))
+        db.execute(update(CollectionTarget).where(owned, CollectionTarget.status == "excluded",
+                   CollectionTarget.job_id.not_in(early)).values(
+                   status="queued", next_at=None, attempts=0, message=""))
+        first = floor
+    # The previous local day may have stopped mid-session; canonical keys
+    # deduplicate its catch-up without dropping a partially captured day.
+    elif state.last_planned and state.last_planned < today:
         first = max(floor, state.last_planned)
     _backfill(db, ticker, first, today - DAY, today, set(DATASETS))
     previous = state.last_planned
@@ -116,11 +160,13 @@ def plan_tracking(db: Session, ticker: str, *, moment: datetime | None = None,
     current = sessions_between(today - timedelta(days=10), today)
     market_day = current[-1] if current else today
     slot = local.replace(tzinfo=None, second=0, microsecond=0, minute=(local.minute // 5) * 5)
-    if state.last_capture_slot == slot:
+    if state.last_capture_slot == slot and not changed_boundary:
         return
     # The latest release remains eligible after market close and over weekends.
-    if previous != today or state.last_capture_slot is None:
-        enqueue(db, ticker, current_jobs(ticker, market_day, set(DATASETS)), TRACKING,
+    if previous != today or state.last_capture_slot is None or changed_boundary:
+        if previous:
+            historical_recheck(db, ticker, floor, today, now)
+        enqueue(db, ticker, current_jobs(ticker, market_day, set(DATASETS), calendar_day=today), TRACKING,
                 recheck_before=now - timedelta(hours=12))
     bounds = market_bounds(today)
     if bounds:
@@ -147,7 +193,7 @@ def recheck_retention(db: Session, moment: datetime) -> None:
         expired = (select(CollectionJob.id).join(CollectionResource)
                    .where(CollectionJob.dataset == dataset, CollectionJob.interval == interval,
                           CollectionJob.end < first_day, CollectionResource.digest.is_(None),
-                          CollectionJob.lease_token.is_(None)))
+                          (CollectionJob.lease_until.is_(None)) | (CollectionJob.lease_until <= moment)))
         db.execute(update(CollectionTarget).where(CollectionTarget.job_id.in_(expired),
                    CollectionTarget.status.in_(("queued", "pending", "retry")))
                    .values(status="gap", next_at=None, completed_at=moment,
@@ -163,13 +209,26 @@ def plan_due(db: Session, moment: datetime | None = None) -> None:
     db.commit()
 
 
+def catch_up_watchlist(db: Session, tickers: list[str], scheduled_at: datetime, moment: datetime) -> None:
+    """Replay a missed nightly trigger while an actual same-day capture is possible."""
+    day = _now_local(moment).date()
+    threshold = scheduled_at.astimezone(UTC).replace(tzinfo=None)
+    for ticker in tickers:
+        enqueue(db, ticker, [Batch("options", ticker, day, day)], WATCHLIST, recheck_before=threshold)
+
+
 def manual_refresh(db: Session, ticker: str, datasets: set[str], *, moment: datetime | None = None,
                    consumer: int = MANUAL) -> list[int]:
     now = moment or utc_now()
     day = _now_local(now).date()
     current = sessions_between(day - timedelta(days=10), day)
-    return enqueue(db, ticker, current_jobs(ticker, current[-1] if current else day, datasets), consumer,
-                   recheck_before=now - timedelta(minutes=5))
+    ids = enqueue(db, ticker, current_jobs(ticker, current[-1] if current else day, datasets, calendar_day=day), consumer,
+                  recheck_before=now - timedelta(minutes=5))
+    if consumer == MANUAL:
+        db.execute(update(CollectionTarget).where(CollectionTarget.job_id.in_(ids), CollectionTarget.ticker == ticker,
+                   CollectionTarget.status.in_(("setup", "failed"))).values(
+                   status="queued", attempts=0, next_at=None, completed_at=None))
+    return ids
 
 
 def legacy_refresh(db: Session, ticker: str, request, *, consumer: int = MANUAL, moment: datetime | None = None):

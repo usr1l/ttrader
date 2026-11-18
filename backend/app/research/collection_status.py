@@ -8,8 +8,10 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.common.time import utc_now
+from app.data.history_cache import cache_coverage
 from app.models.collection import CollectionEnrollment, CollectionJob, CollectionTarget
 from app.research.collection_queue import RUNNABLE, lock_writes
+from app.research.collection_measurements import measurements
 
 
 def utc(value: datetime | None) -> str | None:
@@ -87,8 +89,12 @@ def coverage(db: Session, ticker: str, dataset: str | None, start: date | None, 
     rows = db.execute(query.order_by(CollectionJob.start, CollectionJob.end))
     for job, target in rows:
         groups[(job.dataset, job.interval)].append((job, target))
+    stored = measurements(db, ticker, dataset, interval, start, end)
+    for key in stored:
+        groups.setdefault(key, [])
     if dataset and not groups:
         groups[(dataset, interval or "")] = []
+    legacy = cache_coverage(db, ticker, dataset, interval, start, end)
     enrollment = db.get(CollectionEnrollment, ticker)
     result = []
     now = utc_now()
@@ -100,7 +106,9 @@ def coverage(db: Session, ticker: str, dataset: str | None, start: date | None, 
         for job, target in items:
             status = state(job, target, now)
             counts[status] += 1
-            if target.first and target.last and (not start or target.last >= start) and (not end or target.first <= end):
+            if status == "excluded":
+                continue
+            if target.count and target.first and target.last and (not start or target.last >= start) and (not end or target.first <= end):
                 observed.append((target.first, target.last, target.count))
             if target.last_success:
                 success.append(target.last_success)
@@ -130,13 +138,25 @@ def coverage(db: Session, ticker: str, dataset: str | None, start: date | None, 
         sorted_obs = sorted(observed)
         count_known = all((not start or a >= start) and (not end or b <= end) and
                           (i == 0 or a > sorted_obs[i - 1][1]) for i, (a, b, _) in enumerate(sorted_obs))
-        result.append(dict(dataset=name, interval=interval,
-                           first=min((a for a, _, _ in observed), default=None),
-                           last=max((b for _, b, _ in observed), default=None),
-                           observations=sum(n for _, _, n in observed) if count_known and observed else None,
+        first = min((a for a, _, _ in observed), default=None)
+        last = max((b for _, b, _ in observed), default=None)
+        count = sum(n for _, _, n in observed) if count_known and observed else None
+        basis = "Source batch outcomes"
+        if (name, interval) in stored:
+            first, last, count, seen = stored[(name, interval)]
+            success.append(seen)
+            basis = "Distinct stored research observations"
+        else:
+            if start and first and first < start:
+                first = None
+            if end and last and last > end:
+                last = None
+        result.append(dict(dataset=name, interval=interval, first=first, last=last,
+                           observations=count, measurement_basis=basis,
                            counts=dict(counts), gaps=gaps, gap_count=gap_count,
                            last_success=utc(max(success)) if success else None,
                            next_retry=utc(min(retries)) if retries else None))
-    return dict(ticker=ticker, start=start, end=end, datasets=result,
+    return dict(ticker=ticker, start=start, end=end, datasets=result, legacy_cache=legacy,
                 identity_status="Listing date supplied" if enrollment and enrollment.start_date else "Listing date unresolved",
-                listing_date=enrollment.start_date if enrollment else None)
+                listing_date=enrollment.start_date if enrollment else None,
+                listing_source=enrollment.listing_source if enrollment else None)

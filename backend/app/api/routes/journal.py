@@ -45,7 +45,16 @@ def tracked(db: Session = Depends(get_db)):
 
 @router.put("/tracked/{ticker}", response_model=TrackedItem)
 def set_tracking(ticker: str, request: TrackingRequest, db: Session = Depends(get_db)):
+    from app.research.collection_planner import plan_tracking
+    from app.research.collection_queue import change_tracking
     listing = ensure_listing(db, valid_symbol(ticker))
+    change_tracking(db, listing.ticker, request.active)
+    if request.active:
+        try:
+            plan_tracking(db, listing.ticker, listing_date=request.listing_date,
+                          listing_source=str(request.listing_source) if request.listing_source else None)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
     if listing.enrolled_at is None and request.active:
         listing.enrolled_at = utc_now()
     listing.tracked = request.active

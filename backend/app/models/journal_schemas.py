@@ -97,6 +97,14 @@ class JournalEdit(JournalDraft):
 
 class TrackingRequest(BaseModel):
     active: bool
+    listing_date: date | None = None
+    listing_source: HttpUrl | None = None
+
+    @model_validator(mode="after")
+    def date_evidence(self):
+        if (self.listing_date is None) != (self.listing_source is None):
+            raise ValueError("Supply a listing date together with its supporting URL")
+        return self
 
 
 class BarEvidence(BaseModel):

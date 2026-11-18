@@ -73,10 +73,15 @@ def enqueue(db: Session, ticker: str, batches: Iterable[Batch], consumer: int, *
                    [dict(job_id=id_, ticker=ticker, consumers=consumer, status="gap" if gap else "queued",
                          message=gap or "", count=0, attempts=0, gaps=[]) for id_ in job_ids])
         if recheck_before is not None and not gap:
-            db.execute(update(CollectionTarget).where(
-                CollectionTarget.job_id.in_(job_ids), CollectionTarget.ticker == ticker,
-                CollectionTarget.status.in_(("complete", "partial")), CollectionTarget.last_success <= recheck_before,
-            ).values(status="queued", attempts=0, next_at=None, completed_at=None))
+            reopen = (CollectionTarget.job_id.in_(job_ids), CollectionTarget.ticker == ticker,
+                      CollectionTarget.status.in_(("complete", "partial")), CollectionTarget.last_success <= recheck_before)
+            stale = select(CollectionJob.resource_key).join(CollectionTarget).where(*reopen)
+            db.execute(update(CollectionResource).where(CollectionResource.key.in_(stale),
+                       CollectionResource.retrieved_at <= recheck_before,
+                       CollectionResource.expires_at > recheck_before).values(expires_at=recheck_before))
+            db.execute(update(CollectionTarget).where(*reopen).values(
+                       status="queued", attempts=0, next_at=None, completed_at=None, consumers=consumer))
+
     return ids
 
 

@@ -14,6 +14,7 @@ from app.database import SessionLocal
 settings = get_settings()
 log = get_logger("scheduler.jobs")
 _scheduler = BackgroundScheduler(timezone=settings.market_timezone)
+_watchlist_catchup_day = None
 
 
 def _is_market_window(now_local: datetime) -> bool:
@@ -133,23 +134,17 @@ def _sentiment_rollup_long_job() -> None:
 
 
 def _options_snapshot_job() -> None:
-    """Nightly per-watchlist-ticker options chain snapshot + unusual detection."""
-    from app.options.snapshotter import run_nightly_snapshot
+    """Schedule a capture for every existing consumer, including untracked watchlist pins."""
+    from app.options.snapshotter import _resolve_universe
+    from app.research.collection_planner import manual_refresh
+    from app.research.collection_queue import WATCHLIST
 
-    db = SessionLocal()
-    try:
-        result = asyncio.run(run_nightly_snapshot(db))
-        log.info(
-            "scheduler.options_snapshot.done",
-            tickers=result.tickers_run,
-            contracts_written=result.contracts_written,
-            flagged=result.flagged_inserted,
-            errors=result.errors,
-        )
-    except Exception as exc:  # pragma: no cover
-        log.warning("scheduler.options_snapshot.exception", error=str(exc))
-    finally:
-        db.close()
+    with SessionLocal() as db:
+        tickers = _resolve_universe(db)
+        for ticker in tickers:
+            manual_refresh(db, ticker, {"options"}, consumer=WATCHLIST)
+        db.commit()
+        log.info("scheduler.options_snapshot.queued", tickers=len(tickers))
 
 
 def _history_compaction_job() -> None:
@@ -171,27 +166,57 @@ def _history_compaction_job() -> None:
 
 def _research_refresh_job() -> None:
     from app.market_structure.parsers import symbol
-    from app.market_structure.service import refresh
     from app.models.research_schemas import RefreshRequest
+    from sqlalchemy import select
+    from app.models.journal import JournalListing
+    from app.research.collection_planner import legacy_refresh, manual_refresh
+    from app.research.collection_queue import CONFIGURED, TRACKING
+    from app.research.collection_types import DATASETS
+
+    with SessionLocal() as db:
+        for ticker in db.scalars(select(JournalListing.ticker).where(JournalListing.tracked.is_(True))):
+            manual_refresh(db, ticker, set(DATASETS), consumer=TRACKING)
+        db.commit()
 
     for raw in settings.research_tickers.split(","):
         if not raw.strip():
             continue
-        db = SessionLocal()
-        try:
-            ticker = symbol(raw)
-            result = asyncio.run(refresh(db, ticker, RefreshRequest()))
-            log.info("research.refresh.done", ticker=ticker, results=result.model_dump())
-        except Exception as exc:
-            log.warning("research.refresh.error", error=str(exc))
-        finally:
-            db.close()
+        with SessionLocal() as db:
+            try:
+                legacy_refresh(db, symbol(raw), RefreshRequest(), consumer=CONFIGURED)
+                db.commit()
+            except Exception as exc:
+                log.warning("research.refresh.schedule_error", ticker=raw, error=str(exc))
+
+
+def _collection_tick() -> None:
+    from app.options.snapshotter import _resolve_universe
+    from app.research.collection_planner import catch_up_watchlist, plan_due
+    from app.research.collection_worker import drain
+
+    global _watchlist_catchup_day
+    now = datetime.now(tz.gettz(settings.market_timezone))
+    trigger = CronTrigger.from_crontab(settings.options_snapshot_cron, timezone=settings.market_timezone)
+    scheduled = trigger.get_next_fire_time(None, now.replace(hour=0, minute=0, second=0, microsecond=0))
+    with SessionLocal() as db:
+        catch_up = scheduled and scheduled <= now and _watchlist_catchup_day != now.date()
+        if catch_up:
+            catch_up_watchlist(db, _resolve_universe(db), scheduled, now)
+        plan_due(db)
+        if catch_up:
+            _watchlist_catchup_day = now.date()
+    asyncio.run(drain())
 
 
 def start_scheduler() -> None:
     if _scheduler.running:
         return
 
+    _scheduler.add_job(
+        _collection_tick, trigger="interval", seconds=15, id="research_collection",
+        next_run_time=datetime.now(tz.gettz(settings.market_timezone)),
+        replace_existing=True, max_instances=1, coalesce=True,
+    )
     _scheduler.add_job(
         _research_refresh_job,
         trigger=CronTrigger.from_crontab(settings.research_refresh_cron, timezone=settings.market_timezone),

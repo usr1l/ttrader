@@ -41,30 +41,36 @@ def _naive_utc(value: datetime) -> datetime:
     return value.astimezone(UTC).replace(tzinfo=None) if value.tzinfo else value
 
 
-def claim_one(db: Session, now: datetime) -> Claim | None:
+def claim_one(db: Session, now: datetime, *, prefer_backfill: bool = False) -> Claim | None:
     lock_writes(db)
     today = now.replace(tzinfo=UTC).astimezone(ZoneInfo("America/New_York")).date()
-    historical = and_(CollectionJob.end < today, or_(CollectionJob.priority == 1,
-                                                      CollectionJob.dataset == "options"))
-    cache_valid = and_(CollectionResource.digest.is_not(None),
-                       or_(CollectionResource.expires_at > now, historical))
+    # A newly enrolled recipient may replay an old shared file indefinitely.
+    # Previously attempted recipients must revalidate stale indexes, notably
+    # when the report was not yet listed on a successful HTTP response.
+    needs_recheck = (select(CollectionTarget.job_id).where(CollectionTarget.job_id == CollectionJob.id, due(now),
+                     or_(CollectionTarget.status != "queued", CollectionTarget.attempts > 0,
+                         CollectionTarget.last_success.is_not(None), CollectionTarget.message != ""))
+                     .correlate(CollectionJob).exists())
+    historical = and_(CollectionJob.end < today, or_(CollectionJob.dataset == "options",
+                      and_(CollectionJob.priority == 1, ~needs_recheck)))
+    cache_valid = and_(CollectionResource.digest.is_not(None), or_(CollectionResource.expires_at > now, historical))
     providers_ready = and_(or_(CollectionProvider.available_at.is_(None), CollectionProvider.available_at <= now),
                           or_(CollectionProvider.lease_until.is_(None), CollectionProvider.lease_until <= now))
-    candidates = (select(CollectionJob, CollectionResource, CollectionProvider)
+    candidates = (select(CollectionJob, CollectionResource, CollectionProvider, cache_valid.label("cached"))
                   .join(CollectionResource, CollectionResource.key == CollectionJob.resource_key)
                   .join(CollectionProvider, CollectionProvider.name == CollectionJob.provider)
                   .where(CollectionJob.id.in_(select(CollectionTarget.job_id).where(due(now))),
                          or_(CollectionJob.lease_until.is_(None), CollectionJob.lease_until <= now),
                          or_(CollectionResource.lease_until.is_(None), CollectionResource.lease_until <= now),
                          or_(cache_valid, providers_ready))
-                  .order_by(CollectionJob.priority, CollectionJob.end.desc(), CollectionJob.id).limit(1))
+                  .order_by(CollectionJob.priority.desc() if prefer_backfill else CollectionJob.priority,
+                            CollectionJob.end.asc() if prefer_backfill else CollectionJob.end.desc(),
+                            CollectionJob.id).limit(1))
     selected = db.execute(candidates).first()
     if not selected:
         db.rollback()
         return None
-    job, resource, provider = selected
-    use_archive = job.end < today and (job.priority == 1 or job.dataset == "options")
-    cached = bool(resource.digest and ((resource.expires_at and resource.expires_at > now) or use_archive))
+    job, resource, provider, cached = selected
     token = str(uuid4())
     job.lease_token, job.lease_until = token, now + LEASE
     # Hold the artifact generation for the entire apply step so another batch cannot
@@ -186,7 +192,11 @@ def _apply(factory, claim: Claim, artifact: Artifact, apply, clock) -> None:
                 with db.begin_nested():
                     outcome = apply(db, claim.batch, artifact, ticker)
                     if outcome.children:
-                        recheck = now - timedelta(minutes=5) if claim.batch.lane == "current" else None
+                        recheck = None
+                        if claim.batch.lane == "current":
+                            recheck = now - timedelta(minutes=5)
+                        elif target.last_success:
+                            recheck = now - timedelta(hours=12)
                         enqueue(db, ticker, outcome.children, target.consumers, recheck_before=recheck)
             except SourceFailure as exc:
                 outcome = Outcome(exc.status, exc.detail, retry_after=exc.retry_after)
@@ -206,12 +216,12 @@ def _apply(factory, claim: Claim, artifact: Artifact, apply, clock) -> None:
         db.commit()
 
 
-async def run_one(*, factory=None, adapter=None, clock=utc_now) -> bool:
+async def run_one(*, factory=None, adapter=None, clock=utc_now, prefer_backfill: bool = False) -> bool:
     from app.research import collection_sources
     factory = factory or database.SessionLocal
     adapter = adapter or collection_sources
     with factory() as db:
-        claim = claim_one(db, clock())
+        claim = claim_one(db, clock(), prefer_backfill=prefer_backfill)
     if claim is None:
         return False
     try:
@@ -234,11 +244,35 @@ async def run_one(*, factory=None, adapter=None, clock=utc_now) -> bool:
     return True
 
 
+def _provider_wait(db: Session, now: datetime) -> float | None:
+    # If all runnable downloads are briefly rate-limited, wait for the first
+    # gate inside this tick. Otherwise a one-second provider limit would
+    # effectively permit just one request every 15 seconds.
+    eligible = (select(func.min(CollectionProvider.available_at)).select_from(CollectionJob)
+                .join(CollectionProvider, CollectionProvider.name == CollectionJob.provider)
+                .join(CollectionResource, CollectionResource.key == CollectionJob.resource_key)
+                .where(CollectionJob.id.in_(select(CollectionTarget.job_id).where(due(now))),
+                       CollectionProvider.available_at > now,
+                       or_(CollectionJob.lease_until.is_(None), CollectionJob.lease_until <= now),
+                       or_(CollectionProvider.lease_until.is_(None), CollectionProvider.lease_until <= now),
+                       or_(CollectionResource.lease_until.is_(None), CollectionResource.lease_until <= now)))
+    at = db.scalar(eligible)
+    return (at - now).total_seconds() if at else None
+
+
 async def drain(*, limit: int = 24, seconds: float = 12) -> int:
     started = monotonic()
     processed = 0
     while processed < limit and monotonic() - started < seconds:
-        if not await run_one():
+        # A sustained stream of nearly expiring intraday work still leaves
+        # a bounded share of poll opportunities for the historical queue.
+        historical_turn = (int(utc_now().replace(tzinfo=UTC).timestamp()) // 15 + processed) % 5 == 4
+        if await run_one(prefer_backfill=historical_turn):
+            processed += 1
+            continue
+        with database.SessionLocal() as db:
+            wait = _provider_wait(db, utc_now())
+        if wait is None or wait >= seconds - (monotonic() - started):
             break
-        processed += 1
+        await asyncio.sleep(max(wait, 0.01))
     return processed

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass
+from functools import lru_cache
 from datetime import datetime, timedelta
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -376,3 +377,73 @@ def hot_row_counts(db: Session) -> dict[str, int]:
         "equity_ohlcv": db.query(func.count(PriceHistory.id)).scalar() or 0,
         "options_chain": db.query(func.count(OptionsHistory.id)).scalar() or 0,
     }
+
+
+def _date_counts(db: Session, model, column, ticker: str, start, end, timeframe=None):
+    day = func.date(column)
+    query = select(day.label("day"), func.count(model.id)).where(model.ticker == ticker)
+    if timeframe:
+        query = query.where(model.timeframe == timeframe)
+    if start:
+        query = query.where(day >= start.isoformat())
+    if end:
+        query = query.where(day <= end.isoformat())
+    return {d: count for d, count in db.execute(query.group_by(day))}
+
+
+@lru_cache(maxsize=2048)
+def _partition_days(path: str, inode: int, size: int, modified_ns: int, kind: str) -> tuple:
+    """Cache day/interval counts, invalidated when compaction replaces the file."""
+    import pyarrow.compute as pc
+    column = "timestamp" if kind == "equity_ohlcv" else "snapshot_date"
+    columns = [column, "timeframe"] if kind == "equity_ohlcv" else [column]
+    projected = pq.ParquetFile(path).read(columns=columns)
+    days = pc.strftime(projected[column], format="%Y-%m-%d")
+    groups = {"day": days}
+    if kind == "equity_ohlcv":
+        groups["interval"] = projected["timeframe"]
+    table = pa.table(groups)
+    result = table.group_by(list(groups)).aggregate([(next(iter(groups)), "count")])
+    return tuple((r["day"], r.get("interval", ""), r["day_count"]) for r in result.to_pylist())
+
+
+def cache_coverage(db: Session, ticker: str, dataset: str | None, interval: str | None, start, end) -> list[dict]:
+    """Inventory stored price/chain rows without treating them as point-in-time evidence.
+
+    Hot and cold counts stay separate: a crash after publishing a partition
+    can temporarily leave the same rows in both layers.
+    """
+    result = []
+    kinds = (("daily_prices", "1d", "equity_ohlcv"), ("minute_prices", "1m", "equity_ohlcv"),
+             ("minute_prices", "5m", "equity_ohlcv"), ("options", "", "options_chain"))
+    for label, frequency, kind in kinds:
+        if dataset and label != dataset or interval and frequency != interval:
+            continue
+        model, column = ((PriceHistory, PriceHistory.timestamp) if kind == "equity_ohlcv"
+                         else (OptionsHistory, OptionsHistory.snapshot_date))
+        hot = _date_counts(db, model, column, ticker, start, end, frequency)
+        cold = {}
+        unreadable = []
+        directory = Path(get_settings().history_data_path) / kind / ticker
+        for path in sorted(directory.glob("????-??.parquet")):
+            month = path.stem
+            if start and month < start.isoformat()[:7] or end and month > end.isoformat()[:7]:
+                continue
+            try:
+                stat = path.stat()
+                rows = _partition_days(str(path), stat.st_ino, stat.st_size, stat.st_mtime_ns, kind)
+            except (OSError, ValueError, pa.ArrowException, KeyError):
+                unreadable.append(month)
+                continue
+            for day, frame, count in rows:
+                if frame != frequency or start and day < start.isoformat() or end and day > end.isoformat():
+                    continue
+                cold[day] = cold.get(day, 0) + count
+        if not hot and not cold and not unreadable:
+            continue
+        days = hot.keys() | cold.keys()
+        result.append(dict(dataset=label, interval=frequency, first=min(days, default=None),
+                           last=max(days, default=None), sqlite_rows=sum(hot.values()),
+                           parquet_rows=sum(cold.values()), recorded_days=len(days),
+                           unreadable_partitions=unreadable))
+    return result

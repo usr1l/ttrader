@@ -398,3 +398,35 @@ def test_unresolved_symbol_comparisons_identify_stock_and_benchmark_independentl
             assert all(r["benchmark_identity_status"] == "verified_listing" for r in updated["rows"])
             assert updated["summary"]["unresolved_identity_rows"] == 0
     assert api.get(f"{path}/{first['id']}").json() == first
+
+
+def test_known_split_excludes_mixed_price_captures_and_pins_distributions(api):
+    from app.research.collection_types import Artifact
+    from app.research.source_evidence import EvidenceRow, persist_rows
+
+    first, split, dividend = sessions_between(date(2025, 1, 6), date(2025, 1, 8))
+    seed("XYZ", [first], [100], retrieved=datetime(2025, 1, 6, 22, tzinfo=UTC))
+    seed("XYZ", [split, dividend], [50, 51], retrieved=datetime(2025, 1, 9, tzinfo=UTC))
+    seed("SPY", [first, split, dividend], [200, 201, 202])
+    definition = dict(question="What price return crossed the split?", event_type="price_move",
+                      event_definition="5% change in quoted closes", tickers=["XYZ"], benchmark="SPY",
+                      start=str(split), end=str(split), horizon_sessions=1)
+    with database.SessionLocal.begin() as db:
+        versions = persist_rows(db, dataset="corporate_actions", scope="provider-symbol:XYZ", ticker="XYZ",
+            artifact=Artifact(b"action fixture","https://example.org/split-and-dividend"),
+            rows=[EvidenceRow("split", split, {"kind":"splits","numerator":2,"denominator":1}, "split ratio"),
+                  EvidenceRow("dividend", dividend, {"kind":"dividends","amount":1}, "USD per share")])
+        ids = [r.id for r in versions]
+    inv = api.post("/investigations", json=definition).json()
+    pins = f"/investigations/{inv['id']}/pins"
+    original = api.get(f"{pins}/{inv['pins'][0]['id']}").json()
+    row, = original["rows"]
+    assert row["group"] == "excluded" and "share basis" in row["reason"]
+    assert row["action_version_ids"] == ids
+    assert {r["id"] for r in original["source_versions"]} == set(ids)
+    # A historical price restated on the post-split share basis permits the comparison.
+    seed("XYZ", [first], [50])
+    updated = api.post(pins).json()["rows"][0]
+    assert updated["move_pct"] == 0
+    assert updated["forward_return_pct"] == pytest.approx(2)
+    assert api.get(f"{pins}/{original['id']}").json() == original

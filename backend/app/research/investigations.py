@@ -16,6 +16,7 @@ from app.research.journal import find_revision, render_entry, timeline
 from app.research.journal_bars import archived, utc_iso
 from app.research.journal_identity import observation_day
 from app.research.sessions import market_bounds, sessions_between
+from app.research.source_evidence import source_versions
 
 
 def _note_ref(entry: dict, stance: str) -> dict:
@@ -60,7 +61,6 @@ def _category_events(db, definition, ticker, evidence):
 
 def _source_events(db, definition, ticker):
     from app.research.manual_imports import covered_days
-    from app.research.source_evidence import source_versions
 
     matches, unknown, facts = defaultdict(list), set(), {}
     filters = {key: getattr(definition, key) for key in ("source", "venue", "condition")}
@@ -133,6 +133,33 @@ def _daily(db, ticker, cutoff):
     return {observation_day(b.timestamp): b for b in archived(db, ticker, "1d", "regular", cutoff, None)}
 
 
+def _actions(db, ticker, definition, end):
+    actions = defaultdict(list)
+    offset = 0
+    while True:
+        page = source_versions(db, dataset="corporate_actions", ticker=ticker, start=definition.start,
+                               end=end, as_of=definition.as_of, limit=500, offset=offset)
+        for row in page:
+            if row["status"] == "reported":
+                actions[date.fromisoformat(row["day"])].append(row)
+        if len(page) < 500:
+            return actions
+        offset += len(page)
+
+
+def _window_actions(days, observations, actions, facts):
+    ids = []
+    mixed_split_basis = False
+    for day in days[1:]:
+        for action in actions.get(day, ()):
+            facts[action["id"]] = action
+            ids.append(action["id"])
+            if action["values"].get("kind") == "splits":
+                opened = market_bounds(day)[0].replace(tzinfo=None)
+                mixed_split_basis |= any(b.retrieved_at < opened for b in observations)
+    return ids, mixed_split_basis
+
+
 def _comparable_window(bars, days, cutoff):
     observations = [bars.get(d) for d in days]
     if any(b is None for b in observations):
@@ -191,11 +218,13 @@ def _signed_match(move, threshold, direction):
 def comparison(db: Session, definition: InvestigationDefinition) -> dict:
     benchmark = _daily(db, definition.benchmark, definition.as_of)
     # Include enough calendar days for the previous close and forward trading sessions.
+    action_end = definition.end + timedelta(days=2 * definition.horizon_sessions + 20)
     calendar = sessions_between(
         definition.start - timedelta(days=16),
-        definition.end + timedelta(days=2 * definition.horizon_sessions + 20),
+        action_end,
     )
     indices = {d: i for i, d in enumerate(calendar)}
+    benchmark_actions = _actions(db, definition.benchmark, definition, action_end)
     expected_days = [d for d in calendar if definition.start <= d <= definition.end]
     excluded = {(e.ticker, e.date): e.reason for e in definition.exclusions}
     evidence, facts, versions, rows = {}, {}, {}, []
@@ -207,8 +236,6 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
 
     source_evidence = []
     if definition.source_evidence:
-        from app.research.source_evidence import source_versions
-
         for link in definition.source_evidence:
             selected = source_versions(
                 db, version_id=link.version_id, history=True, as_of=definition.as_of, limit=1
@@ -235,6 +262,7 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
     security_days = set()
     for ticker in definition.tickers:
         bars = _daily(db, ticker, definition.as_of)
+        actions = benchmark_actions if ticker == definition.benchmark else _actions(db, ticker, definition, action_end)
         notes = (
             _category_events(db, definition, ticker, evidence)
             if definition.event_type == "journal_category"
@@ -285,6 +313,8 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
             benchmark_window = _comparable_window(benchmark, benchmark_days, definition.as_of)
             observed = [bars[d] for d in stock_days if d in bars]
             benchmark_observed = [benchmark[d] for d in benchmark_days if d in benchmark]
+            action_ids, mixed = _window_actions(stock_days, observed, actions, facts)
+            benchmark_action_ids, benchmark_mixed = _window_actions(benchmark_days, benchmark_observed, benchmark_actions, facts)
             for b in observed + benchmark_observed:
                 if b.id not in versions:
                     versions[b.id] = _bar_ref(b)
@@ -293,7 +323,12 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
                 benchmark_version_ids=[b.id for b in benchmark_observed],
                 identity_status=_identity_status(observed),
                 benchmark_identity_status=_identity_status(benchmark_observed),
+                action_version_ids=action_ids,
+                benchmark_action_version_ids=benchmark_action_ids,
             )
+            if mixed or benchmark_mixed:
+                row["reason"] = "A known split separates price captures with unverified common share basis"
+                continue
             if not stock_window or not benchmark_window:
                 row["reason"] = (
                     "Incomplete daily return window or changed listing/data basis"
@@ -353,6 +388,7 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
             "identity for the security or benchmark."
         )
     summary = dict(
+        return_basis="Quoted closing prices, excluding cash distributions",
         eligible=eligible,
         unresolved_identity_rows=unresolved,
         matches=sum(r["group"] == "match" for r in rows),

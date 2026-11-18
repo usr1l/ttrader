@@ -4,12 +4,12 @@ import { http } from '../../lib/api'
 import { attachmentUrl, journalError } from '../../lib/journalApi'
 
 type Summary={eligible:number;matches:number;ordinary:number;controls:number;excluded:number;unknown:number;
-  documented_examples:number;denominator:number|null;coverage_note:string}
+  documented_examples:number;denominator:number|null;coverage_note:string;return_basis?:string}
 type Definition={question:string;event_definition:string;event_type:string;tickers:string[];benchmark:string;start:string;end:string;as_of?:string|null}
 type Investigation={id:number;definition:Definition;pins:{id:number;created_at:string;summary:Summary}[]}
 type Row={date:string;ticker:string;group:string;move_pct:number|null;forward_return_pct:number|null;
   benchmark_return_pct:number|null;reason:string|null;bar_version_ids:number[];benchmark_version_ids:number[];
-  identity_status?:string;benchmark_identity_status?:string}
+  identity_status?:string;benchmark_identity_status?:string;action_version_ids?:number[];benchmark_action_version_ids?:number[]}
 type Pin={id:number;summary:Summary;rows:Row[];created_at:string;
   evidence:{entry_id:number;revision:number;stance:string;note:string;attachments:{url:string;filename:string}[]}[];
   source_evidence:{version_id:number;stance:string;dataset:string}[]}
@@ -83,7 +83,7 @@ function Comparison({inv}:{inv:Investigation}) {
     <div className="tool-controls"><label>Saved comparison<select value={pinId} onChange={e=>{setPinId(Number(e.target.value));setPage(0)}}>
       {inv.pins.map(v=><option key={v.id} value={v.id}>#{v.id} · {v.created_at}</option>)}</select></label>
       <button disabled={refresh.isPending} onClick={()=>refresh.mutate()}>Pin another comparison</button></div>
-    {p && <><p>{p.summary.coverage_note}</p><p>{p.summary.eligible} eligible · {p.summary.matches} matches · {p.summary.controls} comparable moves without event · {p.summary.ordinary} ordinary · {p.summary.unknown} unknown · {p.summary.excluded} excluded</p>
+    {p && <><p>{p.summary.coverage_note}</p><p>Return basis · {p.summary.return_basis ?? 'Quoted closing prices, excluding cash distributions'}</p><p>{p.summary.eligible} eligible · {p.summary.matches} matches · {p.summary.controls} comparable moves without event · {p.summary.ordinary} ordinary · {p.summary.unknown} unknown · {p.summary.excluded} excluded</p>
       <p>Verified denominator · {p.summary.denominator ?? 'Unknown'} · Documented examples · {p.summary.documented_examples}</p>
       <details><summary>Pinned definition and evidence</summary>
         <pre>{JSON.stringify(inv.definition,null,2)}</pre>
@@ -98,6 +98,8 @@ function Comparison({inv}:{inv:Investigation}) {
         <p>Initial move {pct(r.move_pct)} · Forward return {pct(r.forward_return_pct)} · Benchmark {pct(r.benchmark_return_pct)}</p>
         {r.reason && <p>{r.reason}</p>}
         {r.identity_status && <p>Security identity · {r.identity_status.replaceAll('_',' ')} · Benchmark identity · {r.benchmark_identity_status?.replaceAll('_',' ')}</p>}
+        {[...(r.action_version_ids??[]),...(r.benchmark_action_version_ids??[])].filter((v,i,ids)=>ids.indexOf(v)===i).map(id=>
+          <p key={id}><a href={http.getUri({url:`/research/source-evidence/version/${id}`,params:{as_of:inv.definition.as_of}})} target="_blank" rel="noreferrer">Corporate action #{id}</a></p>)}
         <p>Security bar versions · {r.bar_version_ids.join(', ') || 'None'}</p>
         <p>Benchmark bar versions · {r.benchmark_version_ids.join(', ') || 'None'}</p></details>)}
       <div className="tool-controls"><button disabled={!page} onClick={()=>setPage(page-1)}>Previous outcomes</button><button disabled={(page+1)*25>=rows.length} onClick={()=>setPage(page+1)}>Next outcomes</button></div>

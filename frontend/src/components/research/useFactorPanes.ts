@@ -37,7 +37,7 @@ export function useFactorPanes(chartRef: RefObject<IChartApi | null>, bars: Rese
       series.setData((bars ?? []).map(bar => {
         const time = Math.floor(Date.parse(bar.timestamp) / 1000) as UTCTimestamp
         const value = bar.factors[field]
-        return value === null ? {time} : {time, value}
+        return value == null ? {time} : {time, value}
       }))
     }
   }, [bars, rsi, macd])

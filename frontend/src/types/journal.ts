@@ -1,7 +1,10 @@
 import type { CandleIntervalKey } from '../types'
 import type { SessionCandle } from './research'
 
-export type Factors = { rsi: number | null; macd: number | null; signal: number | null; histogram: number | null }
+export type Factors = { rsi: number | null; macd: number | null; signal: number | null; histogram: number | null
+  ema20?: number | null; atr14?: number | null; return_pct?: number | null
+  drawdown60_pct?: number | null; volatility20_pct?: number | null; relative_volume20?: number | null
+}
 export type ResearchBar = SessionCandle & {
   listing_id: number
   identity: string

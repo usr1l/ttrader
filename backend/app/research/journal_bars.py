@@ -21,7 +21,7 @@ from app.research.journal_identity import alias_on, aliases_for, ensure_listing,
 SOURCE = "yfinance"
 BASIS = "Yahoo OHLC with auto_adjust=False; provider share volume"
 IDENTITY = "Provider symbol; historical listing identity unverified"
-FACTOR_METHOD = "Wilder RSI(14), MACD(12,26,9), v1"
+FACTOR_METHOD = "RSI14 MACD12/26/9 EMA20 ATR14 return1 drawdown60 vol20 relvol20, session-aware v2"
 
 
 def utc_iso(value: datetime) -> str:
@@ -159,7 +159,7 @@ def _capture_series(db: Session, listing: JournalListing, interval: str, session
         return prior
     times = sorted(by_time)
     inputs = [by_time[t] for t in times]
-    factors = compute_factors(inputs)
+    factors = compute_factors(inputs, interval)
     seen = utc_now()
     last_digest = ""
     rows = []

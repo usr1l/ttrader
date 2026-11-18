@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from app.common.time import utc_now
+from app.research.sessions import market_bounds
 from app.models.market_sessions import MarketSession, SessionCandle, SessionHistory
 
 EASTERN = ZoneInfo("America/New_York")
@@ -18,7 +19,12 @@ def session_at(timestamp: datetime, window: tuple[datetime, datetime] | None = N
         raise ValueError("Session observations require a timezone")
     local = timestamp.astimezone(EASTERN)
     clock = local.time().replace(tzinfo=None)
-    start, end = (x.astimezone(EASTERN).time().replace(tzinfo=None) for x in window) if window else (time(9, 30), time(16))
+    window = window or market_bounds(local.date())
+    if window is None:
+        if clock < time(4) or clock >= time(20):
+            return "overnight"
+        raise ValueError("No regular exchange session on this date")
+    start, end = (x.astimezone(EASTERN).time().replace(tzinfo=None) for x in window)
     if clock < time(4) or clock >= time(20):
         return "overnight"
     if clock < start:
@@ -70,8 +76,13 @@ def session_history(ticker: str, frame: pd.DataFrame, metadata: dict | None = No
         volume = int(volume) if pd.notna(volume) and isfinite(float(volume)) and float(volume) >= 0 else None
         window = windows.get(timestamp.astimezone(EASTERN).date())
         approximate_schedule |= window is None
+        try:
+            session = session_at(timestamp, window)
+        except ValueError:
+            skipped += 1
+            continue
         rows[timestamp] = SessionCandle(timestamp=timestamp, open=o, high=h, low=l, close=c,
-                                       volume=volume, session=session_at(timestamp, window))
+                                       volume=volume, session=session)
     candles = [rows[key] for key in sorted(rows)]
     counts = {session: sum(c.session == session for c in candles) for session in ("premarket", "regular", "after_hours", "overnight")}
     regular = [c for c in candles if c.session == "regular"]
@@ -83,7 +94,7 @@ def session_history(ticker: str, frame: pd.DataFrame, metadata: dict | None = No
         "The last regular bar is an observation, not a certified official close. Retrieval time does not establish quote freshness.",
     ]
     if approximate_schedule:
-        notes.append("Some dates lack provider trading windows; those session labels use the standard 09:30-16:00 Eastern schedule.")
+        notes.append("Some dates lack provider trading windows; those session labels use the XNYS exchange calendar.")
     if skipped:
         notes.append(f"Skipped {skipped} invalid or incomplete bars.")
     return SessionHistory(ticker=ticker, candles=candles, retrieved_at=utc_now(),

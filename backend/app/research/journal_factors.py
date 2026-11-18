@@ -42,13 +42,46 @@ def wilder_rsi(close: pd.Series, period: int = 14) -> pd.Series:
     return rsi.where(gains.notna() & losses.notna()).rename(f"rsi_{period}")
 
 
-def compute_factors(bars: list[dict]) -> list[dict[str, float | None]]:
-    """Use completed warm-ups and the first close as the recursive EMA seed."""
-    close = pd.Series([bar["close"] for bar in bars], dtype=float)
+def _price_factors(frame: pd.DataFrame) -> pd.DataFrame:
+    close = frame["close"]
     fast = close.ewm(span=12, adjust=False, min_periods=12).mean()
     slow = close.ewm(span=26, adjust=False, min_periods=26).mean()
     macd = fast - slow
     signal = macd.ewm(span=9, adjust=False, min_periods=9).mean()
-    values = pd.DataFrame({"rsi": wilder_rsi(close), "macd": macd, "signal": signal,
-                           "histogram": macd - signal})
-    return values.astype(object).where(values.notna(), None).to_dict("records")
+    previous = close.shift(1)
+    change = close.pct_change(fill_method=None) * 100
+    ranges = pd.concat([frame.high - frame.low, (frame.high - previous).abs(),
+                        (frame.low - previous).abs()], axis=1)
+    return pd.DataFrame({
+        "rsi": wilder_rsi(close), "macd": macd, "signal": signal, "histogram": macd - signal,
+        "ema20": close.ewm(span=20, adjust=False, min_periods=20).mean(),
+        "atr14": wilder_average(ranges.max(axis=1), 14), "return_pct": change,
+        "drawdown60_pct": (close / close.rolling(60).max() - 1) * 100,
+        "volatility20_pct": change.rolling(20).std(ddof=1),
+    })
+
+
+def compute_factors(bars: list[dict], interval: str = "1d") -> list[dict[str, float | None]]:
+    """Warm up recursive indicators on ordered bars of one listing and price basis.
+
+    Within-day indicators restart across exchange sessions and missing intraday
+    bars. Intraday relative volume uses prior bars at the same Eastern minute
+    and session, so the opening auction is never compared with midday volume.
+    """
+    if not bars:
+        return []
+    frame = pd.DataFrame(bars)
+    frame["volume"] = frame["volume"].astype(float)
+    minutes = {"1m": 1, "2m": 2, "5m": 5, "15m": 15, "30m": 30, "1h": 60}.get(interval)
+    if minutes:
+        local = pd.to_datetime(frame.timestamp, utc=True).dt.tz_convert("America/New_York")
+        day, session = local.dt.date, frame.session
+        breaks = day.ne(day.shift()) | session.ne(session.shift()) | local.diff().ne(pd.Timedelta(minutes=minutes))
+        result = pd.concat([_price_factors(group) for _, group in frame.groupby(breaks.cumsum(), sort=False)]).sort_index()
+        slot = local.dt.hour * 60 + local.dt.minute
+        prior = frame.volume.groupby([session, slot]).transform(lambda col: col.shift().rolling(20).mean())
+    else:
+        result = _price_factors(frame)
+        prior = frame.volume.shift(1).rolling(20).mean()
+    result["relative_volume20"] = frame.volume.div(prior.where(prior > 0))
+    return result.astype(object).where(result.notna(), None).to_dict("records")

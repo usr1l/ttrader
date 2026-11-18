@@ -8,12 +8,14 @@ export function BarEvidence({ bar, label }: {bar: ResearchBar; label: string}) {
   const facts = [
     ['Open', bar.open], ['High', bar.high], ['Low', bar.low], ['Close', bar.close], ['Volume', bar.volume],
     ['RSI (14)', bar.factors.rsi], ['MACD (12,26)', bar.factors.macd], ['Signal (9)', bar.factors.signal],
-    ['Histogram', bar.factors.histogram],
+    ['Histogram', bar.factors.histogram], ['EMA (20)', bar.factors.ema20], ['ATR (14)', bar.factors.atr14],
+    ['Return (%)', bar.factors.return_pct], ['60-bar drawdown (%)', bar.factors.drawdown60_pct],
+    ['20-bar volatility (%)', bar.factors.volatility20_pct], ['Relative volume (20)', bar.factors.relative_volume20],
   ] as const
   return <section aria-label={label} className="bar-evidence">
     <h4>{label} · v{bar.revision}</h4>
     <p>{bar.timestamp} · {bar.interval} · {bar.session.replaceAll('_', ' ')}</p>
-    <dl>{facts.map(([name, value]) => <div key={name}><dt>{name}</dt>
+    <dl>{facts.filter(([, v]) => v !== undefined).map(([name, value]) => <div key={name}><dt>{name}</dt>
       <dd>{value == null ? (name === 'Volume' ? 'Unknown' : 'Warm-up') : value.toLocaleString('en-US', {maximumFractionDigits: 6})}</dd></div>)}</dl>
     {bar.volume_status === 'ambiguous_provider_zero' && <p>The provider returned zero and can substitute zero for missing volume.</p>}
     <p>{bar.source} · {bar.basis}</p>

@@ -4,6 +4,7 @@ sqlalchemy
 pydantic-settings
 apscheduler
 pandas
+exchange-calendars>=4.8,<5
 numpy
 ta
 yfinance

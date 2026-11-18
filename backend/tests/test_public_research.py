@@ -390,7 +390,7 @@ def test_revision_migration_pins_only_surviving_legacy_state(db, tmp_path, monke
         conn.execute(text("""INSERT INTO fail_balances
             (id,ticker,cusip,settlement_date,quantity,description,import_id)
             VALUES (1,'GME','36467W109','2019-01-02',125,'GME',1)"""))
-    command.upgrade(config, "d4c2e680193b")
+    command.upgrade(config, "head")
     with Session(engine) as migrated:
         assert fails(migrated, "GME").records[0].quantity == 125
         versions = row_versions(migrated, "GME", "fails", date(2019, 1, 2), "36467W109", None)
@@ -451,3 +451,57 @@ def test_import_failure_before_projection_rolls_back_and_retries(db, monkeypatch
     assert short_activity(db, "GME").short_interest[0].shares_short == 100
     ingest(db, "GME", "short_interest", FINRA_INTEREST, b"new", new_rows)
     assert short_activity(db, "GME").short_interest[0].shares_short == 140
+
+
+def test_upgrade_repairs_an_existing_projection_with_out_of_order_sec_files(tmp_path, monkeypatch):
+    from datetime import UTC, datetime
+    import json
+    from pathlib import Path
+    from alembic import command
+    from alembic.config import Config
+    from sqlalchemy import create_engine, text
+    from sqlalchemy.orm import Session
+    from app.config import get_settings
+    from app.models.market_structure import FailBalance
+    from app.research.source_evidence import source_versions
+
+    url = f"sqlite:///{tmp_path / 'old-order.db'}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    get_settings.cache_clear()
+    backend = Path(__file__).resolve().parents[1]
+    config = Config(str(backend / "alembic.ini"))
+    config.set_main_option("script_location", str(backend / "migrations"))
+    command.upgrade(config, "0119a0010002")
+    engine = create_engine(url)
+    source = "https://www.sec.gov/files/data/fails-deliver-data/cnsfails202610a.zip"
+    day = "2026-10-01"
+    later, earlier = "2026-11-08 12:00:00", "2026-11-04 12:00:00"
+    payload = json.dumps(dict(quantity=8, description="Test", reference_price=None))
+    with engine.begin() as conn:
+        for id_, when in [(1, later), (2, earlier)]:
+            params = dict(id=id_, when=when, url=source, sha=str(id_) * 64)
+            conn.execute(text("""INSERT INTO research_imports
+                (id,ticker,dataset,source_url,checksum,status,first_seen_at,retrieved_at,row_count)
+                VALUES (:id,'ABC','fails',:url,:sha,'ok',:when,:when,1)"""), params)
+            conn.execute(text("""INSERT INTO research_releases (id,import_id,observed_at,status,verified_days)
+                VALUES (:id,:id,:when,'ok','["2026-10-01"]')"""), params)
+        conn.execute(text("""INSERT INTO research_row_versions (release_id,measurement_date,cusip,"values")
+            VALUES (2,:day,'123456789',:payload)"""), dict(day=day, payload=payload))
+        conn.execute(text("""INSERT INTO fail_balances (ticker,cusip,settlement_date,quantity,description,import_id)
+            VALUES ('ABC','123456789',:day,8,'Test',2)"""), dict(day=day))
+        conn.execute(text("""INSERT INTO source_scope_links (ticker,scope,first_seen_at)
+            VALUES ('ABC','provider-symbol:ABC',:when)"""), dict(when=earlier))
+        conn.execute(text("""INSERT INTO source_evidence_versions
+            (dataset,scope,key,revision,day,"values",unit,source_version,source_url,sha256,payload_digest,
+             available_at,first_seen_at,retrieved_at)
+            VALUES ('fails','provider-symbol:ABC','cnsfails202610a.zip:123456789:2026-10-01',1,:day,:payload,
+            'CNS balance shares','',:url,:sha,'fixture',:when,:when,:when)"""),
+            dict(day=day, payload=payload, url=source, sha='2' * 64, when=earlier))
+    command.upgrade(config, "head")
+    with Session(engine) as session:
+        assert session.scalars(select(FailBalance)).all() == []
+        assert not fails(session, "ABC").records
+        assert fails(session, "ABC", cutoff=datetime(2026, 11, 5, tzinfo=UTC)).records[0].quantity == 8
+        latest, = source_versions(session, dataset="fails")
+        assert latest["status"] == "withdrawn" and latest["sha256"] == '1' * 64
+    engine.dispose()

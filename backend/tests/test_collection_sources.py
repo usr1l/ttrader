@@ -248,3 +248,63 @@ def test_sec_coverage_is_not_a_matching_measurement_and_totals_are_validated(db)
     assert out.count==0 and out.first is None and out.last is None and "1 distinct" in out.detail
     with pytest.raises(ValueError, match="trailer totals"):
         apply(db,batch,file(2))
+
+
+def test_delayed_finra_receipt_preserves_latest_projection_and_both_cutoffs(db):
+    from app.market_structure.store import short_activity
+    from app.models.market_structure import ShortInterest
+    b = Batch("short_interest", "TEST", DAY, DAY)
+    def receive(amount, when):
+        apply(db, b, [{"symbolCode": "TEST", "settlementDate": "2026-10-15",
+                       "currentShortPositionQuantity": amount}], when=when)
+    receive(60, SEEN + timedelta(days=2))
+    receive(30, SEEN)
+    assert db.scalar(select(ShortInterest)).shares_short == 60
+    assert short_activity(db, "TEST").short_interest[0].shares_short == 60
+    assert short_activity(db, "TEST", SEEN).short_interest[0].shares_short == 30
+    assert source_versions(db, dataset="short_interest")[0]["values"]["shares_short"] == "60"
+    assert source_versions(db, dataset="short_interest", as_of=SEEN)[0]["values"]["shares_short"] == "30"
+
+
+def test_delayed_sec_file_cannot_restore_a_withdrawn_balance(db):
+    from hashlib import sha256
+    from app.market_structure.store import fails, row_versions
+    from app.models.market_structure import FailBalance
+
+    name = "cnsfails202610a"
+    url = f"https://www.sec.gov/files/data/fails-deliver-data/{name}.zip"
+    batch = Batch("fails", None, date(2026, 10, 1), date(2026, 10, 14), detail=url)
+    def archive(extra):
+        data = FTD + "20261002|123456789|TEST|2|TEST|.\n"
+        if extra:
+            data += "20261001|123456789|TEST|5|TEST|.\n"
+        data += f"Trailer record count {2 if extra else 1}\nTrailer total quantity of shares {7 if extra else 2}\n"
+        out = io.BytesIO()
+        with zipfile.ZipFile(out, "w") as z:
+            z.writestr(name + ".txt", data)
+        return out.getvalue()
+    later, earlier = archive(False), archive(True)
+    apply(db, batch, later, when=SEEN + timedelta(days=2))
+    apply(db, batch, earlier, when=SEEN)
+    assert [v.quantity for v in fails(db, "TEST").records] == [2]
+    assert [v.quantity for v in fails(db, "TEST", cutoff=SEEN).records] == [5, 2]
+    assert [v.quantity for v in db.scalars(select(FailBalance))] == [2]
+    day = date(2026, 10, 1)
+    versions = row_versions(db, "TEST", "fails", day, "123456789", None)
+    assert [v.status for v in versions] == ["reported", "withdrawn"]
+    ledger, = source_versions(db, dataset="fails", start=day, end=day)
+    assert ledger["status"] == "withdrawn" and ledger["sha256"] == sha256(later).hexdigest()
+    before, = source_versions(db, dataset="fails", start=day, end=day, as_of=SEEN)
+    assert before["values"]["quantity"] == 5 and before["sha256"] == sha256(earlier).hexdigest()
+
+
+def test_late_correction_between_matching_finra_reports(db):
+    from app.market_structure.store import short_activity
+    batch = Batch("short_interest", "TEST", DAY, DAY)
+    for offset, amount in [(0, 50), (4, 50), (2, 40)]:
+        payload = [{"symbolCode": "TEST", "settlementDate": "2026-10-15", "currentShortPositionQuantity": amount}]
+        apply(db, batch, payload, when=SEEN + timedelta(days=offset))
+    for offset, amount in [(0, 50), (2, 40), (4, 50)]:
+        at = SEEN + timedelta(days=offset)
+        assert short_activity(db, "TEST", at).short_interest[0].shares_short == amount
+        assert source_versions(db, dataset="short_interest", as_of=at)[0]["values"]["shares_short"] == str(amount)

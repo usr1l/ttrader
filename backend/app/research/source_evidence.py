@@ -60,12 +60,16 @@ def persist_rows(db: Session, *, dataset: str, scope: str, artifact, rows: list[
     archive_artifact(artifact.data, sha)
     known = {}
     revisions = {}
+    prior_releases = set()
     keys = sorted({row.key for row in rows})
     for i in range(0, len(keys), 500):
         for version in db.scalars(select(SourceEvidence).where(
                 SourceEvidence.dataset == dataset, SourceEvidence.scope == scope,
-                SourceEvidence.key.in_(keys[i:i + 500])).order_by(SourceEvidence.id)):
-            known[(version.key, version.source_version)] = version
+                SourceEvidence.key.in_(keys[i:i + 500])).order_by(SourceEvidence.retrieved_at, SourceEvidence.id)):
+            release = (version.key, version.source_version)
+            prior_releases.add(release)
+            if version.retrieved_at <= retrieved:
+                known[release] = version
             revisions[version.key] = max(revisions.get(version.key, 0), version.revision)
     result = []
     for row in rows:
@@ -82,7 +86,7 @@ def persist_rows(db: Session, *, dataset: str, scope: str, artifact, rows: list[
             result.append(prior)
             continue
         available = retrieved
-        if prior is None and row.verified_publication:
+        if release not in prior_releases and row.verified_publication:
             if published:
                 available = min(retrieved, published)
             elif row.publication_day and row.timezone:
@@ -98,6 +102,7 @@ def persist_rows(db: Session, *, dataset: str, scope: str, artifact, rows: list[
             available_at=available, first_seen_at=seen, retrieved_at=retrieved)
         db.add(version)
         known[release] = version
+        prior_releases.add(release)
         revisions[row.key] = revision
         result.append(version)
     db.flush()
@@ -109,7 +114,7 @@ def latest_evidence_query(*filters):
     ranked = select(SourceEvidence.id.label("id"), func.row_number().over(
         partition_by=(SourceEvidence.dataset, SourceEvidence.scope, SourceEvidence.key),
         order_by=(case((SourceEvidence.dataset.in_(("macro", "company_facts")), SourceEvidence.publication_day)).desc(),
-                  SourceEvidence.available_at.desc(), SourceEvidence.revision.desc())).label("rank")
+                  SourceEvidence.retrieved_at.desc(), SourceEvidence.revision.desc())).label("rank")
     ).where(*filters).subquery()
     return select(SourceEvidence).join(ranked, ranked.c.id == SourceEvidence.id).where(ranked.c.rank == 1)
 

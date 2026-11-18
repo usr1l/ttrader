@@ -3,18 +3,20 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date, datetime, timedelta
+from decimal import Decimal
 from fractions import Fraction
+from hashlib import sha256
 from html.parser import HTMLParser
+from pathlib import Path
 import json
 import re
 from urllib.parse import urlparse
 
 from app.market_structure.parsers import discover_fails_files, parse_fails_document, parse_short_interest, parse_short_volume
 from app.market_structure.revisions import ingest
-from app.models.market_structure import ResearchImport, ResearchRelease, ResearchRowVersion
-from sqlalchemy import select
+from app.models.market_structure import ResearchImport
 from app.research.collection_types import Outcome, SourceFailure
-from app.research.public_sources.market import aware, write_by_scope
+from app.research.public_sources.market import write_by_scope
 from app.research.public_sources.requests import NY, PAGE_SIZE, SERIES, interest_start, today
 from app.research.source_evidence import EvidenceRow, persist_rows
 
@@ -31,6 +33,31 @@ def _outcome(rows, message, children=()):
                    count=len(rows), children=list(children))
 
 
+def _mirror_reports(db, dataset, ticker, artifact, releases):
+    digest = sha256(artifact.data).hexdigest()
+    for release, versions in releases:
+        source = db.get(ResearchImport, release.import_id)
+        data = artifact.data
+        if source.checksum != digest:
+            data = Path(source.archive_path).read_bytes()
+            if sha256(data).hexdigest() != source.checksum:
+                raise ValueError("Archived report checksum mismatch")
+        receipt = replace(artifact, data=data, retrieved_at=release.observed_at)
+        points = []
+        for row in versions:
+            day, values = row.measurement_date, row.values
+            key, unit = str(day), "shares"
+            if dataset == "fails":
+                filename = urlparse(source.source_url).path.rsplit("/", 1)[-1]
+                key, unit = f"{filename}:{row.cusip}:{day}", "CNS balance shares"
+                values = dict(values, cusip=row.cusip, research_version_id=row.id) if values is not None else None
+            elif dataset == "short_volume":
+                total = Decimal(values["total_volume"])
+                values = dict(values, short_ratio=float(Decimal(values["short_volume"]) / total) if total else None)
+            points.append(EvidenceRow(key, day, values, unit))
+        write_by_scope(db, dataset, ticker, receipt, points)
+
+
 def finra(db, batch, artifact, ticker):
     if batch.dataset == "short_interest":
         data = json.loads(artifact.data)
@@ -44,18 +71,13 @@ def finra(db, batch, artifact, ticker):
         rows = parse_short_volume(artifact.data.decode("utf-8-sig"), ticker, batch.start)
         date_field = "trade_date"
     coverage = (interest_start(batch), batch.end) if batch.dataset == "short_interest" else (batch.start, batch.end)
+    releases = []
     ingest(db, ticker, batch.dataset, artifact.source_url, artifact.data, rows, coverage, commit=False,
-           retrieved_at=aware(artifact.retrieved_at).replace(tzinfo=None))
-    points = []
-    for row in rows:
-        day = row[date_field]
-        values = {k: (str(v) if hasattr(v, "as_tuple") else v) for k, v in row.items() if k not in (date_field, "ticker")}
-        if date_field == "trade_date":
-            total = row["total_volume"]
-            values["short_ratio"] = float(row["short_volume"] / total) if total else None
-        points.append(EvidenceRow(str(day), day, values, "shares"))
-    write_by_scope(db, batch.dataset, ticker, artifact, points)
-    return _outcome(points, "FINRA reported observations; absence does not establish zero")
+           retrieved_at=artifact.retrieved_at, mirrored_releases=releases)
+    _mirror_reports(db, batch.dataset, ticker, artifact, releases)
+    dates = [r[date_field] for r in rows]
+    return Outcome(detail="FINRA reported observations; absence does not establish zero", count=len(rows),
+                   first=min(dates, default=None), last=max(dates, default=None))
 
 
 def fails(db, batch, artifact, ticker):
@@ -75,19 +97,12 @@ def fails(db, batch, artifact, ticker):
     document = parse_fails_document(artifact.data, filename, ticker)
     if not document.settlement_days:
         raise SourceFailure("gap", "SEC archive contains no verifiable settlement days")
+    releases = []
     ingest(db, ticker, "fails", artifact.source_url, artifact.data, document.rows, document.coverage,
            verified_days=document.settlement_days if document.verified_complete else (),
-           replace_complete=document.verified_complete, commit=False, retrieved_at=aware(artifact.retrieved_at).replace(tzinfo=None))
-    latest = db.scalar(select(ResearchRelease.id).join(ResearchImport).where(
-        ResearchImport.dataset == "fails", ResearchImport.ticker == ticker, ResearchImport.source_url == artifact.source_url,
-        ResearchRelease.status.notin_(("error", "unchanged"))).order_by(ResearchRelease.id.desc()).limit(1))
-    points = []
-    for row in db.scalars(select(ResearchRowVersion).where(ResearchRowVersion.release_id == latest)):
-        # Preserve each report's separate assertion over a midmonth overlap.
-        key = f"{filename}:{row.cusip}:{row.measurement_date}"
-        values = dict(row.values, cusip=row.cusip, research_version_id=row.id) if row.values is not None else None
-        points.append(EvidenceRow(key, row.measurement_date, values, "CNS balance shares"))
-    write_by_scope(db, "fails", ticker, artifact, points)
+           replace_complete=document.verified_complete, commit=False, retrieved_at=artifact.retrieved_at,
+           mirrored_releases=releases)
+    _mirror_reports(db, "fails", ticker, artifact, releases)
     observed = [row["settlement_date"] for row in document.rows]
     verification = "Verified totals" if document.verified_complete else "Trailer completeness unverified"
     return Outcome(detail=f"{verification}; file covers {len(document.settlement_days)} distinct settlement dates",

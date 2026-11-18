@@ -22,7 +22,7 @@ from app.models.research_schemas import (
 def sources(db: Session, ticker: str, datasets: list[str], cutoff: datetime | None = None) -> list[SourceStatus]:
     stmt = (select(ResearchImport, ResearchRelease).join(ResearchRelease)
             .where(ResearchImport.ticker == ticker, ResearchImport.dataset.in_(datasets))
-            .order_by(ResearchRelease.id.desc()))
+            .order_by(ResearchRelease.observed_at.desc(), ResearchRelease.id.desc()))
     if cutoff is not None:
         stmt = stmt.where(ResearchRelease.observed_at <= cutoff_utc(cutoff))
     result = {}
@@ -75,7 +75,7 @@ def _release_baselines(history, cusip, selected_versions):
             if row.values is None:
                 by_source.pop(artifact.source_url, None)
             else:
-                by_source[artifact.source_url] = (release.id, row.values["quantity"])
+                by_source[artifact.source_url] = ((release.observed_at, release.id), row.values["quantity"])
             if row.id in selected_versions:
                 selected.add(row.measurement_date)
         if not selected:
@@ -161,7 +161,7 @@ def balance_evidence(db: Session, ticker: str, day: date, cusip: str, cutoff: da
         return unknown
     stmt = (select(ResearchRelease, ResearchImport).join(ResearchImport)
             .where(ResearchImport.ticker == ticker, ResearchImport.dataset == "fails",
-                   ResearchRelease.status.notin_(("error", "unchanged"))).order_by(ResearchRelease.id.desc()))
+                   ResearchRelease.status.notin_(("error", "unchanged"))).order_by(ResearchRelease.observed_at.desc(), ResearchRelease.id.desc()))
     if cutoff:
         stmt = stmt.where(ResearchRelease.observed_at <= cutoff_utc(cutoff))
     seen = set()

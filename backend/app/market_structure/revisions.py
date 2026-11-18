@@ -64,7 +64,7 @@ def version_query(ticker: str, dataset: str, cutoff: datetime | None = None):
             .where(ResearchImport.ticker == ticker, ResearchImport.dataset == dataset))
     if cutoff is not None:
         stmt = stmt.where(ResearchRelease.observed_at <= cutoff_utc(cutoff))
-    return stmt.order_by(ResearchRelease.id, ResearchRowVersion.id)
+    return stmt.order_by(ResearchRelease.observed_at, ResearchRelease.id, ResearchRowVersion.id)
 
 
 def active_versions(history):
@@ -80,7 +80,7 @@ def active_versions(history):
     result = {}
     for (day, cusip, _url), record in by_source.items():
         previous = result.get((day, cusip))
-        if previous is None or previous[1].id < record[1].id:
+        if previous is None or (previous[1].observed_at, previous[1].id) < (record[1].observed_at, record[1].id):
             result[(day, cusip)] = record
     return result
 
@@ -147,11 +147,53 @@ def _normalized_values(rows: list[dict], ticker: str, date_field: str) -> dict[K
     return values
 
 
+def _snapshot_rows(db, release, values):
+    rows = [ResearchRowVersion(release_id=release.id, measurement_date=day, cusip=cusip, values=payload)
+            for (day, cusip), payload in values.items()]
+    db.add_all(rows)
+    db.flush()
+    return rows
+
+
+def _reconcile_later_receipts(db, source, snapshot, values, mirrored):
+    """Complete any later receipt whose meaning changed after a delayed import."""
+    later = source.where(ResearchRelease.observed_at > snapshot.observed_at,
+                         ResearchRelease.status != "error").order_by(ResearchRelease.observed_at, ResearchRelease.id)
+    following = db.scalar(later.limit(1))
+    if not following:
+        return
+    if following.status == "unchanged" and following.import_id != snapshot.import_id:
+        # This confirmation was originally redundant. It now records a return
+        # to previously observed bytes after the newly discovered correction.
+        template = db.scalar(source.where(ResearchRelease.import_id == following.import_id,
+                             ResearchRelease.observed_at <= following.observed_at,
+                             ResearchRelease.status.notin_(("error", "unchanged")))
+                             .order_by(ResearchRelease.observed_at.desc(), ResearchRelease.id.desc()).limit(1))
+        if template:
+            following.status = template.status
+            following.full_replacement = template.full_replacement
+            following.verified_days = template.verified_days
+            restored = {(r.measurement_date, r.cusip): r.values for r in db.scalars(
+                select(ResearchRowVersion).where(ResearchRowVersion.release_id == template.id,
+                                                  ResearchRowVersion.values.is_not(None)))}
+            mirrors = _snapshot_rows(db, following, restored)
+            mirrored.append((following, mirrors))
+            values.update({key: value for key, value in restored.items() if key not in values})
+
+    complete = db.scalar(later.where(ResearchRelease.full_replacement).limit(1))
+    if complete:
+        stored = set(db.execute(select(ResearchRowVersion.measurement_date, ResearchRowVersion.cusip)
+                                .where(ResearchRowVersion.release_id == complete.id)).tuples())
+        omitted = {key: None for key, value in values.items() if value is not None and key not in stored}
+        if omitted:
+            mirrored.append((complete, _snapshot_rows(db, complete, omitted)))
+
+
 def ingest(
     db: Session, ticker: str, dataset: str, url: str, raw: bytes, rows: list[dict],
     coverage: tuple[date, date] | None = None, *, manual: bool = False,
     verified_days: tuple[date, ...] = (), commit: bool = True, retrieved_at: datetime | None = None,
-    replace_complete: bool = True,
+    replace_complete: bool = True, mirrored_releases: list | None = None,
 ) -> dict:
     _, date_field = DATASETS[dataset]
     values = _normalized_values(rows, ticker, date_field)
@@ -159,40 +201,49 @@ def ingest(
     path = archive_artifact(raw, checksum)
     status = "imported" if manual else "ok"
     try:
-        item = _artifact(db, ticker, dataset, url, checksum, status, retrieved_at or utc_now())
         now = retrieved_at or utc_now()
-        item.retrieved_at, item.row_count, item.archive_path = now, len(rows), str(path)
+        if now.tzinfo is not None:
+            now = cutoff_utc(now)
+        item = _artifact(db, ticker, dataset, url, checksum, status, now)
+        item.first_seen_at = min(item.first_seen_at, now)
+        item.retrieved_at = max(item.retrieved_at, now)
+        item.row_count, item.archive_path = len(rows), str(path)
         if coverage:
             item.coverage_start, item.coverage_end = coverage
 
         source = (select(ResearchRelease).join(ResearchImport)
-                  .where(ResearchImport.ticker == ticker, ResearchImport.dataset == dataset, ResearchImport.source_url == url)
-                  .order_by(ResearchRelease.id.desc()).limit(1))
-        previous = db.scalar(source)
-        latest_snapshot = previous
+                  .where(ResearchImport.ticker == ticker, ResearchImport.dataset == dataset, ResearchImport.source_url == url))
+        earlier = (source.where(ResearchRelease.observed_at <= now)
+                   .order_by(ResearchRelease.observed_at.desc(), ResearchRelease.id.desc()).limit(1))
+        previous = db.scalar(earlier)
+        snapshot = previous
         if previous and previous.status in {"error", "unchanged"}:
-            latest_snapshot = db.scalar(source.where(ResearchRelease.status.notin_(("error", "unchanged"))))
-        if latest_snapshot is None or latest_snapshot.import_id != item.id or latest_snapshot.status == "legacy":
-            release = ResearchRelease(import_id=item.id, observed_at=now, status=status,
-                                      verified_days=[d.isoformat() for d in verified_days])
-            db.add(release)
+            snapshot = db.scalar(earlier.where(ResearchRelease.status.notin_(("error", "unchanged"))))
+        if snapshot is None or snapshot.import_id != item.id or snapshot.status == "legacy":
+            snapshot = ResearchRelease(import_id=item.id, observed_at=now, status=status,
+                                       full_replacement=dataset == "fails" and replace_complete,
+                                       verified_days=[d.isoformat() for d in verified_days])
+            db.add(snapshot)
             db.flush()
-            if dataset == "fails" and previous is not None and replace_complete:
-                # SEC members are complete replacement files. A shortened file can
-                # withdraw an edge date, but it cannot withdraw another URL's data.
-                previous_rows = db.execute(version_query(ticker, dataset).where(ResearchImport.source_url == url))
-                for key in active_versions(previous_rows):
+            if snapshot.full_replacement and previous is not None:
+                prior = db.execute(version_query(ticker, dataset).where(ResearchImport.source_url == url,
+                                                                        ResearchRelease.observed_at <= now))
+                for key in active_versions(prior):
                     values.setdefault(key, None)
+            current_rows = _snapshot_rows(db, snapshot, values)
 
-            db.add_all(ResearchRowVersion(release_id=release.id, measurement_date=day,
-                                          cusip=cusip, values=payload)
-                       for (day, cusip), payload in values.items())
-            db.flush()
+            extra_releases = []
+            _reconcile_later_receipts(db, source, snapshot, values, extra_releases)
+            if mirrored_releases is not None:
+                mirrored_releases.extend(extra_releases)
             _apply_latest(db, ticker, dataset, values)
-        elif previous.status == "error":
-            # Restore source health after a transient failure without giving the
-            # same bytes precedence over later corrections from overlapping files.
-            db.add(ResearchRelease(import_id=item.id, observed_at=now, status="unchanged"))
+        else:
+            current_rows = (db.scalars(select(ResearchRowVersion).where(ResearchRowVersion.release_id == snapshot.id)).all()
+                            if mirrored_releases is not None else [])
+            if previous.status == "error" or previous.observed_at != now:
+                db.add(ResearchRelease(import_id=item.id, observed_at=now, status="unchanged"))
+        if mirrored_releases is not None:
+            mirrored_releases.insert(0, (snapshot, current_rows))
         if commit:
             db.commit()
         else:

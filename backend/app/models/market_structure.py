@@ -83,6 +83,7 @@ class ResearchRelease(Base):
     error: Mapped[str | None] = mapped_column(String(512))
     # Existing sources supply no verified, revision-specific publication time.
     # Observation time (UTC) is the conservative availability bound.
+    full_replacement: Mapped[bool] = mapped_column(default=False, server_default="0")
     verified_days: Mapped[list[str]] = mapped_column(JSON, default=list)
 
 

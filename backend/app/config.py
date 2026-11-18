@@ -80,7 +80,8 @@ class Settings(BaseSettings):
 
     # Public research sources. SEC recommends an identifying User-Agent with contact details.
     sec_user_agent: str = "TTrader/0.1 personal research"
-    research_tickers: str = "GME"
+    research_tickers: str = ""
+    research_provider_spacing_seconds: float = 1.0
     research_refresh_cron: str = "15 19 * * 1-5"
 
     # Nightly schedule

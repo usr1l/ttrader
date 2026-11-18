@@ -261,3 +261,24 @@ def test_concurrent_create_retry_persists_one_observation(feed):
     assert create({**draft, "note": "different"}).status_code == 409
     with database.SessionLocal() as db:
         assert db.scalar(select(func.count()).select_from(JournalEntry)) == 1
+
+
+def test_late_daily_correction_uses_receipts_for_its_own_date(feed):
+    start = datetime(2025, 4, 1, tzinfo=UTC)
+    points, _ = parse_provider_bars(feed.data.iloc[:2], "1d")
+    a, b = points
+    corrected = dict(a, volume=12000)
+    with database.SessionLocal() as db:
+        def receive(day, point):
+            rows = capture(db, "GME", "1d", "regular", [point], start + timedelta(days=day))
+            db.commit()
+            return rows
+        original = receive(1, a)[0].id
+        receive(8, b)
+        first, second = receive(4, corrected)
+        assert first.observation["volume"] == 12000
+        assert first.id != original and db.get(JournalBar, original).observation["volume"] == 10000
+        assert second.retrieved_at == (start + timedelta(days=8)).replace(tzinfo=None)
+        ids = [first.id, second.id]
+        assert [r.id for r in receive(9, corrected)] == ids
+        assert [r.id for r in receive(7, a)] == ids

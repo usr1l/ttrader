@@ -164,15 +164,18 @@ def _capture_series(db: Session, listing: JournalListing, interval: str, session
                     retrieved_at: datetime, prior: list[JournalBar]) -> list[JournalBar]:
     previous = {r.timestamp: r for r in prior}
     by_time = {stamp: row.observation for stamp, row in previous.items()}
-    key = f"{interval}:{session}"
-    retrieved = utc_iso(retrieved_at)
-    watermark = listing.series_retrieved.get(key, "")
+    receipt = datetime.fromisoformat(utc_iso(retrieved_at)).replace(tzinfo=None)
     changed = False
     for point in incoming:
-        if retrieved >= watermark or point["timestamp"] not in previous:
-            changed |= by_time.get(point["timestamp"]) != point
-            by_time[point["timestamp"]] = point
-    listing.series_retrieved = {**listing.series_retrieved, key: max(watermark, retrieved)}
+        stamp = point["timestamp"]
+        old = previous.get(stamp)
+        if old and receipt < (old.last_confirmed_at or old.retrieved_at):
+            continue
+        if old and old.observation == point:
+            old.last_confirmed_at = receipt
+        else:
+            changed = True
+            by_time[stamp] = point
     expected_previous = [""] + [r.digest for r in prior[:-1]]
     if not changed and all(row.factor_method == FACTOR_METHOD and row.previous_digest == parent
                            for row, parent in zip(prior, expected_previous)):
@@ -196,8 +199,9 @@ def _capture_series(db: Session, listing: JournalListing, interval: str, session
             digest = sha256(json.dumps(content, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
             row = JournalBar(listing_id=listing.id, interval=interval, session_mode=session, timestamp=stamp,
                              revision=revision, first_seen_at=seen,
-                             retrieved_at=(datetime.fromisoformat(retrieved).replace(tzinfo=None)
-                                           if old is None or old.observation != point else old.retrieved_at),
+                             retrieved_at=old.retrieved_at if old and old.observation == point else receipt,
+                             last_confirmed_at=((old.last_confirmed_at or old.retrieved_at)
+                                                if old and old.observation == point else receipt),
                              source=SOURCE, basis=BASIS, observation=point, factors=factor,
                              previous_digest=last_digest, digest=digest, factor_method=FACTOR_METHOD)
             db.add(row)

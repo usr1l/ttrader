@@ -49,6 +49,7 @@ class JournalBar(Base):
     revision: Mapped[int] = mapped_column(Integer)
     first_seen_at: Mapped[datetime] = mapped_column(DateTime)
     retrieved_at: Mapped[datetime] = mapped_column(DateTime)
+    last_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime)
     source: Mapped[str] = mapped_column(String(64))
     basis: Mapped[str] = mapped_column(String(180))
     observation: Mapped[dict] = mapped_column(JSON)

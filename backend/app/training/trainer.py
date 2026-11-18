@@ -222,7 +222,7 @@ def _train_sklearn_candidate(
     x = rows[FEATURE_COLUMNS].astype(float)
     y = rows[target].astype(float)
     split_count = max(2, min(5, len(rows) // 40))
-    splitter = TimeSeriesSplit(n_splits=split_count)
+    splitter = TimeSeriesSplit(n_splits=split_count, gap=horizon)
     preds = np.full(len(rows), np.nan, dtype=float)
     for train_idx, test_idx in splitter.split(x):
         model = HistGradientBoostingRegressor(
@@ -338,5 +338,12 @@ def load_artifact(path: str | Path) -> dict[str, Any]:
 
 
 def artifact_path_for(ticker: str, model_key: str) -> Path:
-    root = Path(get_settings().training_artifact_path)
-    return root / ticker.upper() / f"{model_key}.pkl"
+    from app.market_structure.parsers import symbol
+
+    if not model_key or Path(model_key).name != model_key or "\\" in model_key:
+        raise ValueError("Invalid model artifact name")
+    root = Path(get_settings().training_artifact_path).resolve()
+    path = (root / symbol(ticker) / f"{model_key}.pkl").resolve()
+    if not path.is_relative_to(root):
+        raise ValueError("Invalid model artifact directory")
+    return path

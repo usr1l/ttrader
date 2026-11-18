@@ -369,7 +369,9 @@ class TrainingRunCreate(BaseModel):
     @field_validator("ticker")
     @classmethod
     def normalize_training_ticker(cls, value: str) -> str:
-        return value.strip().upper()
+        from app.market_structure.parsers import symbol
+
+        return symbol(value)
 
 
 class TrainingRunRead(BaseModel):

@@ -2,9 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Any
+from math import isfinite
+from typing import Any, AsyncIterator
 from urllib.parse import quote
 
+import httpx
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -67,7 +69,7 @@ def polygon_status() -> PolygonProviderStatus:
 
 def _unix_ms_to_datetime(value: int | float | None) -> datetime:
     if value is None:
-        return utc_now()
+        raise ValueError("Polygon aggregate is missing its timestamp")
     return datetime.fromtimestamp(float(value) / 1000, tz=timezone.utc).replace(tzinfo=None)
 
 
@@ -113,26 +115,34 @@ def parse_agg_bar(
     timeframe: str = "1d",
     snapshot: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    snap = parse_snapshot_fields(snapshot)
+    try:
+        prices = {name: float(raw[field]) for name, field in
+                  (("open", "o"), ("high", "h"), ("low", "l"), ("close", "c"))}
+        volume = float(raw["v"])
+        if not all(isfinite(price) and price >= 0 for price in prices.values()):
+            raise ValueError("Invalid price")
+        if not volume.is_integer() or volume < 0:
+            raise ValueError("Invalid volume")
+        timestamp = _unix_ms_to_datetime(raw["t"])
+    except (KeyError, TypeError, ValueError, OverflowError, OSError) as exc:
+        raise ValueError("Invalid or incomplete Polygon aggregate") from exc
+    # A current chain snapshot has no measurement time matching a historical aggregate.
     return {
         "ticker": ticker.upper(),
         "contract_symbol": contract_symbol,
-        "timestamp": _unix_ms_to_datetime(raw.get("t")),
+        "timestamp": timestamp,
         "timeframe": timeframe,
-        "open": float(raw.get("o") or 0.0),
-        "high": float(raw.get("h") or 0.0),
-        "low": float(raw.get("l") or 0.0),
-        "close": float(raw.get("c") or 0.0),
-        "volume": int(raw.get("v") or 0),
+        **prices,
+        "volume": int(volume),
         "vwap": _optional_float(raw.get("vw")),
         "transactions": _optional_int(raw.get("n")),
-        "open_interest": snap["open_interest"],
-        "iv": snap["iv"],
-        "delta": snap["delta"],
-        "gamma": snap["gamma"],
-        "theta": snap["theta"],
-        "vega": snap["vega"],
-        "raw_json": {"bar": raw, "snapshot": snapshot or {}},
+        "open_interest": None,
+        "iv": None,
+        "delta": None,
+        "gamma": None,
+        "theta": None,
+        "vega": None,
+        "raw_json": {"bar": raw, **({"undated_snapshot": snapshot} if snapshot else {})},
     }
 
 
@@ -163,6 +173,34 @@ class PolygonOptionsHistoryProvider:
     def status(self) -> PolygonProviderStatus:
         return polygon_status()
 
+    async def _get(self, url: str, params: dict[str, Any] | None = None) -> httpx.Response:
+        target = httpx.URL(url)
+        if (target.scheme != "https" or target.host not in {"api.polygon.io", "api.massive.com"}
+                or target.port not in (None, 443) or target.userinfo):
+            raise ValueError("Unexpected Polygon API origin")
+        # The provider cursor is already encoded in a continuation URL.
+        if "apiKey" in target.params:
+            target = target.copy_remove_param("apiKey")
+        return await get_http_client().get(target, params=params, follow_redirects=False,
+                                           headers={"Authorization": f"Bearer {self.api_key}"})
+
+    async def _results(self, url: str, params: dict[str, Any]) -> AsyncIterator[dict[str, Any]]:
+        pages = set()
+        query: dict[str, Any] | None = params
+        while url:
+            if url in pages:
+                raise ValueError("Polygon repeated a results page")
+            pages.add(url)
+            resp = await self._get(url, query)
+            if resp.status_code in {401, 403}:
+                raise PolygonEntitlementError(f"Polygon returned HTTP {resp.status_code}")
+            resp.raise_for_status()
+            body = resp.json()
+            for item in body.get("results") or []:
+                yield item
+            url = body.get("next_url") or ""
+            query = None
+
     async def fetch_contracts(
         self,
         ticker: str,
@@ -178,36 +216,21 @@ class PolygonOptionsHistoryProvider:
         seen: set[str] = set()
         expired_values = [False, True] if include_expired else [False]
         for expired in expired_values:
-            params: dict[str, Any] = {
+            params = {
                 "underlying_ticker": ticker.upper(),
                 "expiration_date.gte": expiration_gte,
                 "expiration_date.lte": expiration_lte,
                 "expired": str(expired).lower(),
                 "limit": min(limit, 1000),
-                "apiKey": self.api_key,
             }
             url = f"{self.base_url}/v3/reference/options/contracts"
-            client = get_http_client()
-            while url:
-                resp = await client.get(url, params=params)
-                params = {}
-                if resp.status_code in {401, 403}:
-                    raise PolygonEntitlementError(resp.text[:300])
-                resp.raise_for_status()
-                body = resp.json()
-                for item in list(body.get("results") or []):
-                    symbol = str(item.get("ticker") or item.get("symbol") or "")
-                    if symbol and symbol in seen:
-                        continue
-                    if symbol:
-                        seen.add(symbol)
-                    rows.append(item)
-                next_url = body.get("next_url")
-                if next_url:
-                    separator = "&" if "?" in next_url else "?"
-                    url = f"{next_url}{separator}apiKey={quote(self.api_key)}"
-                else:
-                    url = ""
+            async for item in self._results(url, params):
+                symbol = str(item.get("ticker") or item.get("symbol") or "")
+                if symbol and symbol in seen:
+                    continue
+                if symbol:
+                    seen.add(symbol)
+                rows.append(item)
         return rows
 
     async def fetch_option_bars(
@@ -230,21 +253,15 @@ class PolygonOptionsHistoryProvider:
             "adjusted": "true",
             "sort": "asc",
             "limit": 50000,
-            "apiKey": self.api_key,
         }
-        resp = await get_http_client().get(url, params=params)
-        if resp.status_code in {401, 403}:
-            raise PolygonEntitlementError(resp.text[:300])
-        resp.raise_for_status()
-        body = resp.json()
-        return list(body.get("results") or [])
+        return [item async for item in self._results(url, params)]
 
     async def fetch_snapshot(self, ticker: str, contract_symbol: str) -> dict[str, Any] | None:
         if not self.api_key:
             return None
         encoded_contract = quote(contract_symbol, safe="")
         url = f"{self.base_url}/v3/snapshot/options/{ticker.upper()}/{encoded_contract}"
-        resp = await get_http_client().get(url, params={"apiKey": self.api_key})
+        resp = await self._get(url)
         if resp.status_code in {401, 403, 404}:
             return None
         resp.raise_for_status()

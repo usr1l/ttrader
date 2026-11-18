@@ -233,7 +233,6 @@ async def _backfill_options_history(
                 start=start.date().isoformat(),
                 end=end.date().isoformat(),
             )
-            snapshot = await provider.fetch_snapshot(ticker, contract_symbol)
         except PolygonEntitlementError as exc:
             status.entitlement_status = "error"
             status.messages.append(f"polygon_entitlement:{str(exc)[:160]}")
@@ -244,7 +243,6 @@ async def _backfill_options_history(
                     bar,
                     ticker=ticker,
                     contract_symbol=contract_symbol,
-                    snapshot=snapshot,
                 )
             )
     inserted = persist_option_bars(db, rows_to_persist)

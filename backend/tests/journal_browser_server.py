@@ -16,6 +16,17 @@ class FixtureProvider:
 
     async def get_history(self, ticker, period, interval):
         revision = (self.directory / "feed").read_text().strip()
+        if revision == "workflow":
+            from app.research.sessions import sessions_between
+
+            dates = sessions_between(self.days[-65].date(), self.days[-1].date())[-32:]
+            candles = []
+            for index, day in enumerate(dates):
+                close = 120 if ticker == "GME" and index == 22 else 100 if ticker == "GME" else 200 + index
+                candles.append(dict(Date=pd.Timestamp(day, tz="America/New_York"), Open=close,
+                                    High=close + 1, Low=close - 1, Close=close,
+                                    Volume=3000 if index == 22 else 1000))
+            return pd.DataFrame(candles)
         if revision == "offline":
             raise ConnectionError("Fixture feed offline")
         return pd.DataFrame([

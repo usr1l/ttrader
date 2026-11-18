@@ -10,11 +10,10 @@ export function ShortActivityPanel({ ticker, publicBy }: { ticker: string; publi
   const volume = data?.short_volume.at(-1)
   const change = latest?.previous_shares_short !== null && latest?.previous_shares_short !== undefined
     ? latest.shares_short - latest.previous_shares_short : null
-  const failures = refresh.data?.results.filter(r => r.status === 'error') ?? []
   return <div className="space-y-2 p-3">
     <div className="flex items-center justify-between gap-2 text-[11px]">
       <span className="text-ink-mute">Reported short positions and off-exchange activity</span>
-      {!publicBy && <button className={actionClass} disabled={refresh.isPending} onClick={() => refresh.mutate()}>{refresh.isPending ? 'Refreshing...' : 'Refresh FINRA'}</button>}
+      {!publicBy && <button className={actionClass} disabled={refresh.isPending} onClick={() => refresh.mutate()}>{refresh.isPending ? 'Queueing...' : 'Refresh FINRA'}</button>}
     </div>
     <ResearchError error={query.error ?? (!publicBy && refresh.error)} />
     {query.isLoading && <p className="text-[11px] text-ink-faint">Loading stored observations...</p>}
@@ -22,7 +21,7 @@ export function ShortActivityPanel({ ticker, publicBy }: { ticker: string; publi
       {publicBy ? `No short-interest report for ${ticker} was available by this cutoff.`
         : `No short-interest history stored for ${ticker}. Refresh FINRA to import available reports.`}
     </p>}
-    {!publicBy && failures.length > 0 && <p role="alert" className="text-[11px] text-bear">{failures.length} source request(s) unavailable. Existing data remains visible; details below.</p>}
+    {!publicBy && refresh.isSuccess && <p role="status" className="text-[11px] text-ink-mute">Refresh requested. Open Collection for job status and coverage.</p>}
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
       <Metric label={`Shares short (${latest?.settlement_date ?? 'no report'})`}>{value(latest?.shares_short)}</Metric>
       <Metric label="Change from previous report">{value(change)}</Metric>

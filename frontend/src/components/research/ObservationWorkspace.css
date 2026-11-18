@@ -72,3 +72,26 @@
 
 .timeline-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
 .timeline-heading select { padding: .2rem; color-scheme: dark; background: #171b22; }
+
+.research-tools { display: grid; gap: .65rem; align-content: start; }
+.research-tools > section { display: grid; gap: .5rem; }
+.research-tools h3 { font-size: 1rem; }
+.research-tools details, .tool-record { min-width: 0; padding: .45rem .6rem; border: 1px solid #343b48; border-radius: 4px; }
+.research-tools summary { cursor: pointer; overflow-wrap: anywhere; }
+.research-tools p, .research-tools pre, .research-tools dd, .research-tools code { overflow-wrap: anywhere; white-space: pre-wrap; }
+.research-tools a { color: #9dbfff; text-decoration: underline; }
+.tool-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .55rem; }
+.tool-form fieldset, .field-grid { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.tool-form .full-width { grid-column: 1 / -1; }
+.research-tools label { display: grid; align-content: start; gap: .25rem; }
+.research-tools label:has(input[type=checkbox]) { display: flex; align-items: center; gap: .4rem; }
+.research-tools input, .research-tools textarea, .research-tools select, .timeline-heading select { min-width: 0; max-width: 100%; padding: .35rem; border: 1px solid #3a414d; border-radius: 4px; background: #171b22; color-scheme: dark; }
+.research-tools button,.expand-tool { padding: .35rem .6rem; border: 1px solid #46505f; border-radius: 4px; width: fit-content; align-self: end; }
+.research-tools .evidence-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); gap:.4rem; margin: .5rem 0; }
+.evidence-fields dt { color:#a4a9b7; }
+@media (min-width: 768px) {
+  [data-expanded=true] .journal-content { display: block; overflow: auto; }
+  [data-expanded=true] .journal-chart, [data-expanded=true] .journal-content .journal-details { display:none; }
+  [data-expanded=true] .journal-timeline { min-height:100%; }
+}
+@media (max-width: 767px) { .expand-tool { display:none; } }

@@ -7,6 +7,11 @@ import type { ChartView, ChartWindow, JournalEntry, ResearchBar } from '../../ty
 import { BarEvidence, ObservationEditor, SavedObservation } from './ObservationDetails'
 import { ShortActivityPanel } from './ShortActivityPanel'
 import { FailsPanel } from './FailsPanel'
+import { CollectionPanel } from './CollectionPanel'
+import { EvidencePanel } from './EvidencePanel'
+import { ReviewPanel, DigestPanel } from './ReviewPanel'
+import { InvestigationPanel } from './InvestigationPanel'
+import { ImportPanel } from './ImportPanel'
 import './ObservationWorkspace.css'
 
 const defaultView: ChartView = {interval: '1d', period: '1y', session: 'regular', mode: 'candle', indicators: []}
@@ -64,7 +69,10 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
   const [selected, setSelected] = useState<ResearchBar | null>(initialEntry?.saved_bar ?? null)
   const [entry, setEntry] = useState<JournalEntry | null>(initialEntry)
   const [editor, setEditor] = useState<'new' | 'edit' | null>(null)
+  const [expanded,setExpanded] = useState(false)
+  const openById = useMutation({mutationFn: (id: number) => journalApi.entry(id), onSuccess: row => open(row)})
   const [report, setReport] = useState('Timeline')
+  const [investigationId,setInvestigationId] = useState<number|null>(null)
   const [tab, setTab] = useState<Tab>(initialEntry ? 'Details' : 'Chart')
   const [restore, setRestore] = useState(0)
   const chartRange = useRef<ChartWindow | null>(null)
@@ -99,6 +107,7 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
     setEditor(null)
     chartRange.current = null
     setTab('Chart')
+    if (changes.as_of && ['Inbox', 'Import evidence', 'Weekly digest', 'Collection'].includes(report)) setReport('Timeline')
   }
   function selectBar(bar: ResearchBar) {
     if (editor) return
@@ -109,6 +118,7 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
   function open(row: JournalEntry) {
     if (row.ticker !== ticker) { onOpenRelated({...row, view: restoredView(row, as_of)}); return }
     setReport('Timeline')
+    setExpanded(false)
     setEntry(row)
     setSelected(row.saved_bar)
     setView(restoredView(row, as_of))
@@ -118,6 +128,7 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
     setTab('Details')
   }
   function startForm(manual: boolean) {
+    setExpanded(false)
     if (manual) setSelected(null)
     setEntry(null)
     setEditor('new')
@@ -134,7 +145,7 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
     })
   }
   const chartKey = [ticker, interval, session, start, end, as_of, restore].join('|')
-  return <main className="observation-workspace" data-tab={tab} data-inspecting={!!(selected || entry || editor)}>
+  return <main className="observation-workspace" data-tab={tab} data-expanded={expanded} data-inspecting={!!(selected || entry || editor)}>
     <aside className="tracked-securities" aria-label="Tracked securities">
       <h2>Tracked securities</h2>
       {tracked.error && <p role="alert">{journalError(tracked.error)}</p>}
@@ -178,8 +189,17 @@ export function ObservationWorkspace({ticker, onTicker, initialEntry, onOpenRela
         <section className="journal-timeline" aria-label="Timeline">
           <div className="timeline-heading"><h2>{report}</h2>
             <select aria-label="Research history panel" value={report} onChange={e => setReport(e.target.value)}>
-              {['Timeline', 'Short activity', 'Fails'].map(item => <option key={item}>{item}</option>)}
-            </select></div>
+              {['Timeline', 'Short activity', 'Fails', 'Evidence', 'Investigations', ...(as_of ? [] : ['Collection','Import evidence','Inbox','Weekly digest'])].map(item => <option key={item}>{item}</option>)}
+            </select><button className="expand-tool" aria-pressed={expanded} onClick={()=>setExpanded(!expanded)}>
+              {expanded ? 'Show chart' : 'Expand panel'}</button></div>
+          {openById.error && <p role="alert">{journalError(openById.error)}</p>}
+          {report === 'Collection' && <CollectionPanel ticker={ticker} start={start} end={end} />}
+          {report === 'Evidence' && <EvidencePanel key={chartKey} ticker={ticker} start={start} end={end} asOf={as_of} />}
+          {report === 'Import evidence' && <ImportPanel ticker={ticker} />}
+          {report === 'Inbox' && <ReviewPanel ticker={ticker} onEntry={openById.mutate} />}
+          {report === 'Weekly digest' && <DigestPanel ticker={ticker} onEntry={openById.mutate}
+            onInvestigation={id=>{setInvestigationId(id);setReport('Investigations')}} />}
+          {report === 'Investigations' && <InvestigationPanel key={as_of ?? 'latest'} ticker={ticker} asOf={as_of} initialId={investigationId} />}
           {report === 'Short activity' && <ShortActivityPanel key={as_of} ticker={ticker} publicBy={as_of} />}
           {report === 'Fails' && <FailsPanel key={as_of} ticker={ticker} publicBy={as_of} />}
           {report === 'Timeline' && <>

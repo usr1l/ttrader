@@ -123,7 +123,7 @@ export function SavedObservation({entry, onEdit, cutoff}: {entry: JournalEntry; 
     : !!entry.event_date && new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York',
       year: 'numeric', month: '2-digit', day: '2-digit'}).format(authored) > entry.event_date
   return <article className="saved-observation">
-    <h3>{entry.category}</h3><p>{entry.ticker} · {eventWhen} · {entry.scope}</p>
+    <h3>{entry.category} · Entry #{entry.id}</h3><p>{entry.ticker} · {eventWhen} · {entry.scope}</p>
     <p className="journal-note">{entry.note}</p>
     <p>Recorded {researchTime(entry.created_at)}{entry.revision > 1 && ` · Edited ${researchTime(entry.edited_at)} · v${entry.revision}`}</p>
     {cutoff && authored.getTime() > Date.parse(cutoff)

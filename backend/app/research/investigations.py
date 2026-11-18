@@ -147,6 +147,16 @@ def _comparable_window(bars, days, cutoff):
     return observations
 
 
+def _identity_status(bars: list[JournalBar]) -> str:
+    if not bars:
+        return "unavailable"
+    if len({(bar.listing_id, bar.observation.get("security_id")) for bar in bars}) > 1:
+        return "mixed_listings"
+    if all(bar.observation.get("identity_source") and bar.observation.get("security_id") for bar in bars):
+        return "verified_listing"
+    return "provider_symbol"
+
+
 def _bar_ref(bar: JournalBar) -> dict:
     return dict(
         version_id=bar.id,
@@ -161,6 +171,7 @@ def _bar_ref(bar: JournalBar) -> dict:
         first_seen_at=utc_iso(bar.first_seen_at),
         retrieved_at=utc_iso(bar.retrieved_at),
         identity_source=bar.observation.get("identity_source"),
+        security_id=bar.observation.get("security_id"),
     )
 
 
@@ -256,6 +267,8 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
                 reason=None,
                 bar_version_ids=[],
                 benchmark_version_ids=[],
+                identity_status="unavailable",
+                benchmark_identity_status="unavailable",
                 entry_refs=refs,
                 source_version_ids=source_ids,
                 coverage_version_ids=coverage.get(day, []),
@@ -278,6 +291,8 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
             row.update(
                 bar_version_ids=[b.id for b in observed],
                 benchmark_version_ids=[b.id for b in benchmark_observed],
+                identity_status=_identity_status(observed),
+                benchmark_identity_status=_identity_status(benchmark_observed),
             )
             if not stock_window or not benchmark_window:
                 row["reason"] = (
@@ -327,8 +342,19 @@ def comparison(db: Session, definition: InvestigationDefinition) -> dict:
         if not complete
         else "Denominator covers comparison rows with verified event status and complete return windows."
     )
+    unresolved = sum(
+        r["identity_status"] != "verified_listing" or r["benchmark_identity_status"] != "verified_listing"
+        for r in rows
+        if r["group"] != "excluded"
+    )
+    if unresolved:
+        coverage_note += (
+            f" {unresolved} eligible comparisons use provider symbols with unverified historical listing "
+            "identity for the security or benchmark."
+        )
     summary = dict(
         eligible=eligible,
+        unresolved_identity_rows=unresolved,
         matches=sum(r["group"] == "match" for r in rows),
         ordinary=sum(r["group"] == "ordinary" for r in rows),
         controls=sum(r["group"] == "control" for r in rows),

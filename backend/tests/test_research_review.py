@@ -97,7 +97,11 @@ def test_group_rules_revisions_decisions_and_digest(api):
     prior_triggers = [t for t in replay["triggers"] if t["bar_version_id"] == ids[-1]]
     assert len(prior_triggers) == len(refreshed["triggers"])
     assert all(t["superseded_by_version_id"] == revised[-1] for t in prior_triggers)
-    assert all(t["superseded_by_version_id"] is None for t in replay["triggers"] if t["bar_version_id"] == revised[-1])
+    assert all(
+        t["superseded_by_version_id"] is None
+        for t in replay["triggers"]
+        if t["bar_version_id"] == revised[-1]
+    )
     assert all("daily_move_pct" in t["rule_parameters"] for t in replay["triggers"])
     assert api.get(f"/review/bars/{ids[-1]}").json()["close"] == 107
     assert api.get(f"/review/bars/{revised[-1]}").json()["close"] == 102
@@ -358,3 +362,39 @@ def test_two_same_day_examples_and_direct_conflicting_source_pin(api, monkeypatc
         ).status_code
         == 422
     )
+
+
+def test_unresolved_symbol_comparisons_identify_stock_and_benchmark_independently(api):
+    days, prices, definition = setup_returns()
+    inv = api.post("/investigations", json=definition).json()
+    path = f"/investigations/{inv['id']}/pins"
+    first = api.get(f"{path}/{inv['pins'][0]['id']}").json()
+    assert first["summary"]["denominator"] == first["summary"]["unresolved_identity_rows"] == 4
+    assert all(
+        r["identity_status"] == r["benchmark_identity_status"] == "provider_symbol" for r in first["rows"]
+    )
+    assert "unverified historical listing identity" in first["summary"]["coverage_note"]
+
+    for ticker, closes in (("XYZ", prices), ("SPY", [200 + i for i in range(len(days))])):
+        response = api.post(
+            f"/{ticker}/listing-aliases",
+            json=dict(
+                listing_key=f"XNYS:{ticker}",
+                security_key=f"security:{ticker}",
+                exchange="XNYS",
+                start=days[0].isoformat(),
+                end=days[-1].isoformat(),
+                source_url=f"https://example.org/{ticker}",
+            ),
+        )
+        assert response.status_code == 200, response.text
+        seed(ticker, days, closes)
+        updated = api.post(path).json()
+        assert all(r["identity_status"] == "verified_listing" for r in updated["rows"])
+        if ticker == "XYZ":
+            assert all(r["benchmark_identity_status"] == "provider_symbol" for r in updated["rows"])
+            assert updated["summary"]["unresolved_identity_rows"] == 4
+        else:
+            assert all(r["benchmark_identity_status"] == "verified_listing" for r in updated["rows"])
+            assert updated["summary"]["unresolved_identity_rows"] == 0
+    assert api.get(f"{path}/{first['id']}").json() == first

@@ -1,0 +1,20 @@
+{
+  "total_return": -0.794519798733818,
+  "max_drawdown": 0.8452076747562958,
+  "annualized_sharpe": -0.3374727216594225,
+  "exposure": 0.43523316062176165,
+  "trades": 84,
+  "win_rate": 0.39285714285714285,
+  "profit_factor": 0.661727155948596,
+  "average_trade_return": -0.013804753010271979,
+  "sessions": 965,
+  "cost_bps_per_side": 50,
+  "capital_fraction": 1.0,
+  "signals": 354,
+  "missing_predictions": 0,
+  "skipped_overlap": 270,
+  "skipped_incomplete_horizon": 0,
+  "skipped_corporate_boundary": 0,
+  "skipped_missing_atr": 0,
+  "skipped_invalid_stop": 0
+}

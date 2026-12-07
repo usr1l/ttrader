@@ -1,0 +1,2 @@
+signal_date,entry_date,exit_date,planned_exit_date,probability,entry_raw,entry,exit_raw,exit,shares,capital_fraction,stop,target,bars_held,reason,net_return,net_pnl,entry_cost,exit_cost
+2026-01-02,2026-01-05,2026-11-05,2026-11-05,1.0,20.6499996185,20.6706496181185,24.1700000763,24.1458300762237,0.048377773242475525,1.0,,,212,horizon,0.1681214921788956,0.16812149217889558,0.0009990009990009402,0.0011692907829618409

@@ -1,0 +1,338 @@
+{
+  "generated_at_utc": "2026-11-06T03:54:39.729482+00:00",
+  "scope": "full historical sample after model freeze",
+  "include_final": true,
+  "snapshot_id": "20261106T032650590609Z",
+  "signal_start": "2020-11-05",
+  "signal_end": "2026-11-05",
+  "first_complete_5_signal": "2020-11-05",
+  "last_complete_5_signal": "2026-10-29",
+  "last_5_label_end": "2026-11-05",
+  "outcomes": {
+    "signal_days": 1507,
+    "direction_1": {
+      "n": 1505,
+      "up": 734,
+      "down": 758,
+      "flat": 13,
+      "up_rate": 0.4877076411960133
+    },
+    "direction_5": {
+      "n": 1497,
+      "up": 698,
+      "down": 796,
+      "flat": 3,
+      "up_rate": 0.46626586506346024
+    },
+    "close_direction_1": {
+      "n": 1505,
+      "up": 719,
+      "down": 772,
+      "flat": 14,
+      "up_rate": 0.4777408637873754
+    },
+    "pop_5": {
+      "n": 1497,
+      "touch_count": 430,
+      "touch_rate": 0.28724114896459585,
+      "close_10pct_count": 224,
+      "close_10pct_rate": 0.14963259853039412,
+      "touch_but_close_below_10pct_count": 206,
+      "greedy_disjoint_pop_windows": 128
+    }
+  },
+  "annual": {
+    "2020": {
+      "signal_days": 39,
+      "direction_1": {
+        "n": 39,
+        "up": 16,
+        "down": 23,
+        "flat": 0,
+        "up_rate": 0.41025641025641024
+      },
+      "direction_5": {
+        "n": 39,
+        "up": 22,
+        "down": 17,
+        "flat": 0,
+        "up_rate": 0.5641025641025641
+      },
+      "close_direction_1": {
+        "n": 39,
+        "up": 19,
+        "down": 19,
+        "flat": 1,
+        "up_rate": 0.48717948717948717
+      },
+      "pop_5": {
+        "n": 39,
+        "touch_count": 22,
+        "touch_rate": 0.5641025641025641,
+        "close_10pct_count": 15,
+        "close_10pct_rate": 0.38461538461538464,
+        "touch_but_close_below_10pct_count": 7,
+        "greedy_disjoint_pop_windows": 6
+      }
+    },
+    "2021": {
+      "signal_days": 252,
+      "direction_1": {
+        "n": 252,
+        "up": 111,
+        "down": 140,
+        "flat": 1,
+        "up_rate": 0.44047619047619047
+      },
+      "direction_5": {
+        "n": 252,
+        "up": 111,
+        "down": 141,
+        "flat": 0,
+        "up_rate": 0.44047619047619047
+      },
+      "close_direction_1": {
+        "n": 252,
+        "up": 121,
+        "down": 131,
+        "flat": 0,
+        "up_rate": 0.4801587301587302
+      },
+      "pop_5": {
+        "n": 252,
+        "touch_count": 104,
+        "touch_rate": 0.4126984126984127,
+        "close_10pct_count": 65,
+        "close_10pct_rate": 0.25793650793650796,
+        "touch_but_close_below_10pct_count": 39,
+        "greedy_disjoint_pop_windows": 27
+      }
+    },
+    "2022": {
+      "signal_days": 251,
+      "direction_1": {
+        "n": 251,
+        "up": 120,
+        "down": 131,
+        "flat": 0,
+        "up_rate": 0.47808764940239046
+      },
+      "direction_5": {
+        "n": 251,
+        "up": 97,
+        "down": 154,
+        "flat": 0,
+        "up_rate": 0.38645418326693226
+      },
+      "close_direction_1": {
+        "n": 251,
+        "up": 118,
+        "down": 132,
+        "flat": 1,
+        "up_rate": 0.4701195219123506
+      },
+      "pop_5": {
+        "n": 251,
+        "touch_count": 91,
+        "touch_rate": 0.36254980079681276,
+        "close_10pct_count": 51,
+        "close_10pct_rate": 0.20318725099601595,
+        "touch_but_close_below_10pct_count": 40,
+        "greedy_disjoint_pop_windows": 28
+      }
+    },
+    "2023": {
+      "signal_days": 250,
+      "direction_1": {
+        "n": 250,
+        "up": 121,
+        "down": 126,
+        "flat": 3,
+        "up_rate": 0.484
+      },
+      "direction_5": {
+        "n": 250,
+        "up": 107,
+        "down": 142,
+        "flat": 1,
+        "up_rate": 0.428
+      },
+      "close_direction_1": {
+        "n": 250,
+        "up": 112,
+        "down": 135,
+        "flat": 3,
+        "up_rate": 0.448
+      },
+      "pop_5": {
+        "n": 250,
+        "touch_count": 60,
+        "touch_rate": 0.24,
+        "close_10pct_count": 31,
+        "close_10pct_rate": 0.124,
+        "touch_but_close_below_10pct_count": 29,
+        "greedy_disjoint_pop_windows": 18
+      }
+    },
+    "2024": {
+      "signal_days": 252,
+      "direction_1": {
+        "n": 252,
+        "up": 128,
+        "down": 119,
+        "flat": 5,
+        "up_rate": 0.5079365079365079
+      },
+      "direction_5": {
+        "n": 252,
+        "up": 126,
+        "down": 126,
+        "flat": 0,
+        "up_rate": 0.5
+      },
+      "close_direction_1": {
+        "n": 252,
+        "up": 125,
+        "down": 125,
+        "flat": 2,
+        "up_rate": 0.49603174603174605
+      },
+      "pop_5": {
+        "n": 252,
+        "touch_count": 94,
+        "touch_rate": 0.373015873015873,
+        "close_10pct_count": 40,
+        "close_10pct_rate": 0.15873015873015872,
+        "touch_but_close_below_10pct_count": 54,
+        "greedy_disjoint_pop_windows": 27
+      }
+    },
+    "2025": {
+      "signal_days": 250,
+      "direction_1": {
+        "n": 249,
+        "up": 124,
+        "down": 122,
+        "flat": 3,
+        "up_rate": 0.4979919678714859
+      },
+      "direction_5": {
+        "n": 245,
+        "up": 125,
+        "down": 120,
+        "flat": 0,
+        "up_rate": 0.5102040816326531
+      },
+      "close_direction_1": {
+        "n": 249,
+        "up": 117,
+        "down": 128,
+        "flat": 4,
+        "up_rate": 0.46987951807228917
+      },
+      "pop_5": {
+        "n": 245,
+        "touch_count": 35,
+        "touch_rate": 0.14285714285714285,
+        "close_10pct_count": 12,
+        "close_10pct_rate": 0.04897959183673469,
+        "touch_but_close_below_10pct_count": 23,
+        "greedy_disjoint_pop_windows": 13
+      }
+    },
+    "2026": {
+      "signal_days": 213,
+      "direction_1": {
+        "n": 212,
+        "up": 114,
+        "down": 97,
+        "flat": 1,
+        "up_rate": 0.5377358490566038
+      },
+      "direction_5": {
+        "n": 208,
+        "up": 110,
+        "down": 96,
+        "flat": 2,
+        "up_rate": 0.5288461538461539
+      },
+      "close_direction_1": {
+        "n": 212,
+        "up": 107,
+        "down": 102,
+        "flat": 3,
+        "up_rate": 0.5047169811320755
+      },
+      "pop_5": {
+        "n": 208,
+        "touch_count": 24,
+        "touch_rate": 0.11538461538461539,
+        "close_10pct_count": 10,
+        "close_10pct_rate": 0.04807692307692308,
+        "touch_but_close_below_10pct_count": 14,
+        "greedy_disjoint_pop_windows": 9
+      }
+    }
+  },
+  "feature_distributions_by_later_outcome": {
+    "no_touch": {
+      "rsi_14": {
+        "n": 1067,
+        "q25": 40.53398369591946,
+        "median": 47.31674460764795,
+        "q75": 55.51105281182488
+      },
+      "relative_volume_20": {
+        "n": 1067,
+        "q25": 0.5379146277526352,
+        "median": 0.7588043874082564,
+        "q75": 1.0992816112075738
+      },
+      "ema20_distance": {
+        "n": 1067,
+        "q25": -0.05973440790261658,
+        "median": -0.01781523833663423,
+        "q75": 0.039476941168862245
+      }
+    },
+    "touch": {
+      "rsi_14": {
+        "n": 430,
+        "q25": 42.23256508096246,
+        "median": 49.959492431215565,
+        "q75": 57.36613689993257
+      },
+      "relative_volume_20": {
+        "n": 430,
+        "q25": 0.5921726022282457,
+        "median": 0.8859478682124282,
+        "q75": 1.3781900658908153
+      },
+      "ema20_distance": {
+        "n": 430,
+        "q25": -0.06818079095593388,
+        "median": 0.0025222520116466862,
+        "q75": 0.07225782041754314
+      }
+    }
+  },
+  "excluded_warrant_crossing_anchors": {
+    "1": 1,
+    "5": 5
+  },
+  "incomplete_tail_anchors": {
+    "1": 1,
+    "5": 5
+  },
+  "notes": [
+    "No predictive model was fitted or selected by this module; observed associations are descriptive and noncausal.",
+    "Signals use completed daily information; hypothetical entry is the next regular-session open.",
+    "Price returns exclude distributions; windows crossing the 2025-10-03 warrant boundary are excluded.",
+    "Pop means a regular-session high at least 10% above next open within five sessions; closing gain is separately counted.",
+    "Flat returns belong to the not-up forecast class and are reported separately here.",
+    "All complete anchors remain in the event catalogue. Overlapping windows are not independent trials.",
+    "independent_pop_episodes.csv contains greedy disjoint windows selected retrospectively by outcome, not statistically independent events or executable trades.",
+    "Historical vendor revisions, unverified volume split conventions, and daily OHLC execution limitations remain.",
+    "2026 bars are removed before feature and target construction unless include_final is explicitly enabled."
+  ]
+}

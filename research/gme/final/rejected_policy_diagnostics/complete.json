@@ -1,0 +1,20 @@
+{
+  "diagnostic_status": "unvalidated_rejected_policy",
+  "frozen_policy_unchanged": true,
+  "used_for_model_selection": false,
+  "thresholds": {
+    "direction_1": 0.5,
+    "direction_5": 0.5,
+    "close_direction_1": 0.5,
+    "pop_5": 0.3
+  },
+  "cost_bps_per_side": [
+    0,
+    5,
+    10,
+    25,
+    50
+  ],
+  "protocol_recorded_at_utc": "2026-11-06T03:49:05.456961+00:00",
+  "diagnostics_source_sha256": "8b2c2fdd07036f060c561a05b3615d2cacd9acd3f11510251c1b2d5025a3b5c9"
+}

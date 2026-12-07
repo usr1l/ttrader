@@ -1,0 +1,474 @@
+[
+  {
+    "target": "direction_1",
+    "candidate": {
+      "name": "forest_local_depth4",
+      "family": "forest",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 20,
+      "window": null
+    },
+    "scores": [
+      {
+        "candidate": "forest_local_depth4",
+        "candidate_order": 6,
+        "brier": 0.24648072429095183,
+        "accuracy": 0.5343915343915344,
+        "balanced_accuracy": 0.5277578755370665
+      },
+      {
+        "candidate": "hist_local_leaf50",
+        "candidate_order": 5,
+        "brier": 0.24824245094876962,
+        "accuracy": 0.544973544973545,
+        "balanced_accuracy": 0.5420505875995637
+      },
+      {
+        "candidate": "hist_local_leaf20",
+        "candidate_order": 4,
+        "brier": 0.248840233619433,
+        "accuracy": 0.5608465608465608,
+        "balanced_accuracy": 0.5560496660963684
+      },
+      {
+        "candidate": "hist_market_leaf50_504",
+        "candidate_order": 14,
+        "brier": 0.2494635488832547,
+        "accuracy": 0.5291005291005292,
+        "balanced_accuracy": 0.5248186059463297
+      },
+      {
+        "candidate": "prevalence",
+        "candidate_order": 0,
+        "brier": 0.25030430526495007,
+        "accuracy": 0.5132275132275131,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "candidate": "forest_market_depth4",
+        "candidate_order": 12,
+        "brier": 0.25045154135277486,
+        "accuracy": 0.5343915343915344,
+        "balanced_accuracy": 0.5328148445255688
+      },
+      {
+        "candidate": "logit_local_C0.01",
+        "candidate_order": 1,
+        "brier": 0.25098485844234725,
+        "accuracy": 0.5079365079365079,
+        "balanced_accuracy": 0.5015953564453123
+      },
+      {
+        "candidate": "hist_market_leaf20",
+        "candidate_order": 10,
+        "brier": 0.25208966311102465,
+        "accuracy": 0.5291005291005291,
+        "balanced_accuracy": 0.525618013992556
+      },
+      {
+        "candidate": "hist_market_leaf50",
+        "candidate_order": 11,
+        "brier": 0.25222895210479873,
+        "accuracy": 0.5555555555555555,
+        "balanced_accuracy": 0.5432544215239857
+      },
+      {
+        "candidate": "logit_local_C0.1",
+        "candidate_order": 2,
+        "brier": 0.2529378683781054,
+        "accuracy": 0.5079365079365079,
+        "balanced_accuracy": 0.5135939873291014
+      },
+      {
+        "candidate": "logit_market_C0.01",
+        "candidate_order": 7,
+        "brier": 0.25346122985773145,
+        "accuracy": 0.5079365079365079,
+        "balanced_accuracy": 0.5026144708604386
+      },
+      {
+        "candidate": "logit_local_C1",
+        "candidate_order": 3,
+        "brier": 0.25506203936874144,
+        "accuracy": 0.5026455026455027,
+        "balanced_accuracy": 0.5151338470099511
+      },
+      {
+        "candidate": "logit_market_C0.1_504",
+        "candidate_order": 13,
+        "brier": 0.25593876723974657,
+        "accuracy": 0.4761904761904761,
+        "balanced_accuracy": 0.4773533014388867
+      },
+      {
+        "candidate": "logit_market_C0.1",
+        "candidate_order": 8,
+        "brier": 0.25683494770342935,
+        "accuracy": 0.5026455026455027,
+        "balanced_accuracy": 0.5003887692567516
+      },
+      {
+        "candidate": "logit_market_C1",
+        "candidate_order": 9,
+        "brier": 0.2603028036519721,
+        "accuracy": 0.5079365079365079,
+        "balanced_accuracy": 0.5081252856139576
+      }
+    ]
+  },
+  {
+    "target": "direction_5",
+    "candidate": {
+      "name": "prevalence",
+      "family": "dummy",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 30,
+      "window": null
+    },
+    "scores": [
+      {
+        "candidate": "prevalence",
+        "candidate_order": 0,
+        "brier": 0.24350174301693403,
+        "accuracy": 0.582010582010582,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "candidate": "logit_market_C0.01",
+        "candidate_order": 7,
+        "brier": 0.24619413889999656,
+        "accuracy": 0.5767195767195767,
+        "balanced_accuracy": 0.4967381174277727
+      },
+      {
+        "candidate": "logit_local_C0.01",
+        "candidate_order": 1,
+        "brier": 0.24644258555340237,
+        "accuracy": 0.5767195767195767,
+        "balanced_accuracy": 0.4975832830802405
+      },
+      {
+        "candidate": "logit_market_C0.1_504",
+        "candidate_order": 13,
+        "brier": 0.25127818732435175,
+        "accuracy": 0.544973544973545,
+        "balanced_accuracy": 0.47702063117884624
+      },
+      {
+        "candidate": "logit_local_C0.1",
+        "candidate_order": 2,
+        "brier": 0.25148362613621716,
+        "accuracy": 0.5396825396825397,
+        "balanced_accuracy": 0.4651753094957963
+      },
+      {
+        "candidate": "forest_market_depth4",
+        "candidate_order": 12,
+        "brier": 0.2528086869004894,
+        "accuracy": 0.5714285714285714,
+        "balanced_accuracy": 0.5089815689460719
+      },
+      {
+        "candidate": "logit_market_C0.1",
+        "candidate_order": 8,
+        "brier": 0.2551043114549036,
+        "accuracy": 0.5714285714285715,
+        "balanced_accuracy": 0.49183615664345887
+      },
+      {
+        "candidate": "logit_local_C1",
+        "candidate_order": 3,
+        "brier": 0.256879401683811,
+        "accuracy": 0.5238095238095238,
+        "balanced_accuracy": 0.45086688342266434
+      },
+      {
+        "candidate": "logit_market_C1",
+        "candidate_order": 9,
+        "brier": 0.2627865331236967,
+        "accuracy": 0.5714285714285715,
+        "balanced_accuracy": 0.49183615664345887
+      },
+      {
+        "candidate": "forest_local_depth4",
+        "candidate_order": 6,
+        "brier": 0.2639343650080524,
+        "accuracy": 0.5502645502645502,
+        "balanced_accuracy": 0.48384357207886625
+      },
+      {
+        "candidate": "hist_market_leaf50",
+        "candidate_order": 11,
+        "brier": 0.26608414530387486,
+        "accuracy": 0.544973544973545,
+        "balanced_accuracy": 0.5043969406291922
+      },
+      {
+        "candidate": "hist_market_leaf20",
+        "candidate_order": 10,
+        "brier": 0.26615922814773835,
+        "accuracy": 0.5396825396825397,
+        "balanced_accuracy": 0.4982523579126013
+      },
+      {
+        "candidate": "hist_market_leaf50_504",
+        "candidate_order": 14,
+        "brier": 0.2780584699566689,
+        "accuracy": 0.5238095238095238,
+        "balanced_accuracy": 0.4895642834283808
+      },
+      {
+        "candidate": "hist_local_leaf20",
+        "candidate_order": 4,
+        "brier": 0.2894194729452745,
+        "accuracy": 0.5132275132275131,
+        "balanced_accuracy": 0.47924594121348685
+      },
+      {
+        "candidate": "hist_local_leaf50",
+        "candidate_order": 5,
+        "brier": 0.29398094621728,
+        "accuracy": 0.5238095238095238,
+        "balanced_accuracy": 0.4844935530787458
+      }
+    ]
+  },
+  {
+    "target": "close_direction_1",
+    "candidate": {
+      "name": "hist_market_leaf20",
+      "family": "hist",
+      "features": "market",
+      "strength": 0.1,
+      "leaf": 20,
+      "window": null
+    },
+    "scores": [
+      {
+        "candidate": "hist_market_leaf20",
+        "candidate_order": 10,
+        "brier": 0.247648161948393,
+        "accuracy": 0.5238095238095238,
+        "balanced_accuracy": 0.5068894453233089
+      },
+      {
+        "candidate": "prevalence",
+        "candidate_order": 0,
+        "brier": 0.24780039134530538,
+        "accuracy": 0.5555555555555555,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "candidate": "hist_market_leaf50_504",
+        "candidate_order": 14,
+        "brier": 0.2503475721578053,
+        "accuracy": 0.582010582010582,
+        "balanced_accuracy": 0.5789938242249549
+      },
+      {
+        "candidate": "hist_market_leaf50",
+        "candidate_order": 11,
+        "brier": 0.2503958534240314,
+        "accuracy": 0.4920634920634921,
+        "balanced_accuracy": 0.47182126593143997
+      },
+      {
+        "candidate": "logit_local_C0.01",
+        "candidate_order": 1,
+        "brier": 0.25118958508873707,
+        "accuracy": 0.5396825396825397,
+        "balanced_accuracy": 0.49856858323816794
+      },
+      {
+        "candidate": "logit_market_C0.01",
+        "candidate_order": 7,
+        "brier": 0.25148486184999275,
+        "accuracy": 0.5291005291005291,
+        "balanced_accuracy": 0.4810835913312694
+      },
+      {
+        "candidate": "forest_local_depth4",
+        "candidate_order": 6,
+        "brier": 0.25154325199282673,
+        "accuracy": 0.5132275132275131,
+        "balanced_accuracy": 0.5078775261960914
+      },
+      {
+        "candidate": "forest_market_depth4",
+        "candidate_order": 12,
+        "brier": 0.2520134501467582,
+        "accuracy": 0.5396825396825397,
+        "balanced_accuracy": 0.5083086873863003
+      },
+      {
+        "candidate": "hist_local_leaf50",
+        "candidate_order": 5,
+        "brier": 0.25398413681043536,
+        "accuracy": 0.5026455026455027,
+        "balanced_accuracy": 0.5105339937217807
+      },
+      {
+        "candidate": "logit_local_C0.1",
+        "candidate_order": 2,
+        "brier": 0.2559452043791148,
+        "accuracy": 0.5185185185185185,
+        "balanced_accuracy": 0.49072675080041367
+      },
+      {
+        "candidate": "hist_local_leaf20",
+        "candidate_order": 4,
+        "brier": 0.2562447850832545,
+        "accuracy": 0.5238095238095238,
+        "balanced_accuracy": 0.528238593903161
+      },
+      {
+        "candidate": "logit_market_C0.1",
+        "candidate_order": 8,
+        "brier": 0.25628832533643536,
+        "accuracy": 0.5132275132275131,
+        "balanced_accuracy": 0.47215172974540964
+      },
+      {
+        "candidate": "logit_local_C1",
+        "candidate_order": 3,
+        "brier": 0.25922500488238426,
+        "accuracy": 0.49206349206349204,
+        "balanced_accuracy": 0.4676054448617703
+      },
+      {
+        "candidate": "logit_market_C1",
+        "candidate_order": 9,
+        "brier": 0.26063621843126666,
+        "accuracy": 0.5343915343915344,
+        "balanced_accuracy": 0.49139212127682286
+      },
+      {
+        "candidate": "logit_market_C0.1_504",
+        "candidate_order": 13,
+        "brier": 0.26242777282316904,
+        "accuracy": 0.4973544973544974,
+        "balanced_accuracy": 0.47676132521974307
+      }
+    ]
+  },
+  {
+    "target": "pop_5",
+    "candidate": {
+      "name": "forest_local_depth4",
+      "family": "forest",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 20,
+      "window": null
+    },
+    "scores": [
+      {
+        "candidate": "forest_local_depth4",
+        "candidate_order": 6,
+        "brier": 0.19982719774783317,
+        "accuracy": 0.746031746031746,
+        "balanced_accuracy": 0.5535714285714285
+      },
+      {
+        "candidate": "logit_local_C0.1",
+        "candidate_order": 2,
+        "brier": 0.2026160761029557,
+        "accuracy": 0.6878306878306878,
+        "balanced_accuracy": 0.5052579365079365
+      },
+      {
+        "candidate": "logit_local_C0.01",
+        "candidate_order": 1,
+        "brier": 0.20402585021009842,
+        "accuracy": 0.708994708994709,
+        "balanced_accuracy": 0.5227182539682539
+      },
+      {
+        "candidate": "hist_local_leaf20",
+        "candidate_order": 4,
+        "brier": 0.20412079454978269,
+        "accuracy": 0.6984126984126985,
+        "balanced_accuracy": 0.522687728937729
+      },
+      {
+        "candidate": "hist_local_leaf50",
+        "candidate_order": 5,
+        "brier": 0.20427092771427793,
+        "accuracy": 0.7354497354497355,
+        "balanced_accuracy": 0.5556547619047619
+      },
+      {
+        "candidate": "logit_local_C1",
+        "candidate_order": 3,
+        "brier": 0.20709580721470633,
+        "accuracy": 0.693121693121693,
+        "balanced_accuracy": 0.5100198412698412
+      },
+      {
+        "candidate": "forest_market_depth4",
+        "candidate_order": 12,
+        "brier": 0.21303578150751915,
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.48690476190476195
+      },
+      {
+        "candidate": "logit_market_C0.01",
+        "candidate_order": 7,
+        "brier": 0.2135735393520601,
+        "accuracy": 0.656084656084656,
+        "balanced_accuracy": 0.4786706349206349
+      },
+      {
+        "candidate": "prevalence",
+        "candidate_order": 0,
+        "brier": 0.22301627023169446,
+        "accuracy": 0.6772486772486772,
+        "balanced_accuracy": 0.5
+      },
+      {
+        "candidate": "hist_market_leaf50_504",
+        "candidate_order": 14,
+        "brier": 0.2244684099146426,
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.4934523809523809
+      },
+      {
+        "candidate": "hist_market_leaf50",
+        "candidate_order": 11,
+        "brier": 0.22660515558025274,
+        "accuracy": 0.6613756613756614,
+        "balanced_accuracy": 0.4848901098901099
+      },
+      {
+        "candidate": "logit_market_C0.1",
+        "candidate_order": 8,
+        "brier": 0.22945313554019808,
+        "accuracy": 0.6613756613756614,
+        "balanced_accuracy": 0.48462301587301587
+      },
+      {
+        "candidate": "hist_market_leaf20",
+        "candidate_order": 10,
+        "brier": 0.23348658931080604,
+        "accuracy": 0.6560846560846562,
+        "balanced_accuracy": 0.4814178876678876
+      },
+      {
+        "candidate": "logit_market_C0.1_504",
+        "candidate_order": 13,
+        "brier": 0.24038001667294073,
+        "accuracy": 0.6825396825396824,
+        "balanced_accuracy": 0.4989087301587301
+      },
+      {
+        "candidate": "logit_market_C1",
+        "candidate_order": 9,
+        "brier": 0.2420911273524474,
+        "accuracy": 0.656084656084656,
+        "balanced_accuracy": 0.4786706349206349
+      }
+    ]
+  }
+]

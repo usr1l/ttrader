@@ -1,0 +1,205 @@
+{
+  "seed": 20261106,
+  "classifier_candidates": [
+    {
+      "name": "prevalence",
+      "family": "dummy",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 30,
+      "window": null
+    },
+    {
+      "name": "logit_local_C0.01",
+      "family": "logit",
+      "features": "local",
+      "strength": 0.01,
+      "leaf": 30,
+      "window": null
+    },
+    {
+      "name": "logit_local_C0.1",
+      "family": "logit",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 30,
+      "window": null
+    },
+    {
+      "name": "logit_local_C1",
+      "family": "logit",
+      "features": "local",
+      "strength": 1.0,
+      "leaf": 30,
+      "window": null
+    },
+    {
+      "name": "hist_local_leaf20",
+      "family": "hist",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 20,
+      "window": null
+    },
+    {
+      "name": "hist_local_leaf50",
+      "family": "hist",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 50,
+      "window": null
+    },
+    {
+      "name": "forest_local_depth4",
+      "family": "forest",
+      "features": "local",
+      "strength": 0.1,
+      "leaf": 20,
+      "window": null
+    },
+    {
+      "name": "logit_market_C0.01",
+      "family": "logit",
+      "features": "market",
+      "strength": 0.01,
+      "leaf": 30,
+      "window": null
+    },
+    {
+      "name": "logit_market_C0.1",
+      "family": "logit",
+      "features": "market",
+      "strength": 0.1,
+      "leaf": 30,
+      "window": null
+    },
+    {
+      "name": "logit_market_C1",
+      "family": "logit",
+      "features": "market",
+      "strength": 1.0,
+      "leaf": 30,
+      "window": null
+    },
+    {
+      "name": "hist_market_leaf20",
+      "family": "hist",
+      "features": "market",
+      "strength": 0.1,
+      "leaf": 20,
+      "window": null
+    },
+    {
+      "name": "hist_market_leaf50",
+      "family": "hist",
+      "features": "market",
+      "strength": 0.1,
+      "leaf": 50,
+      "window": null
+    },
+    {
+      "name": "forest_market_depth4",
+      "family": "forest",
+      "features": "market",
+      "strength": 0.1,
+      "leaf": 20,
+      "window": null
+    },
+    {
+      "name": "logit_market_C0.1_504",
+      "family": "logit",
+      "features": "market",
+      "strength": 0.1,
+      "leaf": 30,
+      "window": 504
+    },
+    {
+      "name": "hist_market_leaf50_504",
+      "family": "hist",
+      "features": "market",
+      "strength": 0.1,
+      "leaf": 50,
+      "window": 504
+    }
+  ],
+  "targets": [
+    {
+      "name": "direction_1",
+      "column": "y_direction_1",
+      "horizon": 1
+    },
+    {
+      "name": "direction_5",
+      "column": "y_direction_5",
+      "horizon": 5
+    },
+    {
+      "name": "close_direction_1",
+      "column": "y_close_direction_1",
+      "horizon": 1
+    },
+    {
+      "name": "pop_5",
+      "column": "y_pop_5",
+      "horizon": 5
+    }
+  ],
+  "quantile_candidates": [
+    "empirical",
+    "local",
+    "market"
+  ],
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "feature_sets": {
+    "local": [
+      "return_1",
+      "return_5",
+      "return_20",
+      "rsi_14",
+      "relative_volume_20",
+      "ema20_distance",
+      "ema50_distance",
+      "bollinger_width_20",
+      "realized_vol_20",
+      "breakout_distance_20",
+      "drawdown_60",
+      "range_location",
+      "signed_volume_5",
+      "atr_pct"
+    ],
+    "market": [
+      "return_1",
+      "return_5",
+      "return_20",
+      "rsi_14",
+      "relative_volume_20",
+      "ema20_distance",
+      "ema50_distance",
+      "bollinger_width_20",
+      "realized_vol_20",
+      "breakout_distance_20",
+      "drawdown_60",
+      "range_location",
+      "signed_volume_5",
+      "atr_pct",
+      "spy_return_1",
+      "spy_return_5",
+      "spy_return_20",
+      "spy_rsi_14",
+      "spy_vol_20",
+      "relative_return_5",
+      "relative_return_20",
+      "correlation_60",
+      "vix_level",
+      "vix_change_5"
+    ]
+  },
+  "selection": "mean inner Brier loss, tie by registry order",
+  "inner_folds": 3,
+  "inner_test_sessions": 63,
+  "purge": "training label_end < first validation signal date"
+}

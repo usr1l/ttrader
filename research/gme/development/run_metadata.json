@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-06 03:41:02.184018+00:00",
+  "fingerprints": {
+    "data/processed/features_targets.csv": "524ece644001f52da04137991340d751e7ba2422084cebd1acf35fe14e2e7e0d",
+    "data/processed/VIX.csv": "594521b1b21962c232eaa1ce038ad3338badccd010af1d85bff166ed20933e23",
+    "data/processed/SPY.csv": "88ccb406dc8c7ebc1a91bde9dbdb48508f8992684c4aef55c6a464d4361153d0",
+    "data/processed/GME.csv": "5d2d45ba3be4bc056e0950ceb183b4c05b61edb58aee77c662f2b92a130148d0",
+    "PROTOCOL.md": "3aede30e45669594065ca73bb9847a051f9c91e62441e8ff1bfe69c8b548510d",
+    "code/data.py": "e789f828c2e8b2653bf834ec5ce0e78ab5b5d803f7fa55d54553dfe14c63fae4",
+    "code/features.py": "dcda995ad9eeea27faf2da79cc13a0b2b2de6edd061ac0a9755ecd11ecb88426",
+    "code/validation.py": "21db71996efa9920724fbb26730fd68b21302ed88167fd3084766c64646695c6",
+    "code/study.py": "05af7a53914b42548ad5bf199f1e204ebd6edb20f5d7adc874f9c5f82ebffa6d",
+    "code/execution.py": "d505d964e792d267c083866f7394d2a6910707c9937a96959658e2a1d3e02533",
+    "code/strategies.py": "cd11c7d01a5ab00c4d6254fd789c6f0e6d5fa37c9f2a23edc7761ca89231af37"
+  },
+  "versions": {
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8"
+  }
+}

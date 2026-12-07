@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-11-06 04:51:48.166796+00:00",
+  "protocol_sha256": "19202ecbd5d270faa053d84a0358f38cc1812358bc428c82944daefc8751a219",
+  "script_sha256": "59e8774b8c950bb61a99cc84cfd2ed35d346cd9016782df1ba2c3cc03f9efed4",
+  "status": "post-hoc exploratory known-history follow-up",
+  "center": {
+    "period": 2,
+    "threshold": 10,
+    "horizon": 3
+  }
+}

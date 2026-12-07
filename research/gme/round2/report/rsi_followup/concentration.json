@@ -1,0 +1,10 @@
+{
+  "definition": "Omit largest percentage-return winning trades from the recorded product; all other trades unchanged. No path rerun or signal reallocation.",
+  "all_trades_product_return": 0.44076749604281806,
+  "omit_largest_winner_product_return": 0.18071869539450724,
+  "omit_largest_five_winners_product_return": -0.25099499407054804,
+  "largest_winner_net_return": 0.22024619552705693,
+  "largest_winner_signal_date": "2023-11-27",
+  "largest_winner_entry_date": "2023-11-28",
+  "largest_winner_exit_date": "2023-11-30"
+}

@@ -1,0 +1,119 @@
+{
+  "generated_utc": "2026-11-06T04:56:00.438476+00:00",
+  "passed": true,
+  "status": "Independent arithmetic audit of a post-hoc center selected from already inspected history; no prospective validation",
+  "center": {
+    "rsi_period": 2,
+    "strict_entry_threshold": 10,
+    "holding_sessions": 3,
+    "trades": 78,
+    "signal_rsi_min": 0.3944764284560943,
+    "signal_rsi_max": 9.859062436395552,
+    "next_open_entries_verified": true,
+    "third_close_exits_verified": true,
+    "no_overlap": true,
+    "complete_schedule_independently_reconstructed": true
+  },
+  "cost_scenarios": [
+    {
+      "cost_bps_per_side": 0,
+      "trades": 78,
+      "total_return": 0.684006889503415,
+      "max_drawdown": 0.21885606395626145
+    },
+    {
+      "cost_bps_per_side": 5,
+      "trades": 78,
+      "total_return": 0.5576464567202082,
+      "max_drawdown": 0.22701526234188574
+    },
+    {
+      "cost_bps_per_side": 10,
+      "trades": 78,
+      "total_return": 0.4407674960428152,
+      "max_drawdown": 0.2350894315774884
+    },
+    {
+      "cost_bps_per_side": 25,
+      "trades": 78,
+      "total_return": 0.1401675148506134,
+      "max_drawdown": 0.25881059821425134
+    },
+    {
+      "cost_bps_per_side": 50,
+      "trades": 78,
+      "total_return": -0.22804613656390382,
+      "max_drawdown": 0.3815829803917241
+    }
+  ],
+  "yearly_marked_equity_returns": [
+    {
+      "year": 2023,
+      "return": 0.21551453010604482,
+      "entries": 24,
+      "exits": 24
+    },
+    {
+      "year": 2024,
+      "return": 0.30414391600105506,
+      "entries": 17,
+      "exits": 17
+    },
+    {
+      "year": 2025,
+      "return": -0.0724193741975685,
+      "entries": 22,
+      "exits": 21
+    },
+    {
+      "year": 2026,
+      "return": -0.02015685476349105,
+      "entries": 15,
+      "exits": 16
+    }
+  ],
+  "concentration": {
+    "all_trades_product_return": 0.44076749604281806,
+    "omit_largest_winner_product_return": 0.18071869539450724,
+    "omit_largest_five_winners_product_return": -0.25099499407054804
+  },
+  "concentration_interpretation": "Arithmetic omission of ranked winning trade returns; remaining trades unchanged. No reallocation or alternative signal path.",
+  "continuous_boundary_counts": {
+    "trades_crossing_quarters": 1,
+    "trades_crossing_years": 1,
+    "signal_and_exit_in_different_quarters": 1
+  },
+  "benchmark": {
+    "total_return": 0.48678301910013855,
+    "max_drawdown": 0.6285714305923138,
+    "segments": 2,
+    "initial_entry": "2023-01-04",
+    "pre_boundary_exit": "2025-10-02",
+    "cash_session": "2025-10-03",
+    "reentry": "2025-10-06",
+    "boundary_session_flat_equity_verified": true,
+    "cost_bps_per_side": 10,
+    "excludes": [
+      "dividends",
+      "warrants",
+      "cash interest"
+    ],
+    "interpretation": "Disclosed price-only comparison with deliberate cash on the warrant boundary, not uninterrupted shareholder total return."
+  },
+  "provenance": {
+    "main_inputs_verified": 21,
+    "main_outputs_verified": 8,
+    "original_freeze_verified": true,
+    "original_fingerprints_verified": 11,
+    "original_model_verified": true,
+    "raw_sources_verified": 7,
+    "followup_source_and_protocol_verified": true,
+    "main_outputs_unchanged_during_independent_audit": true
+  },
+  "limitations": [
+    "The center was selected after inspecting historical round-two results. All periods, including 2026, were already inspected.",
+    "Continuous positions can cross quarter/year boundaries; the original quarterly replay forced flat boundaries and therefore differs.",
+    "This independently audits the fixed center and benchmark, not all 18 neighboring strategies.",
+    "Assumed basis-point costs do not establish actual historical spread, slippage, liquidity or executable fills."
+  ]
+}

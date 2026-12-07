@@ -1,0 +1,1806 @@
+{
+  "generated_at": "2026-05-22T09:52:04",
+  "requested_target_date": "2026-05-26",
+  "target_trade_date": "2026-05-26",
+  "market_open_available": true,
+  "calendar_note": "2026-05-26 is a regular U.S. equity session date in the local calendar.",
+  "target_expiration": "2026-05-26",
+  "tickers": [
+    {
+      "ticker": "AAPL",
+      "last_close": 308.2200012207031,
+      "last_daily_bar": "2026-05-22 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exitclose",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.329608938547486,
+            "expectancy": 0.05193425215725496,
+            "median_return": -0.8402685580909293,
+            "profit_factor": 1.089768909149447,
+            "avg_win": 1.9127727112116726,
+            "avg_loss": 0.8629779902111672,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_volume",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.5195530726256983,
+            "expectancy": -0.16343467215504165,
+            "median_return": 0.5,
+            "profit_factor": 0.6115389086414251,
+            "avg_win": 0.4952116425731436,
+            "avg_loss": 0.8756917334308699,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.45251396648044695,
+            "expectancy": -0.044959093382211615,
+            "median_return": -0.37381250245228786,
+            "profit_factor": 0.9051687243806111,
+            "avg_win": 0.9483387666590504,
+            "avg_loss": 0.8659501817836628,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.4134078212290503,
+            "expectancy": 0.033552023012415236,
+            "median_return": -0.5829583253000193,
+            "profit_factor": 1.0667209869232193,
+            "avg_win": 1.2975628417002698,
+            "avg_loss": 0.8572746492056917,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.003-exitclose",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.2569832402234637,
+            "expectancy": -0.17846898363155453,
+            "median_return": -1.0,
+            "profit_factor": 0.7317595902604848,
+            "avg_win": 1.8945329751771778,
+            "avg_loss": 0.8954471047232966,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_volume",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.003-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.4245810055865922,
+            "expectancy": -0.3293667552757124,
+            "median_return": -0.8197997744453062,
+            "profit_factor": 0.38583663216406167,
+            "avg_win": 0.487347507368576,
+            "avg_loss": 0.9319908714015951,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.003-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.36312849162011174,
+            "expectancy": -0.2472803691540848,
+            "median_return": -0.9708482640951185,
+            "profit_factor": 0.574431940290462,
+            "avg_win": 0.9191764091257307,
+            "avg_loss": 0.9123653743136289,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.003-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.3240223463687151,
+            "expectancy": -0.215395790360846,
+            "median_return": -1.0,
+            "profit_factor": 0.6488721163372179,
+            "avg_win": 1.2284459183443404,
+            "avg_loss": 0.9074852044509354,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.003-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.003-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.003-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.005-exitclose",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.22905027932960895,
+            "expectancy": -0.35657403474729243,
+            "median_return": -1.0,
+            "profit_factor": 0.5116032277043363,
+            "avg_win": 1.6307199342937015,
+            "avg_loss": 0.9470019530855588,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_volume",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.005-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.3407821229050279,
+            "expectancy": -0.4635625375332595,
+            "median_return": -1.0,
+            "profit_factor": 0.2601749003354983,
+            "avg_win": 0.4783743256754296,
+            "avg_loss": 0.9504960007174121,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.005-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.2905027932960894,
+            "expectancy": -0.4205387000057357,
+            "median_return": -1.0,
+            "profit_factor": 0.37478654586872767,
+            "avg_win": 0.8677833880655419,
+            "avg_loss": 0.9480406573262589,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.005-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.2569832402234637,
+            "expectancy": -0.4190667083988453,
+            "median_return": -1.0,
+            "profit_factor": 0.4057294232011413,
+            "avg_win": 1.1133472365664934,
+            "avg_loss": 0.9490745389883609,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.005-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.005-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.005-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.010-exitclose",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.11731843575418995,
+            "expectancy": -0.6115328298774731,
+            "median_return": -1.0,
+            "profit_factor": 0.2609961296807861,
+            "avg_win": 1.840945227850148,
+            "avg_loss": 0.9374951033729163,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_volume",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.010-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.1564245810055866,
+            "expectancy": -0.7189493380091587,
+            "median_return": -1.0,
+            "profit_factor": 0.09580200952150304,
+            "avg_win": 0.48697242422409304,
+            "avg_loss": 0.9425639694166489,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.010-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.13966480446927373,
+            "expectancy": -0.6901711579625882,
+            "median_return": -1.0,
+            "profit_factor": 0.14722780848890632,
+            "avg_win": 0.8531524581323865,
+            "avg_loss": 0.9407107060299542,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.010-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.1340782122905028,
+            "expectancy": -0.6771846544059902,
+            "median_return": -1.0,
+            "profit_factor": 0.1651645519522976,
+            "avg_win": 0.9992286081094234,
+            "avg_loss": 0.9367583208599898,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.010-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_volume",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.010-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_volume",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.010-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.6855918897552759,
+          "metrics": {
+            "trades": 179,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_volume",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exitclose",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.32786885245901637,
+            "expectancy": 0.04629645841925163,
+            "median_return": -0.8402685580909293,
+            "profit_factor": 1.0800769511242871,
+            "avg_win": 1.9045605222669624,
+            "avg_loss": 0.8601738166284123,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_vwap",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.5136612021857924,
+            "expectancy": -0.16939249691643227,
+            "median_return": 0.5,
+            "profit_factor": 0.6002911143852221,
+            "avg_win": 0.4952625825457697,
+            "avg_loss": 0.8713877493821287,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.44808743169398907,
+            "expectancy": -0.050774307843554786,
+            "median_return": -0.37381250245228786,
+            "profit_factor": 0.8933302309967356,
+            "avg_win": 0.9489687816997935,
+            "avg_loss": 0.8624469151955803,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.4098360655737705,
+            "expectancy": 0.02831602663276905,
+            "median_return": -0.5829583253000193,
+            "profit_factor": 1.0561668452092023,
+            "avg_win": 1.2991958888046538,
+            "avg_loss": 0.8542394332088175,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.003-exitclose",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.2568306010928962,
+            "expectancy": -0.18192904694810347,
+            "median_return": -1.0,
+            "profit_factor": 0.726191059428044,
+            "avg_win": 1.8787048178709658,
+            "avg_loss": 0.894059867878223,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_vwap",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.003-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.4207650273224044,
+            "expectancy": -0.33308375026006787,
+            "median_return": -0.8197997744453062,
+            "profit_factor": 0.3811287182960801,
+            "avg_win": 0.4875118254546984,
+            "avg_loss": 0.9291767628075868,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.003-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.36065573770491804,
+            "expectancy": -0.25005936164929543,
+            "median_return": -0.9708482640951185,
+            "profit_factor": 0.5703501038051084,
+            "avg_win": 0.9204010089874621,
+            "avg_loss": 0.910319057905928,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.003-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.3224043715846995,
+            "expectancy": -0.2180487103609077,
+            "median_return": -1.0,
+            "profit_factor": 0.644686459436387,
+            "avg_win": 1.2271266584026603,
+            "avg_loss": 0.9056724745306701,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.003-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.003-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.003-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.0025,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.005-exitclose",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.22950819672131148,
+            "expectancy": -0.35899949736201703,
+            "median_return": -1.0,
+            "profit_factor": 0.5076582126408306,
+            "avg_win": 1.6128736927400744,
+            "avg_loss": 0.9463659795200869,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_vwap",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.005-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.33879781420765026,
+            "expectancy": -0.46573239237693215,
+            "median_return": -1.0,
+            "profit_factor": 0.2582966634415971,
+            "avg_win": 0.478723126874213,
+            "avg_loss": 0.9496682782742132,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.005-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.2896174863387978,
+            "expectancy": -0.4215660278607129,
+            "median_return": -1.0,
+            "profit_factor": 0.37356866538755923,
+            "avg_win": 0.8680361126122558,
+            "avg_loss": 0.947326900515077,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.005-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.2568306010928962,
+            "expectancy": -0.4201262109337545,
+            "median_return": -1.0,
+            "profit_factor": 0.40390648634918047,
+            "avg_win": 1.1084074610872354,
+            "avg_loss": 0.9483694652351261,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.005-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.005-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.005-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.005,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.010-exitclose",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.12021857923497267,
+            "expectancy": -0.6126888652705683,
+            "median_return": -1.0,
+            "profit_factor": 0.25808015653616334,
+            "avg_win": 1.7728256358366716,
+            "avg_loss": 0.9386597908877068,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_vwap",
+            "exit_profile": "close",
+            "target_return": null,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.010-exittarget50_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.15846994535519127,
+            "expectancy": -0.7177574715851679,
+            "median_return": -1.0,
+            "profit_factor": 0.09617983411549282,
+            "avg_win": 0.48198420971821626,
+            "avg_loss": 0.9436828531293115,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_hold",
+            "target_return": 0.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.010-exittarget100_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.14207650273224043,
+            "expectancy": -0.689608322796446,
+            "median_return": -1.0,
+            "profit_factor": 0.14655580204831004,
+            "avg_win": 0.8335048329562819,
+            "avg_loss": 0.9418436224752418,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_hold",
+            "target_return": 1.0,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.010-exittarget150_hold",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.1366120218579235,
+            "expectancy": -0.6769056772410852,
+            "median_return": -1.0,
+            "profit_factor": 0.1641309352500305,
+            "avg_win": 0.9729520319271932,
+            "avg_loss": 0.9379591122360661,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_hold",
+            "target_return": 1.5,
+            "stop_return": null,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.010-exittarget50_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_vwap",
+            "exit_profile": "target50_stop50",
+            "target_return": 0.5,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.010-exittarget100_stop50",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5,
+            "median_return": -0.5,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.5
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_vwap",
+            "exit_profile": "target100_stop50",
+            "target_return": 1.0,
+            "stop_return": -0.5,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.010-exittarget150_stop60",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 183,
+            "win_rate": 0.0,
+            "expectancy": -0.5999999999999999,
+            "median_return": -0.6,
+            "profit_factor": 0.0,
+            "avg_win": 0.0,
+            "avg_loss": 0.5999999999999999,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 0.6
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-22 00:00:00-04:00",
+            "threshold": 0.35,
+            "strike_offset_pct": 0.01,
+            "score_name": "trend_vwap",
+            "exit_profile": "target150_stop60",
+            "target_return": 1.5,
+            "stop_return": -0.6,
+            "requires_open_print": false,
+            "last_close": 308.2200012207031,
+            "atr_pct_20": 0.018889776560045757,
+            "mean_abs_open_close_20": 0.009656040716363234
+          }
+        },
+        {
+          "name": "walk-forward-open-0dte-selector",
+          "direction": "CALL",
+          "score": 0.7420850291451133,
+          "metrics": {
+            "trades": 34,
+            "win_rate": 0.29411764705882354,
+            "expectancy": -0.2930326124498623,
+            "median_return": -1.0,
+            "profit_factor": 0.5626110981607363,
+            "avg_win": 1.281549571239239,
+            "avg_loss": 0.9491085223203212,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "train_window_bars": 504,
+            "min_train_trades": 30,
+            "min_train_win_rate": 0.38,
+            "min_train_profit_factor": 1.05,
+            "exit_profiles": [
+              "close",
+              "target50_hold",
+              "target100_hold",
+              "target150_hold",
+              "target50_stop50",
+              "target100_stop50",
+              "target150_stop60"
+            ],
+            "selected_variant": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget150_hold",
+            "selected_train_trades": 70,
+            "selected_train_win_rate": 0.44285714285714284,
+            "selected_train_expectancy": 0.11388601823293215,
+            "selected_train_profit_factor": 1.2341264261250098
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.004247493312875328,
+          "metrics": {
+            "trades": 50,
+            "win_rate": 0.5,
+            "expectancy": 0.00013105540567087237,
+            "median_return": -8.87042350629641e-05,
+            "profit_factor": 1.0376938180630906,
+            "avg_win": 0.007215792470839135,
+            "avg_loss": 0.0069536816594973905,
+            "max_drawdown_pct": 9.30743721894855,
+            "total_return_pct": 0.4238243150905374,
+            "p95_loss": 0.015228663256467772
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.06814438703129652,
+          "score": 0.06814438703129652,
+          "direction": "LONG",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.7521158461662131,
+          "score": 0.7521158461662131,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 90.33659449445729,
+          "score": -0.7239026998416368,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.09827074053748176,
+          "score": 0.03275691351249392,
+          "direction": "NEUTRAL",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.1710995865871857,
+          "score": 0.655911938401764,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.8394998356398432,
+          "score": 0.9518499506919529,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    }
+  ],
+  "notes": [
+    "Option returns are a proxy that estimates same-day premium from recent realized movement; they are not historical options prints.",
+    "Opening-bell candidates use information available through the latest completed daily bar. The first-15m track is informational because it requires waiting after the open.",
+    "NO_TRADE is valid when a ticker lacks enough trades, positive expectancy, or a live same-day contract."
+  ]
+}

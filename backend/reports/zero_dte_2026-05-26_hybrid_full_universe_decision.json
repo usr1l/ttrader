@@ -1,0 +1,647 @@
+{
+  "source": "reports/zero_dte_2026-05-26_hybrid_full_universe.json",
+  "generated_at": "2026-05-22T09:49:55",
+  "requested_target_date": "2026-05-26",
+  "target_trade_date": "2026-05-26",
+  "target_expiration": "2026-05-26",
+  "market_open_available": true,
+  "decision": "NO_TRADE",
+  "reason": "No walk-forward contract candidate with a valid live option quote cleared the gate.",
+  "counts": {
+    "tickers": 23,
+    "opening_bell_variants": 75348,
+    "active_directional_variants": 24220,
+    "positive_expectancy_variants": 106,
+    "accuracy_gated_variants": 15,
+    "valid_contract_candidates": 0
+  },
+  "gates": [
+    {
+      "name": "Calendar",
+      "status": "PASS",
+      "detail": "2026-05-26 is a regular U.S. equity session date in the local calendar."
+    },
+    {
+      "name": "Walk-forward edge",
+      "status": "FAIL",
+      "detail": "0 ticker setup(s) cleared trades, win rate, expectancy, and profit factor thresholds."
+    },
+    {
+      "name": "Live 0DTE quote",
+      "status": "FAIL",
+      "detail": "0 setup(s) had a valid same-day option chain quote after spread and zero-quote filters."
+    },
+    {
+      "name": "Final contract",
+      "status": "FAIL",
+      "detail": "A contract requires all previous gates to pass."
+    }
+  ],
+  "contract": null,
+  "top_walk_forward": [
+    {
+      "ticker": "UBER",
+      "direction": "NO_TRADE",
+      "trades": 296,
+      "win_rate": 0.3581081081081081,
+      "expectancy": 0.01812311484725887,
+      "profit_factor": 1.0321499145206934,
+      "selected_variant": ""
+    },
+    {
+      "ticker": "QQQ",
+      "direction": "NO_TRADE",
+      "trades": 84,
+      "win_rate": 0.2976190476190476,
+      "expectancy": -0.03292472377725929,
+      "profit_factor": 0.9468692101861376,
+      "selected_variant": ""
+    },
+    {
+      "ticker": "BA",
+      "direction": "NO_TRADE",
+      "trades": 453,
+      "win_rate": 0.34216335540838855,
+      "expectancy": -0.03652995634347647,
+      "profit_factor": 0.9358277939158773,
+      "selected_variant": ""
+    },
+    {
+      "ticker": "TSLA",
+      "direction": "NO_TRADE",
+      "trades": 221,
+      "win_rate": 0.334841628959276,
+      "expectancy": -0.03905251203355474,
+      "profit_factor": 0.9337330314024228,
+      "selected_variant": ""
+    },
+    {
+      "ticker": "SHOP",
+      "direction": "NO_TRADE",
+      "trades": 201,
+      "win_rate": 0.34328358208955223,
+      "expectancy": -0.04492471839631166,
+      "profit_factor": 0.921377004501056,
+      "selected_variant": ""
+    },
+    {
+      "ticker": "MU",
+      "direction": "CALL",
+      "trades": 440,
+      "win_rate": 0.35454545454545455,
+      "expectancy": -0.052466769316224446,
+      "profit_factor": 0.9065770941921256,
+      "selected_variant": "prior-close-open-0dte-composite-th0.30-otm0.000-exittarget150_hold"
+    },
+    {
+      "ticker": "MSFT",
+      "direction": "NO_TRADE",
+      "trades": 142,
+      "win_rate": 0.323943661971831,
+      "expectancy": -0.053151356780808956,
+      "profit_factor": 0.9083850151701189,
+      "selected_variant": ""
+    },
+    {
+      "ticker": "AMD",
+      "direction": "PUT",
+      "trades": 315,
+      "win_rate": 0.3142857142857143,
+      "expectancy": -0.05712125678558735,
+      "profit_factor": 0.9038604514190766,
+      "selected_variant": "prior-close-open-0dte-reversal_volume-th0.20-otm0.000-exitclose"
+    },
+    {
+      "ticker": "PLTR",
+      "direction": "NO_TRADE",
+      "trades": 361,
+      "win_rate": 0.37119113573407203,
+      "expectancy": -0.05768863598005569,
+      "profit_factor": 0.8965862517317421,
+      "selected_variant": ""
+    },
+    {
+      "ticker": "AMZN",
+      "direction": "PUT",
+      "trades": 314,
+      "win_rate": 0.37261146496815284,
+      "expectancy": -0.06606909752743038,
+      "profit_factor": 0.8756427129134514,
+      "selected_variant": "prior-close-open-0dte-rsi_reversal-th0.15-otm0.000-exittarget150_hold"
+    }
+  ],
+  "top_positive_variants": [
+    {
+      "ticker": "TSLA",
+      "name": "prior-close-open-0dte-volatility_breakout-th0.25-otm0.000-exitclose",
+      "family": "volatility_breakout",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.2822254484098254,
+      "trades": 402,
+      "win_rate": 0.3383084577114428,
+      "expectancy": 0.11674005768755434,
+      "profit_factor": 1.2008430166744677
+    },
+    {
+      "ticker": "AMD",
+      "name": "prior-close-open-0dte-composite-th0.30-otm0.000-exitclose",
+      "family": "composite",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.47424597072370706,
+      "trades": 399,
+      "win_rate": 0.3458646616541353,
+      "expectancy": 0.0984728814715867,
+      "profit_factor": 1.1702457432174544
+    },
+    {
+      "ticker": "AMD",
+      "name": "prior-close-open-0dte-composite-th0.35-otm0.000-exitclose",
+      "family": "composite",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.47424597072370706,
+      "trades": 307,
+      "win_rate": 0.3550488599348534,
+      "expectancy": 0.0960139215341759,
+      "profit_factor": 1.1677334214467512
+    },
+    {
+      "ticker": "AVGO",
+      "name": "prior-close-open-0dte-volatility-th0.45-otm0.000-exitclose",
+      "family": "volatility",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.5809178932487113,
+      "trades": 324,
+      "win_rate": 0.33024691358024694,
+      "expectancy": 0.08978571149681074,
+      "profit_factor": 1.1523049566028525
+    },
+    {
+      "ticker": "AMD",
+      "name": "prior-close-open-0dte-volatility_breakout-th0.35-otm0.000-exitclose",
+      "family": "volatility_breakout",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.422993398914561,
+      "trades": 250,
+      "win_rate": 0.332,
+      "expectancy": 0.08799936811980458,
+      "profit_factor": 1.1553148048282342
+    },
+    {
+      "ticker": "COIN",
+      "name": "prior-close-open-0dte-volatility-th0.40-otm0.000-exitclose",
+      "family": "volatility",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.4179727712137935,
+      "trades": 432,
+      "win_rate": 0.3333333333333333,
+      "expectancy": 0.07545439751748075,
+      "profit_factor": 1.1316592640287362
+    },
+    {
+      "ticker": "AMD",
+      "name": "prior-close-open-0dte-volatility-th0.35-otm0.000-exitclose",
+      "family": "volatility",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.3541471666369034,
+      "trades": 499,
+      "win_rate": 0.3286573146292585,
+      "expectancy": 0.0743960078901968,
+      "profit_factor": 1.1253286378638143
+    },
+    {
+      "ticker": "PLTR",
+      "name": "prior-close-open-0dte-volatility-th0.35-otm0.000-exitclose",
+      "family": "volatility",
+      "exit_profile": "close",
+      "direction": "PUT",
+      "score": -0.4203548566134283,
+      "trades": 556,
+      "win_rate": 0.3435251798561151,
+      "expectancy": 0.06522963693905906,
+      "profit_factor": 1.1129159194966083
+    },
+    {
+      "ticker": "PLTR",
+      "name": "prior-close-open-0dte-volatility-th0.40-otm0.000-exitclose",
+      "family": "volatility",
+      "exit_profile": "close",
+      "direction": "PUT",
+      "score": -0.4203548566134283,
+      "trades": 444,
+      "win_rate": 0.34234234234234234,
+      "expectancy": 0.0645397597518086,
+      "profit_factor": 1.113065685393364
+    },
+    {
+      "ticker": "AVGO",
+      "name": "prior-close-open-0dte-volatility_breakout-th0.30-otm0.000-exitclose",
+      "family": "volatility_breakout",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.36110695909340496,
+      "trades": 316,
+      "win_rate": 0.3259493670886076,
+      "expectancy": 0.0634924205143335,
+      "profit_factor": 1.1102656084388975
+    }
+  ],
+  "top_accuracy_gated_variants": [
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend-th0.35-otm0.000-exittarget150_hold",
+      "family": "trend",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.9517678374126577,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.03251654458851536,
+      "profit_factor": 1.0646618519984865
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend-th0.40-otm0.000-exittarget150_hold",
+      "family": "trend",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.9517678374126577,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.03251654458851536,
+      "profit_factor": 1.0646618519984865
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend-th0.45-otm0.000-exittarget150_hold",
+      "family": "trend",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.9517678374126577,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.03251654458851536,
+      "profit_factor": 1.0646618519984865
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_volume-th0.30-otm0.000-exittarget150_hold",
+      "family": "trend_volume",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.6854579250273263,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.03251654458851536,
+      "profit_factor": 1.0646618519984865
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget150_hold",
+      "family": "trend_volume",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.6854579250273263,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.03251654458851536,
+      "profit_factor": 1.0646618519984865
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_vwap-th0.40-otm0.000-exittarget150_hold",
+      "family": "trend_vwap",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.7355803159233718,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.03251654458851536,
+      "profit_factor": 1.0646618519984865
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget150_hold",
+      "family": "trend_vwap",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.7355803159233718,
+      "trades": 183,
+      "win_rate": 0.4098360655737705,
+      "expectancy": 0.027303181617041854,
+      "profit_factor": 1.0541577953535484
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_vwap-th0.45-otm0.000-exittarget150_hold",
+      "family": "trend_vwap",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.7355803159233718,
+      "trades": 178,
+      "win_rate": 0.4101123595505618,
+      "expectancy": 0.024272255513169947,
+      "profit_factor": 1.047997747561302
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_volume-th0.25-otm0.000-exittarget150_hold",
+      "family": "trend_volume",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.6854579250273263,
+      "trades": 181,
+      "win_rate": 0.4088397790055249,
+      "expectancy": 0.02110752199637706,
+      "profit_factor": 1.0415205099305502
+    },
+    {
+      "ticker": "AMZN",
+      "name": "prior-close-open-0dte-rsi_reversal-th0.10-otm0.000-exittarget150_hold",
+      "family": "rsi_reversal",
+      "exit_profile": "target150_hold",
+      "direction": "PUT",
+      "score": -0.25,
+      "trades": 559,
+      "win_rate": 0.4257602862254025,
+      "expectancy": 0.018840664641488706,
+      "profit_factor": 1.037805562548321
+    }
+  ],
+  "indicator_family_aggregate": [
+    {
+      "key": "gap_reversion",
+      "variants": 5796,
+      "positive": 273,
+      "accurate": 110,
+      "avg_expectancy": -0.3873677014181514,
+      "avg_win_rate": 0.18630869401852818,
+      "avg_profit_factor": 0.33303927091552826
+    },
+    {
+      "key": "volume_obv",
+      "variants": 2352,
+      "positive": 154,
+      "accurate": 97,
+      "avg_expectancy": -0.37936987604625855,
+      "avg_win_rate": 0.19161098258328316,
+      "avg_profit_factor": 0.3489806633518875
+    },
+    {
+      "key": "gap_continuation",
+      "variants": 5796,
+      "positive": 180,
+      "accurate": 69,
+      "avg_expectancy": -0.4044127421162507,
+      "avg_win_rate": 0.18153050041097654,
+      "avg_profit_factor": 0.30977636639215733
+    },
+    {
+      "key": "trend_volume",
+      "variants": 5796,
+      "positive": 96,
+      "accurate": 43,
+      "avg_expectancy": -0.4193557212409447,
+      "avg_win_rate": 0.17479750283975154,
+      "avg_profit_factor": 0.2893197912528445
+    },
+    {
+      "key": "trend",
+      "variants": 5796,
+      "positive": 58,
+      "accurate": 25,
+      "avg_expectancy": -0.42414097668448125,
+      "avg_win_rate": 0.17272190090669004,
+      "avg_profit_factor": 0.2820085268556952
+    },
+    {
+      "key": "trend_vwap",
+      "variants": 5796,
+      "positive": 79,
+      "accurate": 24,
+      "avg_expectancy": -0.4173382804643463,
+      "avg_win_rate": 0.1753022753976562,
+      "avg_profit_factor": 0.29129412055868464
+    },
+    {
+      "key": "rsi_reversal",
+      "variants": 5796,
+      "positive": 80,
+      "accurate": 17,
+      "avg_expectancy": -0.4274098032150669,
+      "avg_win_rate": 0.17023177797769898,
+      "avg_profit_factor": 0.27968524736247236
+    },
+    {
+      "key": "reversal_volume",
+      "variants": 5460,
+      "positive": 81,
+      "accurate": 16,
+      "avg_expectancy": -0.43101533570138223,
+      "avg_win_rate": 0.16835738248362453,
+      "avg_profit_factor": 0.2769256881054556
+    },
+    {
+      "key": "volatility_breakout",
+      "variants": 5796,
+      "positive": 88,
+      "accurate": 13,
+      "avg_expectancy": -0.41708107169216163,
+      "avg_win_rate": 0.17414668575701944,
+      "avg_profit_factor": 0.29113082276077923
+    },
+    {
+      "key": "composite",
+      "variants": 5796,
+      "positive": 70,
+      "accurate": 13,
+      "avg_expectancy": -0.4191285539344452,
+      "avg_win_rate": 0.17438953548874173,
+      "avg_profit_factor": 0.28895516679174993
+    },
+    {
+      "key": "vwap",
+      "variants": 5292,
+      "positive": 47,
+      "accurate": 9,
+      "avg_expectancy": -0.40844217656859905,
+      "avg_win_rate": 0.17894954711830072,
+      "avg_profit_factor": 0.29740309164517403
+    },
+    {
+      "key": "volatility",
+      "variants": 5796,
+      "positive": 58,
+      "accurate": 3,
+      "avg_expectancy": -0.4227866849230259,
+      "avg_win_rate": 0.17216781374432,
+      "avg_profit_factor": 0.28444917561160554
+    },
+    {
+      "key": "opening_range",
+      "variants": 5796,
+      "positive": 19,
+      "accurate": 0,
+      "avg_expectancy": -0.42781663102427736,
+      "avg_win_rate": 0.17087712197246765,
+      "avg_profit_factor": 0.27648399363089166
+    }
+  ],
+  "exit_profile_aggregate": [
+    {
+      "key": "target150_hold",
+      "variants": 10152,
+      "positive": 282,
+      "accurate": 282,
+      "avg_expectancy": -0.31124679920041676,
+      "avg_win_rate": 0.282745197502218,
+      "avg_profit_factor": 0.560659802750708
+    },
+    {
+      "key": "target100_hold",
+      "variants": 10152,
+      "positive": 103,
+      "accurate": 103,
+      "avg_expectancy": -0.33766557098244104,
+      "avg_win_rate": 0.31847522904975667,
+      "avg_profit_factor": 0.49963178585917317
+    },
+    {
+      "key": "close",
+      "variants": 10152,
+      "positive": 894,
+      "accurate": 50,
+      "avg_expectancy": -0.2709389143708209,
+      "avg_win_rate": 0.24468833013810362,
+      "avg_profit_factor": 0.6370096798964544
+    },
+    {
+      "key": "target50_hold",
+      "variants": 10152,
+      "positive": 4,
+      "accurate": 4,
+      "avg_expectancy": -0.3921724482273421,
+      "avg_win_rate": 0.38253160516431084,
+      "avg_profit_factor": 0.35755192173443007
+    },
+    {
+      "key": "target100_stop50",
+      "variants": 10152,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.4998466812772342,
+      "avg_win_rate": 0.00010221248184387082,
+      "avg_profit_factor": 0.0002051070048311116
+    },
+    {
+      "key": "target50_stop50",
+      "variants": 10152,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.4998977875181561,
+      "avg_win_rate": 0.00010221248184387082,
+      "avg_profit_factor": 0.0001025535024155558
+    },
+    {
+      "key": "target150_stop60",
+      "variants": 10152,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.5997853537881278,
+      "avg_win_rate": 0.00010221248184387082,
+      "avg_profit_factor": 0.0002563837560388896
+    }
+  ],
+  "latest_factor_pressure": [
+    {
+      "ticker": "AAPL",
+      "name": "Donchian/EMA trend breakout",
+      "direction": "LONG",
+      "score": 0.9517678374126577,
+      "value": 0.8392261247088594
+    },
+    {
+      "ticker": "AMD",
+      "name": "Opening range breakout",
+      "direction": "LONG",
+      "score": 0.7931358696397725,
+      "value": 0.7931358696397725
+    },
+    {
+      "ticker": "DIA",
+      "name": "Donchian/EMA trend breakout",
+      "direction": "LONG",
+      "score": 0.778295609978784,
+      "value": 0.26098536659594695
+    },
+    {
+      "ticker": "SPY",
+      "name": "Opening range breakout",
+      "direction": "LONG",
+      "score": 0.7376305121658843,
+      "value": 0.7376305121658843
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Opening range breakout",
+      "direction": "LONG",
+      "score": 0.7238949943156372,
+      "value": 0.7238949943156372
+    },
+    {
+      "ticker": "AAPL",
+      "name": "RSI reversal/divergence",
+      "direction": "SHORT",
+      "score": -0.7217575149341164,
+      "value": 90.26151302269407
+    },
+    {
+      "ticker": "DIA",
+      "name": "Opening range breakout",
+      "direction": "LONG",
+      "score": 0.6825273628688642,
+      "value": 0.6825273628688642
+    },
+    {
+      "ticker": "QQQ",
+      "name": "Opening range breakout",
+      "direction": "LONG",
+      "score": 0.6550075631143286,
+      "value": 0.6550075631143286
+    },
+    {
+      "ticker": "AAPL",
+      "name": "ATR/Bollinger volatility expansion",
+      "direction": "LONG",
+      "score": 0.6530337014700391,
+      "value": 0.17079376281935052
+    },
+    {
+      "ticker": "SHOP",
+      "name": "ATR/Bollinger volatility expansion",
+      "direction": "LONG",
+      "score": 0.6162904664870275,
+      "value": 0.3709344805718944
+    },
+    {
+      "ticker": "SMCI",
+      "name": "Opening range breakout",
+      "direction": "LONG",
+      "score": 0.6057911610316336,
+      "value": 0.6057911610316336
+    },
+    {
+      "ticker": "AMZN",
+      "name": "ATR/Bollinger volatility expansion",
+      "direction": "SHORT",
+      "score": -0.588589268012704,
+      "value": 0.06586583978618414
+    }
+  ]
+}

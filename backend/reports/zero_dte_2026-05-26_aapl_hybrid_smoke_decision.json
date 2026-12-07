@@ -1,0 +1,257 @@
+{
+  "source": "reports/zero_dte_2026-05-26_aapl_hybrid_smoke.json",
+  "generated_at": "2026-05-22T09:52:04",
+  "requested_target_date": "2026-05-26",
+  "target_trade_date": "2026-05-26",
+  "target_expiration": "2026-05-26",
+  "market_open_available": true,
+  "decision": "NO_TRADE",
+  "reason": "No walk-forward contract candidate with a valid live option quote cleared the gate.",
+  "counts": {
+    "tickers": 1,
+    "opening_bell_variants": 56,
+    "active_directional_variants": 56,
+    "positive_expectancy_variants": 4,
+    "accuracy_gated_variants": 2,
+    "valid_contract_candidates": 0
+  },
+  "gates": [
+    {
+      "name": "Calendar",
+      "status": "PASS",
+      "detail": "2026-05-26 is a regular U.S. equity session date in the local calendar."
+    },
+    {
+      "name": "Walk-forward edge",
+      "status": "FAIL",
+      "detail": "0 ticker setup(s) cleared trades, win rate, expectancy, and profit factor thresholds."
+    },
+    {
+      "name": "Live 0DTE quote",
+      "status": "FAIL",
+      "detail": "0 setup(s) had a valid same-day option chain quote after spread and zero-quote filters."
+    },
+    {
+      "name": "Final contract",
+      "status": "FAIL",
+      "detail": "A contract requires all previous gates to pass."
+    }
+  ],
+  "contract": null,
+  "top_walk_forward": [
+    {
+      "ticker": "AAPL",
+      "direction": "CALL",
+      "trades": 34,
+      "win_rate": 0.29411764705882354,
+      "expectancy": -0.2930326124498623,
+      "profit_factor": 0.5626110981607363,
+      "selected_variant": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget150_hold"
+    }
+  ],
+  "top_positive_variants": [
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exitclose",
+      "family": "trend_volume",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.6855918897552759,
+      "trades": 179,
+      "win_rate": 0.329608938547486,
+      "expectancy": 0.05193425215725496,
+      "profit_factor": 1.089768909149447
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exitclose",
+      "family": "trend_vwap",
+      "exit_profile": "close",
+      "direction": "CALL",
+      "score": 0.7420850291451133,
+      "trades": 183,
+      "win_rate": 0.32786885245901637,
+      "expectancy": 0.04629645841925163,
+      "profit_factor": 1.0800769511242871
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget150_hold",
+      "family": "trend_volume",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.6855918897552759,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.033552023012415236,
+      "profit_factor": 1.0667209869232193
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget150_hold",
+      "family": "trend_vwap",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.7420850291451133,
+      "trades": 183,
+      "win_rate": 0.4098360655737705,
+      "expectancy": 0.02831602663276905,
+      "profit_factor": 1.0561668452092023
+    }
+  ],
+  "top_accuracy_gated_variants": [
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_volume-th0.35-otm0.000-exittarget150_hold",
+      "family": "trend_volume",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.6855918897552759,
+      "trades": 179,
+      "win_rate": 0.4134078212290503,
+      "expectancy": 0.033552023012415236,
+      "profit_factor": 1.0667209869232193
+    },
+    {
+      "ticker": "AAPL",
+      "name": "prior-close-open-0dte-trend_vwap-th0.35-otm0.000-exittarget150_hold",
+      "family": "trend_vwap",
+      "exit_profile": "target150_hold",
+      "direction": "CALL",
+      "score": 0.7420850291451133,
+      "trades": 183,
+      "win_rate": 0.4098360655737705,
+      "expectancy": 0.02831602663276905,
+      "profit_factor": 1.0561668452092023
+    }
+  ],
+  "indicator_family_aggregate": [
+    {
+      "key": "trend_volume",
+      "variants": 28,
+      "positive": 2,
+      "accurate": 1,
+      "avg_expectancy": -0.42324997677607584,
+      "avg_win_rate": 0.16959297685554667,
+      "avg_profit_factor": 0.29412794303214734
+    },
+    {
+      "key": "trend_vwap",
+      "variants": 28,
+      "positive": 2,
+      "accurate": 1,
+      "avg_expectancy": -0.42471641622689377,
+      "avg_win_rate": 0.16900858704137395,
+      "avg_profit_factor": 0.2914499370875082
+    }
+  ],
+  "exit_profile_aggregate": [
+    {
+      "key": "target150_hold",
+      "variants": 8,
+      "positive": 2,
+      "accurate": 2,
+      "avg_expectancy": -0.32060746275703056,
+      "avg_win_rate": 0.2817718350276277,
+      "avg_profit_factor": 0.5694222255823346
+    },
+    {
+      "key": "close",
+      "variants": 8,
+      "positive": 2,
+      "accurate": 0,
+      "avg_expectancy": -0.2752453184075628,
+      "avg_win_rate": 0.23342339042036817,
+      "avg_profit_factor": 0.6457667795655474
+    },
+    {
+      "key": "target100_hold",
+      "variants": 8,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.3518696675818287,
+      "avg_win_rate": 0.3107809017919834,
+      "avg_profit_factor": 0.49817747765830256
+    },
+    {
+      "key": "target50_hold",
+      "variants": 8,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.42015992676397157,
+      "avg_win_rate": 0.3591293463992429,
+      "avg_profit_factor": 0.33615609761261
+    },
+    {
+      "key": "target50_stop50",
+      "variants": 8,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.5,
+      "avg_win_rate": 0.0,
+      "avg_profit_factor": 0.0
+    },
+    {
+      "key": "target100_stop50",
+      "variants": 8,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.5,
+      "avg_win_rate": 0.0,
+      "avg_profit_factor": 0.0
+    },
+    {
+      "key": "target150_stop60",
+      "variants": 8,
+      "positive": 0,
+      "accurate": 0,
+      "avg_expectancy": -0.5999999999999999,
+      "avg_win_rate": 0.0,
+      "avg_profit_factor": 0.0
+    }
+  ],
+  "latest_factor_pressure": [
+    {
+      "ticker": "AAPL",
+      "name": "Donchian/EMA trend breakout",
+      "direction": "LONG",
+      "score": 0.9518499506919529,
+      "value": 0.8394998356398432
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Opening range breakout",
+      "direction": "LONG",
+      "score": 0.7521158461662131,
+      "value": 0.7521158461662131
+    },
+    {
+      "ticker": "AAPL",
+      "name": "RSI reversal/divergence",
+      "direction": "SHORT",
+      "score": -0.7239026998416368,
+      "value": 90.33659449445729
+    },
+    {
+      "ticker": "AAPL",
+      "name": "ATR/Bollinger volatility expansion",
+      "direction": "LONG",
+      "score": 0.655911938401764,
+      "value": 0.1710995865871857
+    },
+    {
+      "ticker": "AAPL",
+      "name": "VWAP reclaim/reject",
+      "direction": "LONG",
+      "score": 0.06814438703129652,
+      "value": 0.06814438703129652
+    },
+    {
+      "ticker": "AAPL",
+      "name": "Volume surge plus OBV",
+      "direction": "NEUTRAL",
+      "score": 0.03275691351249392,
+      "value": 0.09827074053748176
+    }
+  ]
+}

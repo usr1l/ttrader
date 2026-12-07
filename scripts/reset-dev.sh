@@ -71,6 +71,13 @@ echo "Starting backend on port $BACKEND_PORT"
 (
   cd "$ROOT_DIR/backend"
   unset CORS_ORIGINS
+  # Phase 2+ BERT models are cached locally (~/.cache/huggingface). Going offline
+  # sidesteps the intermittent httpx-pool issue HF's downloader hits under
+  # uvicorn. Flip HF_HUB_OFFLINE=0 if you need to pull new model versions.
+  export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
+  export TRANSFORMERS_OFFLINE="${TRANSFORMERS_OFFLINE:-1}"
+  export HF_HUB_DISABLE_PROGRESS_BARS="${HF_HUB_DISABLE_PROGRESS_BARS:-1}"
+  export TRANSFORMERS_VERBOSITY="${TRANSFORMERS_VERBOSITY:-error}"
   exec .venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port "$BACKEND_PORT"
 ) &
 backend_pid=$!

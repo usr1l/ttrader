@@ -173,7 +173,7 @@ async def test_escalation_failure_falls_back_to_bert(monkeypatch) -> None:
     monkeypatch.setattr(pipeline_module, "escalate", _fake_escalate)
 
     with database.SessionLocal() as db:
-        result = await score_new_mentions(db, scorer=scorer)
+        result = await score_new_mentions(db, scorer=scorer, allow_escalation=True)
 
     assert result.scored == 1
     assert result.escalated == 0
@@ -201,7 +201,7 @@ async def test_budget_blocked_counts_but_does_not_escalate(monkeypatch) -> None:
     monkeypatch.setattr(pipeline_module, "escalate", _fake_escalate)
 
     with database.SessionLocal() as db:
-        result = await score_new_mentions(db, scorer=scorer)
+        result = await score_new_mentions(db, scorer=scorer, allow_escalation=True)
 
     assert result.scored == 1
     assert result.escalated == 0

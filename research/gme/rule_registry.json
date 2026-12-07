@@ -1,0 +1,154 @@
+[
+  {
+    "family": "breakout",
+    "volume_min": 1.0,
+    "name": "breakout_volume1_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "breakout",
+    "volume_min": 1.0,
+    "name": "breakout_volume1_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  },
+  {
+    "family": "breakout",
+    "volume_min": 1.5,
+    "name": "breakout_volume1.5_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "breakout",
+    "volume_min": 1.5,
+    "name": "breakout_volume1.5_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  },
+  {
+    "family": "pullback",
+    "rsi_max": 40,
+    "name": "pullback_rsi40_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "pullback",
+    "rsi_max": 40,
+    "name": "pullback_rsi40_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  },
+  {
+    "family": "pullback",
+    "rsi_max": 50,
+    "name": "pullback_rsi50_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "pullback",
+    "rsi_max": 50,
+    "name": "pullback_rsi50_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.1,
+    "rsi_max": 30,
+    "name": "reversal_drop0.1_rsi30_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.1,
+    "rsi_max": 30,
+    "name": "reversal_drop0.1_rsi30_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.1,
+    "rsi_max": 40,
+    "name": "reversal_drop0.1_rsi40_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.1,
+    "rsi_max": 40,
+    "name": "reversal_drop0.1_rsi40_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.2,
+    "rsi_max": 30,
+    "name": "reversal_drop0.2_rsi30_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.2,
+    "rsi_max": 30,
+    "name": "reversal_drop0.2_rsi30_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.2,
+    "rsi_max": 40,
+    "name": "reversal_drop0.2_rsi40_fixed_5",
+    "exit_profile": "fixed_5",
+    "horizon": 5,
+    "stop_atr": null,
+    "target_atr": null
+  },
+  {
+    "family": "reversal",
+    "return_5_max": -0.2,
+    "rsi_max": 40,
+    "name": "reversal_drop0.2_rsi40_atr_stop1.5_target3_5",
+    "exit_profile": "atr_stop1.5_target3_5",
+    "horizon": 5,
+    "stop_atr": 1.5,
+    "target_atr": 3.0
+  }
+]

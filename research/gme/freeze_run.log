@@ -1,0 +1,4 @@
+Freeze direction_1: hist_market_leaf50; trading threshold None
+Freeze direction_5: logit_market_C1; trading threshold None
+Freeze close_direction_1: hist_market_leaf20; trading threshold None
+Freeze pop_5: hist_market_leaf50_504; trading threshold None

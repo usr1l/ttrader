@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-11-06T03:49:05.456961+00:00",
+  "recorded_before_final_evaluation_read": true,
+  "scope": "Post-evaluation comparisons only. Never select models, thresholds, rules, or live trades using these results.",
+  "counterfactual_thresholds": {
+    "direction_1": 0.5,
+    "direction_5": 0.5,
+    "close_direction_1": 0.5,
+    "pop_5": 0.3
+  },
+  "cost_bps_per_side": [
+    0,
+    5,
+    10,
+    25,
+    50
+  ],
+  "counterfactual_status": "unvalidated_rejected_policy",
+  "frozen_policy_unchanged": "NO_TRADE policies remain disabled; counterfactual ledgers cannot enable them.",
+  "entry_and_exit": "Unchanged strategies.evaluate_policy and execution.simulate_long_only. Next-open entries, one position at a time, declared target horizon.",
+  "trailing_prevalence_sessions": 252,
+  "trailing_prevalence_development": "For each original outer block, take the last 252 eligible training labels strictly completed before that block start.",
+  "trailing_prevalence_final": "Use only eligible training labels strictly completed before 2026-01-01; freeze that prevalence through the final period. No 2026 outcome updates.",
+  "baseline_scope": "Classification comparison only; no new classifier fit, model selection, or final-period optimization.",
+  "required_before_execution": "final/complete.json must exist; frozen fingerprints and diagnostics protocol must remain consistent."
+}

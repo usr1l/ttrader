@@ -1,0 +1,48 @@
+{
+  "snapshot_id": "20261106T042749726333Z",
+  "created_at_utc": "2026-11-06T04:27:49.726333+00:00",
+  "start": "2019-01-01",
+  "end_inclusive": "2026-11-05",
+  "sources": [
+    {
+      "ticker": "XRT",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XRT?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_at_utc": "2026-11-06T04:27:49.818553+00:00",
+      "resolved_url": "https://query1.finance.yahoo.com/v8/finance/chart/XRT?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "http_status": 200,
+      "bytes": 213858,
+      "sha256": "d6dfe27e413aaa0bd77bd57deead1c2f52632033a0d6c5c369a11e20f67c6bb8",
+      "path": "round2/data/raw/20261106T042749726333Z/XRT.json"
+    },
+    {
+      "ticker": "IWM",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_at_utc": "2026-11-06T04:27:49.955769+00:00",
+      "resolved_url": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "http_status": 200,
+      "bytes": 221478,
+      "sha256": "fc9791c389a3850f500721fefdfdae134780402ea406df30acc26cbce7a6d47c",
+      "path": "round2/data/raw/20261106T042749726333Z/IWM.json"
+    },
+    {
+      "ticker": "VIX9D",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv",
+      "retrieved_at_utc": "2026-11-06T04:27:50.078087+00:00",
+      "resolved_url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv",
+      "http_status": 200,
+      "bytes": 202376,
+      "sha256": "8f454eaa671f7388384b5ccd1ab1072654c702a33d58b6170c4881746e1847a8",
+      "path": "round2/data/raw/20261106T042749726333Z/VIX9D.csv"
+    },
+    {
+      "ticker": "VIX3M",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+      "retrieved_at_utc": "2026-11-06T04:27:50.220550+00:00",
+      "resolved_url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv",
+      "http_status": 200,
+      "bytes": 219835,
+      "sha256": "a9de1f40f0e4876f22d3093e7e0123bd2f0edae898f2afc53780031287f66f9c",
+      "path": "round2/data/raw/20261106T042749726333Z/VIX3M.csv"
+    }
+  ]
+}

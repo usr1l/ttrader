@@ -1,0 +1,54 @@
+{
+  "created_at_utc": "2026-11-06T04:29:25.114461+00:00",
+  "purpose": "Primary-source reference archive; these papers do not establish a GME forecasting edge.",
+  "sources": [
+    {
+      "title": "Lou, Polk and Skouras (2019), A tug of war: Overnight versus intraday expected returns",
+      "url": "https://personal.lse.ac.uk/polk/research/TugOfWar.pdf",
+      "retrieved_at_utc": "2026-11-06T04:29:25.114473+00:00",
+      "path": "lou_polk_skouras_2019_tug_of_war.pdf",
+      "http_status": 200,
+      "resolved_url": "https://personal.lse.ac.uk/polk/research/TugOfWar.pdf",
+      "content_type": "application/pdf",
+      "status": "downloaded",
+      "bytes": 1688485,
+      "sha256": "caa7108ca3571d20cc06bf976b20ccc0b105870bce2edb67827932cb72b36f43"
+    },
+    {
+      "title": "Amihud (August 2000 working paper), Illiquidity and Stock Returns",
+      "url": "https://archive.nyu.edu/jspui/bitstream/2451/27420/2/S-AM-00-10.pdf",
+      "retrieved_at_utc": "2026-11-06T04:29:25.967453+00:00",
+      "path": "amihud_2000_illiquidity_working_paper.pdf",
+      "http_status": 200,
+      "resolved_url": "https://archive.nyu.edu/jspui/bitstream/2451/27420/2/S-AM-00-10.pdf",
+      "content_type": "application/pdf",
+      "status": "downloaded",
+      "bytes": 188058,
+      "sha256": "786d7cd7d055789a696f3707e9efd8f5770cd159b5b8c031a28c6ff59025028b"
+    },
+    {
+      "title": "Blitz, Huij and Martens (2011 accepted manuscript), Residual Momentum",
+      "url": "https://repub.eur.nl/pub/22252/ResidualMomentum-2011.pdf",
+      "retrieved_at_utc": "2026-11-06T04:29:26.137063+00:00",
+      "path": "blitz_huij_martens_2011_residual_momentum.pdf",
+      "http_status": 200,
+      "resolved_url": "https://repub.eur.nl/pub/22252/ResidualMomentum-2011.pdf",
+      "content_type": "application/pdf",
+      "status": "downloaded",
+      "bytes": 356559,
+      "sha256": "db0ebbbe9de1d46deccef39cc4160416a5df39fd46b5a5ca4045df5b3ec227ee"
+    },
+    {
+      "title": "Cboe Selected SPX Target Expected Volatility Term Indices Methodology",
+      "url": "https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Selected_SPX_Target_Expected_Volatility_Term_Indices.pdf",
+      "retrieved_at_utc": "2026-11-06T04:29:27.461836+00:00",
+      "path": "cboe_spx_volatility_term_indices_methodology.pdf",
+      "http_status": 200,
+      "resolved_url": "https://cdn.cboe.com/resources/indices/governance/Volatility_Index_Methodology_Selected_SPX_Target_Expected_Volatility_Term_Indices.pdf",
+      "content_type": "application/pdf",
+      "status": "downloaded",
+      "bytes": 1404278,
+      "sha256": "dc5b3d12f27e2e523ddb2d001d865900393c505940b16f4de23fdef97a0fbb56"
+    }
+  ]
+}

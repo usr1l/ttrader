@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-05-22T09:54:38",
+  "requested_target_date": "2026-05-23",
+  "target_trade_date": null,
+  "market_open_available": false,
+  "calendar_note": "2026-05-23 is a weekend; no regular U.S. equity market open exists for a 0DTE entry. The next regular session is 2026-05-26.",
+  "target_expiration": null,
+  "tickers": [],
+  "notes": [
+    "Calendar blocked: no 0DTE contract can be opened at a regular equity market open on the requested target date."
+  ]
+}

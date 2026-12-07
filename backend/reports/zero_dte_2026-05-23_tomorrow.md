@@ -1,0 +1,45 @@
+# 0DTE Decision Summary
+
+- Source: reports/zero_dte_2026-05-23_tomorrow.json
+- Generated: 2026-05-22T09:16:48
+- Requested target date: 2026-05-23
+- Target trade date: None
+- Market open available: False
+- Target expiration: None
+- Calendar note: 2026-05-23 is a weekend; no regular U.S. equity market open exists for a 0DTE entry. The next regular session is 2026-05-26.
+
+Decision: NO_TRADE
+
+2026-05-23 is a weekend; no regular U.S. equity market open exists for a 0DTE entry. The next regular session is 2026-05-26.
+
+Evidence counts:
+- Tickers: 0
+- Opening-bell variants: 0
+- Active directional variants: 0
+- Positive expectancy variants: 0
+- Accuracy-gated variants: 0
+- Valid contract candidates: 0
+
+Contract gate audit:
+- Calendar: FAIL - 2026-05-23 is a weekend; no regular U.S. equity market open exists for a 0DTE entry. The next regular session is 2026-05-26.
+- Walk-forward edge: FAIL - 0 ticker setup(s) cleared trades, win rate, expectancy, and profit factor thresholds.
+- Live 0DTE quote: FAIL - 0 setup(s) had a valid same-day option chain quote after spread and zero-quote filters.
+- Final contract: FAIL - A contract requires all previous gates to pass.
+
+Top walk-forward results:
+- None
+
+Most useful in-sample variants:
+- None
+
+Indicator family aggregate:
+- None
+
+Exit profile aggregate:
+- None
+
+Latest factor pressure:
+- None
+
+Accuracy-gated in-sample variants:
+- None

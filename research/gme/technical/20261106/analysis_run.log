@@ -1,0 +1,105 @@
+{
+  "quote": {
+    "symbol": "GME",
+    "source": "https://finance.yahoo.com/quote/GME/",
+    "retrieved_at_utc": "2026-11-06T05:43:30.614630+00:00",
+    "quote_source_name": "BOATS Real Time Price",
+    "market_state": "OVERNIGHT",
+    "regular": {
+      "price": 24.17,
+      "time_eastern": "2026-11-05T16:00:02-05:00"
+    },
+    "after_hours": {
+      "price": 24.04,
+      "time_eastern": "2026-11-05T19:56:35-05:00"
+    },
+    "overnight": {
+      "price": 24.04,
+      "time_eastern": "2026-11-06T00:35:00-05:00"
+    }
+  },
+  "indicators": {
+    "GME": {
+      "close": 24.1700000763,
+      "change_pct": -3.858390361382713,
+      "rsi_wilder_14": 47.369558367599666,
+      "volume": 7137500,
+      "volume_over_previous_20_mean": 0.7668538631707084
+    },
+    "SPY": {
+      "close": 733.0,
+      "change_pct": -4.409175371555918,
+      "rsi_wilder_14": 33.50308957498344,
+      "volume": 125340600,
+      "volume_over_previous_20_mean": 3.0627482866199665
+    }
+  },
+  "geometry": {
+    "six_year_linear": {
+      "apex": "2027-01-20T00:04:05.208998848",
+      "price": 19.19133551795622,
+      "resistance_nov5": 22.72717459078845
+    },
+    "six_year_log": {
+      "apex": "2028-08-11T20:14:05.092725824",
+      "price": 29.05852601912687,
+      "resistance_nov5": 40.588798114582254
+    },
+    "recent_linear": {
+      "apex": "2026-11-21T19:48:16.402323936",
+      "price": 23.076521326888724,
+      "resistance_nov5": 25.399999618500033
+    },
+    "recent_log": {
+      "apex": "2026-11-23T15:07:06.226061696",
+      "price": 23.077039579224913,
+      "resistance_nov5": 25.399999618499976
+    },
+    "recent_prior_day_anchor_linear": {
+      "apex": "2026-11-20T00:39:38.815669376",
+      "price": 23.076007698773992,
+      "resistance_nov5": 25.254999637569995
+    },
+    "recent_prior_day_anchor_log": {
+      "apex": "2026-11-21T17:55:50.149438848",
+      "price": 23.07650134237281,
+      "resistance_nov5": 25.263067031783727
+    },
+    "rejected_rising_support": {
+      "apex": "2026-11-13T20:47:51.228747488",
+      "price": 24.175569354397226,
+      "resistance_nov5": 25.399999618500033
+    },
+    "alternative_2025_2026_peaks": {
+      "apex": "2027-12-05T00:32:56.982418112",
+      "price": 22.113201750797792,
+      "resistance_nov5": 27.987702118564947
+    }
+  },
+  "session_sensitivity": [
+    {
+      "specification": "recent_linear",
+      "apex_session_index": 1984.0185826701295,
+      "apex_interpolated_calendar": "2026-11-23T00:26:45.542699",
+      "apex_price": 23.07640727453412
+    },
+    {
+      "specification": "recent_log",
+      "apex_session_index": 1985.3077809577514,
+      "apex_interpolated_calendar": "2026-11-24T07:23:12.274749",
+      "apex_price": 23.07692550599931
+    },
+    {
+      "specification": "recent_prior_day_anchor_linear",
+      "apex_session_index": 1982.220815455857,
+      "apex_interpolated_calendar": "2026-11-19T05:17:58.455386",
+      "apex_price": 23.075688151188103
+    },
+    {
+      "specification": "recent_prior_day_anchor_log",
+      "apex_session_index": 1983.4248242760495,
+      "apex_interpolated_calendar": "2026-11-21T06:35:14.452352",
+      "apex_price": 23.076171928931288
+    }
+  ]
+}

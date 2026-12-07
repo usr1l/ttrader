@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "independent_decimal_linear_intersections": true,
+  "source_and_anchor_checks": "passed during analysis.py",
+  "quote_symbol_and_timestamp": true,
+  "rejected_support_violations": 9,
+  "round2_inputs_unchanged": true,
+  "document_links_exist": true,
+  "limitation": "Arithmetic audit, not predictive validation"
+}

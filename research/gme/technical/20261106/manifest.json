@@ -1,0 +1,55 @@
+{
+  "sources": [
+    {
+      "name": "GME_daily",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "resolved_url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_at_utc": "2026-11-06T05:43:30.503234+00:00",
+      "status": 200,
+      "bytes": 213295,
+      "sha256": "dcca966e142d941b6b2c330c6b3073274468cee715c0cf54d87ae4e69e2ff95e",
+      "path": "raw/20261106T054330Z/GME_daily.json"
+    },
+    {
+      "name": "SPY_daily",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "resolved_url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_at_utc": "2026-11-06T05:43:30.520580+00:00",
+      "status": 200,
+      "bytes": 215904,
+      "sha256": "67b15e00cbb34cd24c2880ac0c7f5b0cbbf49116b51bef8737a7ab3a8263093d",
+      "path": "raw/20261106T054330Z/SPY_daily.json"
+    },
+    {
+      "name": "GME_intraday",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?range=5d&interval=5m&includePrePost=true",
+      "resolved_url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?range=5d&interval=5m&includePrePost=true",
+      "retrieved_at_utc": "2026-11-06T05:43:30.484444+00:00",
+      "status": 200,
+      "bytes": 50166,
+      "sha256": "af33aedee68700a5fc7bb2b5e9a507490d5a3d356cafa3901bf797c7408141be",
+      "path": "raw/20261106T054330Z/GME_intraday.json"
+    },
+    {
+      "name": "GME_cboe",
+      "url": "https://cdn.cboe.com/api/global/delayed_quotes/options/GME.json",
+      "resolved_url": "https://cdn-api.cboe.com/api/global/delayed_quotes/options/GME.json",
+      "retrieved_at_utc": "2026-11-06T05:43:30.627926+00:00",
+      "status": 200,
+      "bytes": 544315,
+      "sha256": "03ed05ca8364e79c7f8de7de559195f576d973ac29b889a01880e2a906a60ce5",
+      "path": "raw/20261106T054330Z/GME_cboe.json"
+    },
+    {
+      "name": "GME_quote_page",
+      "url": "https://finance.yahoo.com/quote/GME/",
+      "resolved_url": "https://finance.yahoo.com/quote/GME/",
+      "retrieved_at_utc": "2026-11-06T05:43:30.614630+00:00",
+      "status": 200,
+      "bytes": 989740,
+      "sha256": "9fec3be2bf368b1e5a044e34f5c4a9e11cb22b70b32125dad65ad8585811c3cd",
+      "path": "raw/20261106T054330Z/GME_quote_page.html"
+    }
+  ],
+  "as_of_completed_session": "2026-11-05"
+}

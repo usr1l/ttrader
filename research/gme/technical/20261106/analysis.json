@@ -1,0 +1,414 @@
+{
+  "as_of_completed_session": "2026-11-05",
+  "quote": {
+    "symbol": "GME",
+    "source": "https://finance.yahoo.com/quote/GME/",
+    "retrieved_at_utc": "2026-11-06T05:43:30.614630+00:00",
+    "quote_source_name": "BOATS Real Time Price",
+    "market_state": "OVERNIGHT",
+    "regular": {
+      "price": 24.17,
+      "time_eastern": "2026-11-05T16:00:02-05:00"
+    },
+    "after_hours": {
+      "price": 24.04,
+      "time_eastern": "2026-11-05T19:56:35-05:00"
+    },
+    "overnight": {
+      "price": 24.04,
+      "time_eastern": "2026-11-06T00:35:00-05:00"
+    }
+  },
+  "geometry": {
+    "six_year_linear": {
+      "upper": {
+        "dates": [
+          "2021-01-28",
+          "2024-05-14"
+        ],
+        "prices": [
+          120.75,
+          64.8300018311
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": -0.0465224610390183,
+        "intercept_at_2020_01_01": 139.0333271883342,
+        "level_nov5": 22.72717459078845,
+        "level_nov6": 22.680652129749433
+      },
+      "lower": {
+        "dates": [
+          "2024-04-16",
+          "2026-08-20"
+        ],
+        "prices": [
+          9.94999980927,
+          17.7900009155
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": 0.00915887979699766,
+        "intercept_at_2020_01_01": -4.401964832625334,
+        "level_nov5": 18.49523465986882,
+        "level_nov6": 18.504393539665813
+      },
+      "apex_calendar": "2027-01-20T00:04:05.208998848",
+      "apex_price": 19.19133551795622,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [
+        "2026-09-24",
+        "2026-09-25",
+        "2026-09-30",
+        "2026-10-01",
+        "2026-10-02",
+        "2026-10-05",
+        "2026-10-06",
+        "2026-10-07",
+        "2026-10-08",
+        "2026-10-09",
+        "2026-10-12",
+        "2026-10-13",
+        "2026-10-14",
+        "2026-10-15",
+        "2026-10-16",
+        "2026-10-19",
+        "2026-10-20",
+        "2026-10-21",
+        "2026-10-22",
+        "2026-10-23",
+        "2026-10-26",
+        "2026-10-27",
+        "2026-10-28",
+        "2026-10-29",
+        "2026-10-30",
+        "2026-11-02",
+        "2026-11-03",
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "lower_low_breach_dates_after_first_anchor_gt_005": [
+        "2026-08-27"
+      ],
+      "first_close_above_after_second_anchor": "2026-09-24"
+    },
+    "six_year_log": {
+      "upper": {
+        "dates": [
+          "2021-01-28",
+          "2024-05-14"
+        ],
+        "prices": [
+          120.75,
+          64.8300018311
+        ],
+        "log_price": true,
+        "slope_per_calendar_day": -0.0005174324501673362,
+        "intercept_at_2020_01_01": 4.997073245448446,
+        "level_nov5": 40.588798114582254,
+        "level_nov6": 40.56780158593556
+      },
+      "lower": {
+        "dates": [
+          "2024-04-16",
+          "2026-08-20"
+        ],
+        "prices": [
+          9.94999980927,
+          17.7900009155
+        ],
+        "log_price": true,
+        "slope_per_calendar_day": 0.0006788131088055848,
+        "intercept_at_2020_01_01": 1.2338723905033058,
+        "level_nov5": 18.74458972010451,
+        "level_nov6": 18.757318112936893
+      },
+      "apex_calendar": "2028-08-11T20:14:05.092725824",
+      "apex_price": 29.05852601912687,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [],
+      "lower_low_breach_dates_after_first_anchor_gt_005": [
+        "2026-08-27"
+      ]
+    },
+    "recent_linear": {
+      "upper": {
+        "dates": [
+          "2026-10-15",
+          "2026-11-05"
+        ],
+        "prices": [
+          28.2999992371,
+          25.3999996185
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": -0.1380952199333333,
+        "intercept_at_2020_01_01": 370.63804945183324,
+        "level_nov5": 25.399999618500033,
+        "level_nov6": 25.261904398566685
+      },
+      "lower": {
+        "dates": [
+          "2026-09-25",
+          "2026-10-30"
+        ],
+        "prices": [
+          23.0599994659,
+          23.0699996948
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": 0.0002857208257143132,
+        "intercept_at_2020_01_01": 22.357411955468503,
+        "level_nov5": 23.071714019754285,
+        "level_nov6": 23.07199974058
+      },
+      "apex_calendar": "2026-11-21T19:48:16.402323936",
+      "apex_price": 23.076521326888724,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [],
+      "lower_low_breach_dates_after_first_anchor_gt_005": []
+    },
+    "recent_log": {
+      "upper": {
+        "dates": [
+          "2026-10-15",
+          "2026-11-05"
+        ],
+        "prices": [
+          28.2999992371,
+          25.3999996185
+        ],
+        "log_price": true,
+        "slope_per_calendar_day": -0.005148219937466127,
+        "intercept_at_2020_01_01": 16.105299002670122,
+        "level_nov5": 25.399999618499976,
+        "level_nov6": 25.269570860094966
+      },
+      "lower": {
+        "dates": [
+          "2026-09-25",
+          "2026-10-30"
+        ],
+        "prices": [
+          23.0599994659,
+          23.0699996948
+        ],
+        "log_price": true,
+        "slope_per_calendar_day": 1.23876364790197e-05,
+        "intercept_at_2020_01_01": 3.107638293577685,
+        "level_nov5": 23.071714455143436,
+        "level_nov6": 23.072000260925275
+      },
+      "apex_calendar": "2026-11-23T15:07:06.226061696",
+      "apex_price": 23.077039579224913,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [],
+      "lower_low_breach_dates_after_first_anchor_gt_005": []
+    },
+    "recent_prior_day_anchor_linear": {
+      "upper": {
+        "dates": [
+          "2026-10-15",
+          "2026-11-04"
+        ],
+        "prices": [
+          28.2999992371,
+          25.3999996185
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": -0.14499998092999994,
+        "intercept_at_2020_01_01": 387.75495196256986,
+        "level_nov5": 25.254999637569995,
+        "level_nov6": 25.109999656640014
+      },
+      "lower": {
+        "dates": [
+          "2026-09-25",
+          "2026-10-30"
+        ],
+        "prices": [
+          23.0599994659,
+          23.0699996948
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": 0.0002857208257143132,
+        "intercept_at_2020_01_01": 22.357411955468503,
+        "level_nov5": 23.071714019754285,
+        "level_nov6": 23.07199974058
+      },
+      "apex_calendar": "2026-11-20T00:39:38.815669376",
+      "apex_price": 23.076007698773992,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [
+        "2026-11-05"
+      ],
+      "lower_low_breach_dates_after_first_anchor_gt_005": []
+    },
+    "recent_prior_day_anchor_log": {
+      "upper": {
+        "dates": [
+          "2026-10-15",
+          "2026-11-04"
+        ],
+        "prices": [
+          28.2999992371,
+          25.3999996185
+        ],
+        "log_price": true,
+        "slope_per_calendar_day": -0.005405630934339434,
+        "intercept_at_2020_01_01": 16.743420863919052,
+        "level_nov5": 25.263067031783727,
+        "level_nov6": 25.126872655051155
+      },
+      "lower": {
+        "dates": [
+          "2026-09-25",
+          "2026-10-30"
+        ],
+        "prices": [
+          23.0599994659,
+          23.0699996948
+        ],
+        "log_price": true,
+        "slope_per_calendar_day": 1.23876364790197e-05,
+        "intercept_at_2020_01_01": 3.107638293577685,
+        "level_nov5": 23.071714455143436,
+        "level_nov6": 23.072000260925275
+      },
+      "apex_calendar": "2026-11-21T17:55:50.149438848",
+      "apex_price": 23.07650134237281,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [
+        "2026-11-05"
+      ],
+      "lower_low_breach_dates_after_first_anchor_gt_005": []
+    },
+    "rejected_rising_support": {
+      "upper": {
+        "dates": [
+          "2026-10-15",
+          "2026-11-05"
+        ],
+        "prices": [
+          28.2999992371,
+          25.3999996185
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": -0.1380952199333333,
+        "intercept_at_2020_01_01": 370.63804945183324,
+        "level_nov5": 25.399999618500033,
+        "level_nov6": 25.261904398566685
+      },
+      "lower": {
+        "dates": [
+          "2026-08-20",
+          "2026-10-30"
+        ],
+        "prices": [
+          17.7900009155,
+          23.0699996948
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": 0.07436617999014086,
+        "intercept_at_2020_01_01": -162.3992532006113,
+        "level_nov5": 23.51619677474085,
+        "level_nov6": 23.590562954731013
+      },
+      "apex_calendar": "2026-11-13T20:47:51.228747488",
+      "apex_price": 24.175569354397226,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [],
+      "lower_low_breach_dates_after_first_anchor_gt_005": [
+        "2026-08-24",
+        "2026-08-25",
+        "2026-08-26",
+        "2026-08-27",
+        "2026-08-28",
+        "2026-08-31",
+        "2026-09-01",
+        "2026-09-08",
+        "2026-09-09"
+      ]
+    },
+    "alternative_2025_2026_peaks": {
+      "upper": {
+        "dates": [
+          "2025-05-28",
+          "2026-10-15"
+        ],
+        "prices": [
+          35.8100013733,
+          28.2999992371
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": -0.014871291358811876,
+        "intercept_at_2020_01_01": 65.16593051559464,
+        "level_nov5": 27.987702118564947,
+        "level_nov6": 27.97283082720614
+      },
+      "lower": {
+        "dates": [
+          "2024-04-16",
+          "2026-08-20"
+        ],
+        "prices": [
+          9.94999980927,
+          17.7900009155
+        ],
+        "log_price": false,
+        "slope_per_calendar_day": 0.00915887979699766,
+        "intercept_at_2020_01_01": -4.401964832625334,
+        "level_nov5": 18.49523465986882,
+        "level_nov6": 18.504393539665813
+      },
+      "apex_calendar": "2027-12-05T00:32:56.982418112",
+      "apex_price": 22.113201750797792,
+      "upper_high_breach_dates_after_second_anchor_gt_005": [],
+      "lower_low_breach_dates_after_first_anchor_gt_005": [
+        "2026-08-27"
+      ]
+    }
+  },
+  "recent_session_axis_sensitivity": [
+    {
+      "specification": "recent_linear",
+      "apex_session_index": 1984.0185826701295,
+      "apex_interpolated_calendar": "2026-11-23T00:26:45.542699",
+      "apex_price": 23.07640727453412
+    },
+    {
+      "specification": "recent_log",
+      "apex_session_index": 1985.3077809577514,
+      "apex_interpolated_calendar": "2026-11-24T07:23:12.274749",
+      "apex_price": 23.07692550599931
+    },
+    {
+      "specification": "recent_prior_day_anchor_linear",
+      "apex_session_index": 1982.220815455857,
+      "apex_interpolated_calendar": "2026-11-19T05:17:58.455386",
+      "apex_price": 23.075688151188103
+    },
+    {
+      "specification": "recent_prior_day_anchor_log",
+      "apex_session_index": 1983.4248242760495,
+      "apex_interpolated_calendar": "2026-11-21T06:35:14.452352",
+      "apex_price": 23.076171928931288
+    }
+  ],
+  "indicators": {
+    "GME": {
+      "close": 24.1700000763,
+      "change_pct": -3.858390361382713,
+      "rsi_wilder_14": 47.369558367599666,
+      "volume": 7137500,
+      "volume_over_previous_20_mean": 0.7668538631707084
+    },
+    "SPY": {
+      "close": 733.0,
+      "change_pct": -4.409175371555918,
+      "rsi_wilder_14": 33.50308957498344,
+      "volume": 125340600,
+      "volume_over_previous_20_mean": 3.0627482866199665
+    }
+  },
+  "method": "Chosen daily wick anchors; exact two-point lines; calendar-day x axis unless explicitly labeled session axis; linear price primary, log price sensitivity. Descriptive retrospective selection, no forecast probability or validated target.",
+  "confirmation": "November 4/5 equal highs are provisional right-edge anchors with no subsequent bars to confirm a swing high.",
+  "price_basis": "Split-adjusted, distribution-unadjusted OHLC. Long-term lines span the 2025 warrant distribution, so they describe stock-price geometry, not total shareholder return.",
+  "checks": {
+    "source_hashes": true,
+    "bar_validation": true,
+    "anchor_reconstruction": true,
+    "intersection_equality": true
+  }
+}

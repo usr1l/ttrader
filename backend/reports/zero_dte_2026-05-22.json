@@ -1,0 +1,4013 @@
+{
+  "generated_at": "2026-05-21T22:00:52",
+  "target_expiration": "2026-05-22",
+  "tickers": [
+    {
+      "ticker": "AAPL",
+      "last_close": 304.989990234375,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.7537834739811821,
+          "metrics": {
+            "trades": 337,
+            "win_rate": 0.32344213649851633,
+            "expectancy": -0.044233773956235574,
+            "median_return": -0.8847392986291216,
+            "profit_factor": 0.9249060821611835,
+            "avg_win": 1.6844195346982067,
+            "avg_loss": 0.8706513644971751,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 304.989990234375,
+            "atr_pct_20": 0.01901573563158494,
+            "mean_abs_open_close_20": 0.00961648380446587
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.7537834739811821,
+          "metrics": {
+            "trades": 337,
+            "win_rate": 0.2522255192878338,
+            "expectancy": -0.25792684650565356,
+            "median_return": -1.0,
+            "profit_factor": 0.6152415134967917,
+            "avg_win": 1.6351776695672222,
+            "avg_loss": 0.896474004704838,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 304.989990234375,
+            "atr_pct_20": 0.01901573563158494,
+            "mean_abs_open_close_20": 0.00961648380446587
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.7537834739811821,
+          "metrics": {
+            "trades": 337,
+            "win_rate": 0.228486646884273,
+            "expectancy": -0.4234597752870013,
+            "median_return": -1.0,
+            "profit_factor": 0.4198143338032135,
+            "avg_win": 1.3410396109140041,
+            "avg_loss": 0.9460230550465298,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 304.989990234375,
+            "atr_pct_20": 0.01901573563158494,
+            "mean_abs_open_close_20": 0.00961648380446587
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.7537834739811821,
+          "metrics": {
+            "trades": 337,
+            "win_rate": 0.10682492581602374,
+            "expectancy": -0.664656718008943,
+            "median_return": -1.0,
+            "profit_factor": 0.20106304310343656,
+            "avg_win": 1.5658297462404613,
+            "avg_loss": 0.9314258632347854,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 304.989990234375,
+            "atr_pct_20": 0.01901573563158494,
+            "mean_abs_open_close_20": 0.00961648380446587
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.002624177302625208,
+          "metrics": {
+            "trades": 51,
+            "win_rate": 0.5098039215686274,
+            "expectancy": 0.0002376629715898501,
+            "median_return": 3.931440007853837e-05,
+            "profit_factor": 1.0697231316853721,
+            "avg_win": 0.007152417424558351,
+            "avg_loss": 0.0069536816594973905,
+            "max_drawdown_pct": 9.307437218948563,
+            "total_return_pct": 0.9829883131211359,
+            "p95_loss": 0.015002617784869943
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.06067286537718256,
+          "score": 0.06067286537718256,
+          "direction": "LONG",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.7159199254915386,
+          "score": 0.7159199254915386,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 81.8670223257474,
+          "score": -0.4819149235927828,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.8899901341510736,
+          "score": 0.29666337805035786,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.16956758552014078,
+          "score": 0.6599964867066834,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.8116325195207501,
+          "score": 0.943489755856225,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "DIA",
+      "last_close": 503.1099853515625,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.44369562753662933,
+          "metrics": {
+            "trades": 228,
+            "win_rate": 0.3201754385964912,
+            "expectancy": -0.12977595422581162,
+            "median_return": -0.8248955953575263,
+            "profit_factor": 0.7722346866636453,
+            "avg_win": 1.3742569350477631,
+            "avg_loss": 0.8381269278836887,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 503.1099853515625,
+            "atr_pct_20": 0.008886089589255594,
+            "mean_abs_open_close_20": 0.004641747373547172
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.44369562753662933,
+          "metrics": {
+            "trades": 228,
+            "win_rate": 0.16666666666666666,
+            "expectancy": -0.48093062812523346,
+            "median_return": -1.0,
+            "profit_factor": 0.35266627780291804,
+            "avg_win": 1.5720609820235008,
+            "avg_loss": 0.8915289501549803,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 503.1099853515625,
+            "atr_pct_20": 0.008886089589255594,
+            "mean_abs_open_close_20": 0.004641747373547172
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.44369562753662933,
+          "metrics": {
+            "trades": 228,
+            "win_rate": 0.11403508771929824,
+            "expectancy": -0.6848750805676884,
+            "median_return": -1.0,
+            "profit_factor": 0.18492713955149048,
+            "avg_win": 1.3626272914655715,
+            "avg_loss": 0.9484149898392961,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 503.1099853515625,
+            "atr_pct_20": 0.008886089589255594,
+            "mean_abs_open_close_20": 0.004641747373547172
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.44369562753662933,
+          "metrics": {
+            "trades": 228,
+            "win_rate": 0.02631578947368421,
+            "expectancy": -0.8886445610010854,
+            "median_return": -1.0,
+            "profit_factor": 0.06510234495728429,
+            "avg_win": 2.3514960047454867,
+            "avg_loss": 0.9762159276428846,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 503.1099853515625,
+            "atr_pct_20": 0.008886089589255594,
+            "mean_abs_open_close_20": 0.004641747373547172
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.0027867679823994074,
+          "metrics": {
+            "trades": 37,
+            "win_rate": 0.3783783783783784,
+            "expectancy": -0.002895795567220569,
+            "median_return": -0.001920747826698599,
+            "profit_factor": 0.32556413500384546,
+            "avg_win": 0.0036943453074808857,
+            "avg_loss": 0.006907185664864933,
+            "max_drawdown_pct": 10.438865408655683,
+            "total_return_pct": -10.248776545898453,
+            "p95_loss": 0.013373222544224905
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.014180197085361728,
+          "score": 0.014180197085361728,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.5982399555649531,
+          "score": 0.5982399555649531,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 59.25418578818352,
+          "score": -0.25,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 1.4035338063166758,
+          "score": 0.4678446021055586,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.029539227255108335,
+          "score": -0.5614527561505476,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.24745838820512994,
+          "score": 0.7742375164615389,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "INTC",
+      "last_close": 118.5,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.3627706061733518,
+          "metrics": {
+            "trades": 483,
+            "win_rate": 0.3022774327122153,
+            "expectancy": -0.056323061866111676,
+            "median_return": -0.9704863073594071,
+            "profit_factor": 0.9069482343554275,
+            "avg_win": 1.8160943718941418,
+            "avg_loss": 0.8675187453349457,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 118.5,
+            "atr_pct_20": 0.07226643533424185,
+            "mean_abs_open_close_20": 0.035673081872450475
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.3627706061733518,
+          "metrics": {
+            "trades": 483,
+            "win_rate": 0.2691511387163561,
+            "expectancy": -0.18577576534374743,
+            "median_return": -1.0,
+            "profit_factor": 0.7147649748722898,
+            "avg_win": 1.7296301511082086,
+            "avg_loss": 0.8911660461900768,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 118.5,
+            "atr_pct_20": 0.07226643533424185,
+            "mean_abs_open_close_20": 0.035673081872450475
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.3627706061733518,
+          "metrics": {
+            "trades": 483,
+            "win_rate": 0.22567287784679088,
+            "expectancy": -0.2973487864610532,
+            "median_return": -1.0,
+            "profit_factor": 0.5702317832192565,
+            "avg_win": 1.748251577951016,
+            "avg_loss": 0.8935264327736616,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 118.5,
+            "atr_pct_20": 0.07226643533424185,
+            "mean_abs_open_close_20": 0.035673081872450475
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.3627706061733518,
+          "metrics": {
+            "trades": 483,
+            "win_rate": 0.17805383022774326,
+            "expectancy": -0.48448935899606305,
+            "median_return": -1.0,
+            "profit_factor": 0.366611462681055,
+            "avg_win": 1.574957223511774,
+            "avg_loss": 0.9306163264914635,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 118.5,
+            "atr_pct_20": 0.07226643533424185,
+            "mean_abs_open_close_20": 0.035673081872450475
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.007419844566631695,
+          "metrics": {
+            "trades": 58,
+            "win_rate": 0.6379310344827587,
+            "expectancy": 0.009883012892213544,
+            "median_return": 0.010539953264816715,
+            "profit_factor": 2.502415522655265,
+            "avg_win": 0.025803878882544245,
+            "avg_loss": 0.01816803670979769,
+            "max_drawdown_pct": 7.0246887889785805,
+            "total_return_pct": 72.83777279197818,
+            "p95_loss": 0.04379963309430795
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.1114756388895223,
+          "score": 0.1114756388895223,
+          "direction": "LONG",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.32395075331482337,
+          "score": 0.32395075331482337,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 62.291663169033484,
+          "score": -0.25,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.6222109696001529,
+          "score": -0.2074036565333843,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.5061332494759979,
+          "score": 0.13956727200478114,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "AMD",
+      "last_close": 449.5899963378906,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.3486858368628588,
+          "metrics": {
+            "trades": 600,
+            "win_rate": 0.31833333333333336,
+            "expectancy": -0.02320113593932056,
+            "median_return": -1.0,
+            "profit_factor": 0.9618563861397427,
+            "avg_win": 1.837873125791654,
+            "avg_loss": 0.8923091652562305,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 449.5899963378906,
+            "atr_pct_20": 0.05699290039526391,
+            "mean_abs_open_close_20": 0.027878469185080378
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.3486858368628588,
+          "metrics": {
+            "trades": 600,
+            "win_rate": 0.2833333333333333,
+            "expectancy": -0.12953446797305462,
+            "median_return": -1.0,
+            "profit_factor": 0.7980800122289847,
+            "avg_win": 1.8069860406858598,
+            "avg_loss": 0.8951355993033232,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 449.5899963378906,
+            "atr_pct_20": 0.05699290039526391,
+            "mean_abs_open_close_20": 0.027878469185080378
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.3486858368628588,
+          "metrics": {
+            "trades": 600,
+            "win_rate": 0.25166666666666665,
+            "expectancy": -0.22737084648071884,
+            "median_return": -1.0,
+            "profit_factor": 0.662896012465678,
+            "avg_win": 1.7766038486666833,
+            "avg_loss": 0.9013133386126962,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 449.5899963378906,
+            "atr_pct_20": 0.05699290039526391,
+            "mean_abs_open_close_20": 0.027878469185080378
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.3486858368628588,
+          "metrics": {
+            "trades": 600,
+            "win_rate": 0.2,
+            "expectancy": -0.40106351833655324,
+            "median_return": -1.0,
+            "profit_factor": 0.45982840870448505,
+            "avg_win": 1.7070538547187997,
+            "avg_loss": 0.9280928616003915,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 449.5899963378906,
+            "atr_pct_20": 0.05699290039526391,
+            "mean_abs_open_close_20": 0.027878469185080378
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.006402898600357698,
+          "metrics": {
+            "trades": 54,
+            "win_rate": 0.46296296296296297,
+            "expectancy": -3.5751967077869964e-05,
+            "median_return": -0.0019341690658329913,
+            "profit_factor": 0.9964827794602061,
+            "avg_win": 0.021878819739392926,
+            "avg_loss": 0.018927624127828557,
+            "max_drawdown_pct": 26.905974885450124,
+            "total_return_pct": -2.172773084380042,
+            "p95_loss": 0.047284593681229385
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.12699540140840035,
+          "score": 0.12699540140840035,
+          "direction": "LONG",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.4379482825148312,
+          "score": 0.4379482825148312,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 67.75388816350669,
+          "score": -0.07868251895733391,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.5958126434270611,
+          "score": -0.19860421447568702,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.4783407330869219,
+          "score": -0.36709578766132944,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "SMCI",
+      "last_close": 33.459999084472656,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.29571364703333786,
+          "metrics": {
+            "trades": 572,
+            "win_rate": 0.29895104895104896,
+            "expectancy": -0.10064460182385232,
+            "median_return": -1.0,
+            "profit_factor": 0.8362855243689874,
+            "avg_win": 1.7197206351840209,
+            "avg_loss": 0.8769100769568855,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 33.459999084472656,
+            "atr_pct_20": 0.06303253776429403,
+            "mean_abs_open_close_20": 0.03058343978495906
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.29571364703333786,
+          "metrics": {
+            "trades": 572,
+            "win_rate": 0.28846153846153844,
+            "expectancy": -0.17609195643198042,
+            "median_return": -1.0,
+            "profit_factor": 0.7247010847677119,
+            "avg_win": 1.6069635073685422,
+            "avg_loss": 0.8989522795943543,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 33.459999084472656,
+            "atr_pct_20": 0.06303253776429403,
+            "mean_abs_open_close_20": 0.03058343978495906
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.29571364703333786,
+          "metrics": {
+            "trades": 572,
+            "win_rate": 0.256993006993007,
+            "expectancy": -0.2463653718121884,
+            "median_return": -1.0,
+            "profit_factor": 0.6279516644819354,
+            "avg_win": 1.6180249309656893,
+            "avg_loss": 0.8912250765377131,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 33.459999084472656,
+            "atr_pct_20": 0.06303253776429403,
+            "mean_abs_open_close_20": 0.03058343978495906
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.29571364703333786,
+          "metrics": {
+            "trades": 572,
+            "win_rate": 0.21503496503496503,
+            "expectancy": -0.3756581527320241,
+            "median_return": -1.0,
+            "profit_factor": 0.4722086867446018,
+            "avg_win": 1.5629873748264287,
+            "avg_loss": 0.9067347671856759,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 33.459999084472656,
+            "atr_pct_20": 0.06303253776429403,
+            "mean_abs_open_close_20": 0.03058343978495906
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.0206498724225308,
+          "metrics": {
+            "trades": 55,
+            "win_rate": 0.45454545454545453,
+            "expectancy": -0.010059473288102593,
+            "median_return": -0.004760483323610232,
+            "profit_factor": 0.44935824762828447,
+            "avg_win": 0.01806015615876956,
+            "avg_loss": 0.03349249782716272,
+            "max_drawdown_pct": 48.59187628975039,
+            "total_return_pct": -44.386972834130376,
+            "p95_loss": 0.06777653065484668
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.06388074208483145,
+          "score": 0.06388074208483145,
+          "direction": "LONG",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.38864141971315,
+          "score": 0.38864141971315,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 65.68192933925152,
+          "score": -0.019483695407186426,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.7065783850831516,
+          "score": -0.23552612836105055,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.3707397432772281,
+          "score": -0.015574355062265122,
+          "direction": "NEUTRAL",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.7911120033238296,
+          "score": 0.23733360099714887,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "AVGO",
+      "last_close": 414.57000732421875,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.2859419357184453,
+          "metrics": {
+            "trades": 512,
+            "win_rate": 0.337890625,
+            "expectancy": -0.007613921164477247,
+            "median_return": -0.9794357975658761,
+            "profit_factor": 0.9868316615754912,
+            "avg_win": 1.688668216260807,
+            "avg_loss": 0.8732682272841651,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 414.57000732421875,
+            "atr_pct_20": 0.03387595247443663,
+            "mean_abs_open_close_20": 0.011470847504276844
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.2859419357184453,
+          "metrics": {
+            "trades": 512,
+            "win_rate": 0.28125,
+            "expectancy": -0.1652111240142969,
+            "median_return": -1.0,
+            "profit_factor": 0.7389711423965729,
+            "avg_win": 1.6629749648082353,
+            "avg_loss": 0.8805882892057224,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 414.57000732421875,
+            "atr_pct_20": 0.03387595247443663,
+            "mean_abs_open_close_20": 0.011470847504276844
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.2859419357184453,
+          "metrics": {
+            "trades": 512,
+            "win_rate": 0.23046875,
+            "expectancy": -0.3031975982834635,
+            "median_return": -1.0,
+            "profit_factor": 0.5575784283578331,
+            "avg_win": 1.6579956228575357,
+            "avg_loss": 0.8905600350718847,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 414.57000732421875,
+            "atr_pct_20": 0.03387595247443663,
+            "mean_abs_open_close_20": 0.011470847504276844
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.2859419357184453,
+          "metrics": {
+            "trades": 512,
+            "win_rate": 0.16796875,
+            "expectancy": -0.5263024603975,
+            "median_return": -1.0,
+            "profit_factor": 0.32557874017588795,
+            "avg_win": 1.5126264708178623,
+            "avg_loss": 0.9379172211592866,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 414.57000732421875,
+            "atr_pct_20": 0.03387595247443663,
+            "mean_abs_open_close_20": 0.011470847504276844
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.014617370586794909,
+          "metrics": {
+            "trades": 53,
+            "win_rate": 0.4339622641509434,
+            "expectancy": -0.002573129074549063,
+            "median_return": -0.004807603143973549,
+            "profit_factor": 0.6871582421582824,
+            "avg_win": 0.013023917849259627,
+            "avg_loss": 0.01453086504946906,
+            "max_drawdown_pct": 18.265592356985465,
+            "total_return_pct": -13.46958430272146,
+            "p95_loss": 0.02876096207752794
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.009054721326479508,
+          "score": -0.009054721326479508,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.2613692610231164,
+          "score": -0.2613692610231164,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 47.265468664690864,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.8590304621359951,
+          "score": -0.28634348737866505,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.08256179932984761,
+          "score": 0.5805679700105655,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "MU",
+      "last_close": 762.0999755859375,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.27410065587513677,
+          "metrics": {
+            "trades": 530,
+            "win_rate": 0.2962264150943396,
+            "expectancy": -0.09439793835282652,
+            "median_return": -1.0,
+            "profit_factor": 0.8459019542144711,
+            "avg_win": 1.7492892356847416,
+            "avg_loss": 0.8704271242077816,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 762.0999755859375,
+            "atr_pct_20": 0.06506462105311331,
+            "mean_abs_open_close_20": 0.027796991635921846
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.27410065587513677,
+          "metrics": {
+            "trades": 530,
+            "win_rate": 0.2641509433962264,
+            "expectancy": -0.21627286089644723,
+            "median_return": -1.0,
+            "profit_factor": 0.6730152206176508,
+            "avg_win": 1.685183537470791,
+            "avg_loss": 0.8988469526180201,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 762.0999755859375,
+            "atr_pct_20": 0.06506462105311331,
+            "mean_abs_open_close_20": 0.027796991635921846
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.27410065587513677,
+          "metrics": {
+            "trades": 530,
+            "win_rate": 0.23018867924528302,
+            "expectancy": -0.32159249789425204,
+            "median_return": -1.0,
+            "profit_factor": 0.5419075426337586,
+            "avg_win": 1.6526999072469102,
+            "avg_loss": 0.9119446386472466,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 762.0999755859375,
+            "atr_pct_20": 0.06506462105311331,
+            "mean_abs_open_close_20": 0.027796991635921846
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.27410065587513677,
+          "metrics": {
+            "trades": 530,
+            "win_rate": 0.17358490566037735,
+            "expectancy": -0.48968311511532714,
+            "median_return": -1.0,
+            "profit_factor": 0.36331550099824045,
+            "avg_win": 1.6097662678611702,
+            "avg_loss": 0.9306633508090205,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 762.0999755859375,
+            "atr_pct_20": 0.06506462105311331,
+            "mean_abs_open_close_20": 0.027796991635921846
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.01573962068285839,
+          "metrics": {
+            "trades": 59,
+            "win_rate": 0.4745762711864407,
+            "expectancy": 0.00014016711754896952,
+            "median_return": -0.0034258192207174964,
+            "profit_factor": 1.0122924550871533,
+            "avg_win": 0.02432245970007089,
+            "avg_loss": 0.021701903602148253,
+            "max_drawdown_pct": 22.268474977019416,
+            "total_return_pct": -2.0274455684670123,
+            "p95_loss": 0.055196482055373336
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.12329755392956063,
+          "score": 0.12329755392956063,
+          "direction": "LONG",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.1877149303723951,
+          "score": 0.1877149303723951,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 69.58093051836886,
+          "score": -0.13088372909625312,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.8280352953816219,
+          "score": 0.2760117651272073,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.6451162643982187,
+          "score": -0.6401794996347865,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "AMZN",
+      "last_close": 268.4599914550781,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.26129634737226815,
+          "metrics": {
+            "trades": 417,
+            "win_rate": 0.2949640287769784,
+            "expectancy": -0.14319475117197267,
+            "median_return": -1.0,
+            "profit_factor": 0.7674816646786122,
+            "avg_win": 1.6023922894197509,
+            "avg_loss": 0.8734913701950406,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 268.4599914550781,
+            "atr_pct_20": 0.025038940900311564,
+            "mean_abs_open_close_20": 0.01143824535511478
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.26129634737226815,
+          "metrics": {
+            "trades": 417,
+            "win_rate": 0.2422062350119904,
+            "expectancy": -0.2951271613219281,
+            "median_return": -1.0,
+            "profit_factor": 0.5640988571536123,
+            "avg_win": 1.5768525109001685,
+            "avg_loss": 0.8934497780764591,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 268.4599914550781,
+            "atr_pct_20": 0.025038940900311564,
+            "mean_abs_open_close_20": 0.01143824535511478
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.26129634737226815,
+          "metrics": {
+            "trades": 417,
+            "win_rate": 0.2038369304556355,
+            "expectancy": -0.4225138998702693,
+            "median_return": -1.0,
+            "profit_factor": 0.42126025071216744,
+            "avg_win": 1.5087778521282644,
+            "avg_loss": 0.9169711255325445,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 268.4599914550781,
+            "atr_pct_20": 0.025038940900311564,
+            "mean_abs_open_close_20": 0.01143824535511478
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.26129634737226815,
+          "metrics": {
+            "trades": 417,
+            "win_rate": 0.12709832134292565,
+            "expectancy": -0.6146473210401465,
+            "median_return": -1.0,
+            "profit_factor": 0.24187201880549297,
+            "avg_win": 1.5428698130379734,
+            "avg_loss": 0.928791299353719,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 268.4599914550781,
+            "atr_pct_20": 0.025038940900311564,
+            "mean_abs_open_close_20": 0.01143824535511478
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.006526280783037852,
+          "metrics": {
+            "trades": 52,
+            "win_rate": 0.4423076923076923,
+            "expectancy": -0.0010603719040800609,
+            "median_return": -0.002171858686540129,
+            "profit_factor": 0.8238317733435121,
+            "avg_win": 0.011211008315007797,
+            "avg_loss": 0.010792845870942846,
+            "max_drawdown_pct": 9.82428071594596,
+            "total_return_pct": -5.801768562994692,
+            "p95_loss": 0.019310006709917248
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.007587022655382039,
+          "score": 0.507587022655382,
+          "direction": "LONG",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.3511861533552705,
+          "score": 0.3511861533552705,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 50.22429598170309,
+          "score": -0.25,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.790890795153167,
+          "score": 0.26363026505105563,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.06637823234244565,
+          "score": -0.5942631829423173,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "QQQ",
+      "last_close": 714.510009765625,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.24323331501676942,
+          "metrics": {
+            "trades": 325,
+            "win_rate": 0.3323076923076923,
+            "expectancy": -0.041570067102225355,
+            "median_return": -0.7641013692029407,
+            "profit_factor": 0.9268868158962108,
+            "avg_win": 1.5858837089009843,
+            "avg_loss": 0.8515470616107353,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 714.510009765625,
+            "atr_pct_20": 0.012765745875807777,
+            "mean_abs_open_close_20": 0.005687508893579896
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.24323331501676942,
+          "metrics": {
+            "trades": 325,
+            "win_rate": 0.2553846153846154,
+            "expectancy": -0.31339558291319947,
+            "median_return": -1.0,
+            "profit_factor": 0.5328357130525555,
+            "avg_win": 1.3996576755896268,
+            "avg_loss": 0.90093037818483,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 714.510009765625,
+            "atr_pct_20": 0.012765745875807777,
+            "mean_abs_open_close_20": 0.005687508893579896
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.24323331501676942,
+          "metrics": {
+            "trades": 325,
+            "win_rate": 0.19076923076923077,
+            "expectancy": -0.5196356130935601,
+            "median_return": -1.0,
+            "profit_factor": 0.30972349522232,
+            "avg_win": 1.2221981989544857,
+            "avg_loss": 0.9302580326638217,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 714.510009765625,
+            "atr_pct_20": 0.012765745875807777,
+            "mean_abs_open_close_20": 0.005687508893579896
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.24323331501676942,
+          "metrics": {
+            "trades": 325,
+            "win_rate": 0.08307692307692308,
+            "expectancy": -0.7702567190553326,
+            "median_return": -1.0,
+            "profit_factor": 0.1095717332251268,
+            "avg_win": 1.1409186658296921,
+            "avg_loss": 0.943416904934177,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 714.510009765625,
+            "atr_pct_20": 0.012765745875807777,
+            "mean_abs_open_close_20": 0.005687508893579896
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "NO_TRADE",
+          "score": -0.00021865909291252095,
+          "metrics": {
+            "trades": 32,
+            "win_rate": 0.5,
+            "expectancy": -0.0010246826941846948,
+            "median_return": -0.00011989388295347014,
+            "profit_factor": 0.7285567549489886,
+            "avg_win": 0.0055005199955319856,
+            "avg_loss": 0.007549885383901375,
+            "max_drawdown_pct": 6.9288194178211056,
+            "total_return_pct": -3.347646209959809,
+            "p95_loss": 0.017739511792226104
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.03176781080618797,
+          "score": 0.03176781080618797,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.21919300580722212,
+          "score": 0.21919300580722212,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 71.65701596950205,
+          "score": -0.1902004562714873,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.9010785317874037,
+          "score": -0.30035951059580124,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.12220170132577697,
+          "score": -0.16941675168219517,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.9134872725756032,
+          "score": 0.274046181772681,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "IWM",
+      "last_close": 282.489990234375,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "CALL",
+          "score": 0.22061687457420637,
+          "metrics": {
+            "trades": 253,
+            "win_rate": 0.31620553359683795,
+            "expectancy": -0.06968540877645531,
+            "median_return": -1.0,
+            "profit_factor": 0.8883316649765698,
+            "avg_win": 1.7531435906901351,
+            "avg_loss": 0.912612113732104,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 282.489990234375,
+            "atr_pct_20": 0.01512172165290937,
+            "mean_abs_open_close_20": 0.006752718650330869
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "CALL",
+          "score": 0.22061687457420637,
+          "metrics": {
+            "trades": 253,
+            "win_rate": 0.2490118577075099,
+            "expectancy": -0.2782597646118706,
+            "median_return": -1.0,
+            "profit_factor": 0.5961104992068493,
+            "avg_win": 1.6492807592786487,
+            "avg_loss": 0.9173916225334638,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 282.489990234375,
+            "atr_pct_20": 0.01512172165290937,
+            "mean_abs_open_close_20": 0.006752718650330869
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "CALL",
+          "score": 0.22061687457420637,
+          "metrics": {
+            "trades": 253,
+            "win_rate": 0.1857707509881423,
+            "expectancy": -0.45090100169157044,
+            "median_return": -1.0,
+            "profit_factor": 0.3974564006312581,
+            "avg_win": 1.6010499492118306,
+            "avg_loss": 0.9190645681598222,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 282.489990234375,
+            "atr_pct_20": 0.01512172165290937,
+            "mean_abs_open_close_20": 0.006752718650330869
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "CALL",
+          "score": 0.22061687457420637,
+          "metrics": {
+            "trades": 253,
+            "win_rate": 0.09090909090909091,
+            "expectancy": -0.7058434394584039,
+            "median_return": -1.0,
+            "profit_factor": 0.17310095177393206,
+            "avg_win": 1.6253542506709355,
+            "avg_loss": 0.9389632084713377,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 282.489990234375,
+            "atr_pct_20": 0.01512172165290937,
+            "mean_abs_open_close_20": 0.006752718650330869
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.0024402234509612875,
+          "metrics": {
+            "trades": 42,
+            "win_rate": 0.40476190476190477,
+            "expectancy": -0.0010455724467733774,
+            "median_return": -0.0023755150141303027,
+            "profit_factor": 0.7743879817193955,
+            "avg_win": 0.008866472525473248,
+            "avg_loss": 0.007785763027901083,
+            "max_drawdown_pct": 8.531860884841366,
+            "total_return_pct": -4.517363328153023,
+            "p95_loss": 0.01615490491664976
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.01196844088442936,
+          "score": 0.01196844088442936,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.2890875791619543,
+          "score": 0.2890875791619543,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 53.688804285234326,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 1.1935255668757485,
+          "score": -0.3978418556252495,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.05907671020421108,
+          "score": 0.3702423089902863,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.5074595261812141,
+          "score": 0.15223785785436425,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "GOOGL",
+      "last_close": 387.6600036621094,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.2161016165397144,
+          "metrics": {
+            "trades": 444,
+            "win_rate": 0.3310810810810811,
+            "expectancy": -0.06550485189272112,
+            "median_return": -1.0,
+            "profit_factor": 0.8894404122870275,
+            "avg_win": 1.591693900014294,
+            "avg_loss": 0.8857345371800315,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 387.6600036621094,
+            "atr_pct_20": 0.025464317434209176,
+            "mean_abs_open_close_20": 0.010863612206341832
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.2161016165397144,
+          "metrics": {
+            "trades": 444,
+            "win_rate": 0.2725225225225225,
+            "expectancy": -0.2513757074119756,
+            "median_return": -1.0,
+            "profit_factor": 0.6163446258511537,
+            "avg_win": 1.4818465489372852,
+            "avg_loss": 0.9006633018957545,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 387.6600036621094,
+            "atr_pct_20": 0.025464317434209176,
+            "mean_abs_open_close_20": 0.010863612206341832
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.2161016165397144,
+          "metrics": {
+            "trades": 444,
+            "win_rate": 0.20945945945945946,
+            "expectancy": -0.4084507443826269,
+            "median_return": -1.0,
+            "profit_factor": 0.4271428299111479,
+            "avg_win": 1.4540069446450925,
+            "avg_loss": 0.9019224397660398,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 387.6600036621094,
+            "atr_pct_20": 0.025464317434209176,
+            "mean_abs_open_close_20": 0.010863612206341832
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.2161016165397144,
+          "metrics": {
+            "trades": 444,
+            "win_rate": 0.12837837837837837,
+            "expectancy": -0.6528746188174447,
+            "median_return": -1.0,
+            "profit_factor": 0.2015990164398991,
+            "avg_win": 1.2841189215698967,
+            "avg_loss": 0.9381682410450375,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 387.6600036621094,
+            "atr_pct_20": 0.025464317434209176,
+            "mean_abs_open_close_20": 0.010863612206341832
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.0022426502644514734,
+          "metrics": {
+            "trades": 47,
+            "win_rate": 0.574468085106383,
+            "expectancy": 0.0004772527319920498,
+            "median_return": 0.0029350888412611464,
+            "profit_factor": 1.0923393140847797,
+            "avg_win": 0.009827734995687313,
+            "avg_loss": 0.012145898323996557,
+            "max_drawdown_pct": 12.967476935652813,
+            "total_return_pct": 1.7485169589354088,
+            "p95_loss": 0.01992536236666882
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.01533237068390211,
+          "score": 0.01533237068390211,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.31485759052304846,
+          "score": -0.31485759052304846,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 51.47920207917339,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.7876592315436712,
+          "score": -0.2625530771812237,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.19200766060349359,
+          "score": -0.07613911711166654,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "NVDA",
+      "last_close": 219.50999450683594,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.18129981641440374,
+          "metrics": {
+            "trades": 650,
+            "win_rate": 0.3169230769230769,
+            "expectancy": -0.04525859293147483,
+            "median_return": -1.0,
+            "profit_factor": 0.9246378495861555,
+            "avg_win": 1.752126946762219,
+            "avg_loss": 0.8791807126992698,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 219.50999450683594,
+            "atr_pct_20": 0.03609279176067644,
+            "mean_abs_open_close_20": 0.01956661130513789
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.18129981641440374,
+          "metrics": {
+            "trades": 650,
+            "win_rate": 0.27692307692307694,
+            "expectancy": -0.1668940685361589,
+            "median_return": -1.0,
+            "profit_factor": 0.7402391037244133,
+            "avg_win": 1.7174337879980435,
+            "avg_loss": 0.8885515455067046,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 219.50999450683594,
+            "atr_pct_20": 0.03609279176067644,
+            "mean_abs_open_close_20": 0.01956661130513789
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.18129981641440374,
+          "metrics": {
+            "trades": 650,
+            "win_rate": 0.2523076923076923,
+            "expectancy": -0.2767003493289103,
+            "median_return": -1.0,
+            "profit_factor": 0.5943116468373448,
+            "avg_win": 1.6065746778659489,
+            "avg_loss": 0.9122087947197681,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 219.50999450683594,
+            "atr_pct_20": 0.03609279176067644,
+            "mean_abs_open_close_20": 0.01956661130513789
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.18129981641440374,
+          "metrics": {
+            "trades": 650,
+            "win_rate": 0.18769230769230769,
+            "expectancy": -0.4611820113628516,
+            "median_return": -1.0,
+            "profit_factor": 0.38352531184466504,
+            "avg_win": 1.5286380555819652,
+            "avg_loss": 0.9209510419826767,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 219.50999450683594,
+            "atr_pct_20": 0.03609279176067644,
+            "mean_abs_open_close_20": 0.01956661130513789
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.007515743437810807,
+          "metrics": {
+            "trades": 47,
+            "win_rate": 0.5957446808510638,
+            "expectancy": 0.0037410279793883205,
+            "median_return": 0.005886666877251923,
+            "profit_factor": 1.7668034289703811,
+            "avg_win": 0.014468881843515477,
+            "avg_loss": 0.012068440873009593,
+            "max_drawdown_pct": 7.682080413335178,
+            "total_return_pct": 18.449052223039587,
+            "p95_loss": 0.01947948018082286
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.022276803349478937,
+          "score": 0.022276803349478937,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.41411745916039755,
+          "score": -0.41411745916039755,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 66.6613872554369,
+          "score": -0.04746820729819733,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 1.2198097762134963,
+          "score": -0.4066032587378321,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.19353182152989826,
+          "score": -0.23567287912550605,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "MSTR",
+      "last_close": 164.85000610351562,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.17515592107985298,
+          "metrics": {
+            "trades": 701,
+            "win_rate": 0.3181169757489301,
+            "expectancy": -0.010416785228101386,
+            "median_return": -1.0,
+            "profit_factor": 0.9825651693171955,
+            "avg_win": 1.8453999126633638,
+            "avg_loss": 0.8762057467967137,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 164.85000610351562,
+            "atr_pct_20": 0.050709261689218264,
+            "mean_abs_open_close_20": 0.02362434366962619
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.17515592107985298,
+          "metrics": {
+            "trades": 701,
+            "win_rate": 0.29243937232524964,
+            "expectancy": -0.08225469524362912,
+            "median_return": -1.0,
+            "profit_factor": 0.8675901006778638,
+            "avg_win": 1.8429730613424216,
+            "avg_loss": 0.8779637478648797,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 164.85000610351562,
+            "atr_pct_20": 0.050709261689218264,
+            "mean_abs_open_close_20": 0.02362434366962619
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.17515592107985298,
+          "metrics": {
+            "trades": 701,
+            "win_rate": 0.2724679029957204,
+            "expectancy": -0.15015101740679812,
+            "median_return": -1.0,
+            "profit_factor": 0.76732882499594,
+            "avg_win": 1.8174055914572371,
+            "avg_loss": 0.8870202571970545,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 164.85000610351562,
+            "atr_pct_20": 0.050709261689218264,
+            "mean_abs_open_close_20": 0.02362434366962619
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.17515592107985298,
+          "metrics": {
+            "trades": 701,
+            "win_rate": 0.23252496433666192,
+            "expectancy": -0.2759635189150619,
+            "median_return": -1.0,
+            "profit_factor": 0.6015981590579255,
+            "avg_win": 1.7921206734827821,
+            "avg_loss": 0.9025392128943343,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 164.85000610351562,
+            "atr_pct_20": 0.050709261689218264,
+            "mean_abs_open_close_20": 0.02362434366962619
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "NO_TRADE",
+          "score": 0.000487816043016398,
+          "metrics": {
+            "trades": 54,
+            "win_rate": 0.5,
+            "expectancy": -0.00011443947347315896,
+            "median_return": 0.0005913642491258697,
+            "profit_factor": 0.9890677231825129,
+            "avg_win": 0.020707194184700507,
+            "avg_loss": 0.020936073131646825,
+            "max_drawdown_pct": 15.873710988775308,
+            "total_return_pct": -2.406884755156391,
+            "p95_loss": 0.04480635401639498
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.0681200383367056,
+          "score": -0.0681200383367056,
+          "direction": "SHORT",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.40865067071203587,
+          "score": -0.40865067071203587,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 42.68582633639892,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.6971816064001617,
+          "score": -0.2323938688000539,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.232688016027689,
+          "score": 0.18812846762430802,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 1.0,
+          "score": 0.3,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "SPY",
+      "last_close": 742.719970703125,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.1739192261604934,
+          "metrics": {
+            "trades": 271,
+            "win_rate": 0.3210332103321033,
+            "expectancy": -0.16365018982348095,
+            "median_return": -1.0,
+            "profit_factor": 0.722124378676532,
+            "avg_win": 1.324732257956582,
+            "avg_loss": 0.8673962385020976,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 742.719970703125,
+            "atr_pct_20": 0.008105963869528564,
+            "mean_abs_open_close_20": 0.003653494153277126
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.1739192261604934,
+          "metrics": {
+            "trades": 271,
+            "win_rate": 0.1918819188191882,
+            "expectancy": -0.47289688466635466,
+            "median_return": -1.0,
+            "profit_factor": 0.34341890412279835,
+            "avg_win": 1.289045430768134,
+            "avg_loss": 0.8912576170982881,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 742.719970703125,
+            "atr_pct_20": 0.008105963869528564,
+            "mean_abs_open_close_20": 0.003653494153277126
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.1739192261604934,
+          "metrics": {
+            "trades": 271,
+            "win_rate": 0.11439114391143912,
+            "expectancy": -0.6790749756000355,
+            "median_return": -1.0,
+            "profit_factor": 0.1800986360504357,
+            "avg_win": 1.3039896328443288,
+            "avg_loss": 0.9352208208574326,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 742.719970703125,
+            "atr_pct_20": 0.008105963869528564,
+            "mean_abs_open_close_20": 0.003653494153277126
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.1739192261604934,
+          "metrics": {
+            "trades": 271,
+            "win_rate": 0.02952029520295203,
+            "expectancy": -0.8734294082557518,
+            "median_return": -1.0,
+            "profit_factor": 0.0671775509248015,
+            "avg_win": 2.1307489937451227,
+            "avg_loss": 0.9648112607880978,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 742.719970703125,
+            "atr_pct_20": 0.008105963869528564,
+            "mean_abs_open_close_20": 0.003653494153277126
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "NO_TRADE",
+          "score": -0.0013402878462334122,
+          "metrics": {
+            "trades": 23,
+            "win_rate": 0.30434782608695654,
+            "expectancy": -0.0021532714827647123,
+            "median_return": -0.001183623997143446,
+            "profit_factor": 0.4459662443391278,
+            "avg_win": 0.005695008107663594,
+            "avg_loss": 0.005586893803577096,
+            "max_drawdown_pct": 5.965014731380249,
+            "total_return_pct": -4.892811344884629,
+            "p95_loss": 0.013917358945248893
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.01768066432138542,
+          "score": 0.01768066432138542,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.12166341145833333,
+          "score": 0.12166341145833333,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 67.5241833866434,
+          "score": -0.07211952533266859,
+          "direction": "SHORT",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.8726095358914729,
+          "score": -0.29086984529715765,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.06393024359265355,
+          "score": 0.17365902527079868,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.5380455017577334,
+          "score": 0.16141365052732,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "NFLX",
+      "last_close": 89.30000305175781,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": -0.1659573302306856,
+          "metrics": {
+            "trades": 576,
+            "win_rate": 0.3506944444444444,
+            "expectancy": -0.015165688592590345,
+            "median_return": -0.8286961548359402,
+            "profit_factor": 0.9728220883686296,
+            "avg_win": 1.5479274033853219,
+            "avg_loss": 0.8594031339924251,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 89.30000305175781,
+            "atr_pct_20": 0.02541747705095897,
+            "mean_abs_open_close_20": 0.013234639388267484
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": -0.1659573302306856,
+          "metrics": {
+            "trades": 576,
+            "win_rate": 0.3038194444444444,
+            "expectancy": -0.1788156923917892,
+            "median_return": -1.0,
+            "profit_factor": 0.7091763611335804,
+            "avg_win": 1.4352072188993037,
+            "avg_loss": 0.8831897808604706,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 89.30000305175781,
+            "atr_pct_20": 0.02541747705095897,
+            "mean_abs_open_close_20": 0.013234639388267484
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": -0.1659573302306856,
+          "metrics": {
+            "trades": 576,
+            "win_rate": 0.2604166666666667,
+            "expectancy": -0.3229514149555857,
+            "median_return": -1.0,
+            "profit_factor": 0.5163366083249948,
+            "avg_win": 1.3239089455785316,
+            "avg_loss": 0.9028318235943593,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 89.30000305175781,
+            "atr_pct_20": 0.02541747705095897,
+            "mean_abs_open_close_20": 0.013234639388267484
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": -0.1659573302306856,
+          "metrics": {
+            "trades": 576,
+            "win_rate": 0.1423611111111111,
+            "expectancy": -0.5528390329475369,
+            "median_return": -1.0,
+            "profit_factor": 0.27945030442757957,
+            "avg_win": 1.5060797792503626,
+            "avg_loss": 0.894602884365002,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 89.30000305175781,
+            "atr_pct_20": 0.02541747705095897,
+            "mean_abs_open_close_20": 0.013234639388267484
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.004202666319109261,
+          "metrics": {
+            "trades": 48,
+            "win_rate": 0.5,
+            "expectancy": 0.0013333035479756727,
+            "median_return": 0.0010860488746508024,
+            "profit_factor": 1.2474066042379919,
+            "avg_win": 0.013444844419746518,
+            "avg_loss": 0.010778237323795173,
+            "max_drawdown_pct": 4.598388541606455,
+            "total_return_pct": 6.053471941759203,
+            "p95_loss": 0.019838926868443612
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.000843497675716937,
+          "score": -0.000843497675716937,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.07669909528740587,
+          "score": 0.07669909528740587,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 41.254778037033,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.8014569593593318,
+          "score": 0.26715231978644394,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.10017581266270947,
+          "score": -0.557003453580165,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": -0.42461006928962036,
+          "score": -0.1273830207868861,
+          "direction": "SHORT",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "PLTR",
+      "last_close": 137.4149932861328,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": -0.14050516885719805,
+          "metrics": {
+            "trades": 611,
+            "win_rate": 0.33060556464811786,
+            "expectancy": 0.019420086357205348,
+            "median_return": -0.9076238146641231,
+            "profit_factor": 1.0332121183639529,
+            "avg_win": 1.827401225651957,
+            "avg_loss": 0.8735192538323787,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 137.4149932861328,
+            "atr_pct_20": 0.0346864494914345,
+            "mean_abs_open_close_20": 0.013053484690221346
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": -0.14050516885719805,
+          "metrics": {
+            "trades": 611,
+            "win_rate": 0.2978723404255319,
+            "expectancy": -0.0798742371860312,
+            "median_return": -1.0,
+            "profit_factor": 0.8712553182080514,
+            "avg_win": 1.814649234146447,
+            "avg_loss": 0.8836114674482947,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 137.4149932861328,
+            "atr_pct_20": 0.0346864494914345,
+            "mean_abs_open_close_20": 0.013053484690221346
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": -0.14050516885719805,
+          "metrics": {
+            "trades": 611,
+            "win_rate": 0.26677577741407527,
+            "expectancy": -0.16931911219425153,
+            "median_return": -1.0,
+            "profit_factor": 0.7405245596635746,
+            "avg_win": 1.8113517599941453,
+            "avg_loss": 0.8899649875663691,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 137.4149932861328,
+            "atr_pct_20": 0.0346864494914345,
+            "mean_abs_open_close_20": 0.013053484690221346
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": -0.14050516885719805,
+          "metrics": {
+            "trades": 611,
+            "win_rate": 0.2193126022913257,
+            "expectancy": -0.3279178423110686,
+            "median_return": -1.0,
+            "profit_factor": 0.541113976312245,
+            "avg_win": 1.7631342434780755,
+            "avg_loss": 0.9153412794090673,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 137.4149932861328,
+            "atr_pct_20": 0.0346864494914345,
+            "mean_abs_open_close_20": 0.013053484690221346
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "CALL",
+          "score": 0.011487463354468375,
+          "metrics": {
+            "trades": 54,
+            "win_rate": 0.5,
+            "expectancy": 0.003174524811218493,
+            "median_return": -0.00018695295787007904,
+            "profit_factor": 1.454967281619445,
+            "avg_win": 0.020304008317131906,
+            "avg_loss": 0.01395495869469492,
+            "max_drawdown_pct": 11.133083314509088,
+            "total_return_pct": 17.094126741337323,
+            "p95_loss": 0.02666537286475324
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.0018272348786812587,
+          "score": -0.0018272348786812587,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.49314115894436633,
+          "score": 0.49314115894436633,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 40.01498177415891,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.5726649171014144,
+          "score": 0.19088830570047147,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.11354484337875306,
+          "score": -0.3987354493324513,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": -0.6206846225281466,
+          "score": -0.18620538675844397,
+          "direction": "SHORT",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "SHOP",
+      "last_close": 104.86000061035156,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": -0.1087495828866539,
+          "metrics": {
+            "trades": 616,
+            "win_rate": 0.31655844155844154,
+            "expectancy": -0.07146371846107105,
+            "median_return": -0.9706226614443993,
+            "profit_factor": 0.8793010765138434,
+            "avg_win": 1.64462133185186,
+            "avg_loss": 0.8663249650430702,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 104.86000061035156,
+            "atr_pct_20": 0.04595494919313127,
+            "mean_abs_open_close_20": 0.024292494057010155
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": -0.1087495828866539,
+          "metrics": {
+            "trades": 616,
+            "win_rate": 0.2857142857142857,
+            "expectancy": -0.17520335418622915,
+            "median_return": -1.0,
+            "profit_factor": 0.7226620049998186,
+            "avg_win": 1.5978511176079875,
+            "avg_loss": 0.8844251429039158,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 104.86000061035156,
+            "atr_pct_20": 0.04595494919313127,
+            "mean_abs_open_close_20": 0.024292494057010155
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": -0.1087495828866539,
+          "metrics": {
+            "trades": 616,
+            "win_rate": 0.2532467532467532,
+            "expectancy": -0.26823304595730596,
+            "median_return": -1.0,
+            "profit_factor": 0.5986186619843034,
+            "avg_win": 1.5796521780975685,
+            "avg_loss": 0.8949071654193939,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 104.86000061035156,
+            "atr_pct_20": 0.04595494919313127,
+            "mean_abs_open_close_20": 0.024292494057010155
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": -0.1087495828866539,
+          "metrics": {
+            "trades": 616,
+            "win_rate": 0.19805194805194806,
+            "expectancy": -0.4233937878353248,
+            "median_return": -1.0,
+            "profit_factor": 0.42184282215809193,
+            "avg_win": 1.5598042707850888,
+            "avg_loss": 0.9131714460371273,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 104.86000061035156,
+            "atr_pct_20": 0.04595494919313127,
+            "mean_abs_open_close_20": 0.024292494057010155
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.013366885722323918,
+          "metrics": {
+            "trades": 57,
+            "win_rate": 0.5263157894736842,
+            "expectancy": -0.00172221272889119,
+            "median_return": 0.0010063123403105667,
+            "profit_factor": 0.8521422112579201,
+            "avg_win": 0.01885854870091667,
+            "avg_loss": 0.0245897254286777,
+            "max_drawdown_pct": 24.94599321682053,
+            "total_return_pct": -11.2102343352668,
+            "p95_loss": 0.044195670160055475
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.029765354612331804,
+          "score": -0.029765354612331804,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.47661851870401867,
+          "score": 0.47661851870401867,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 30.127196492524817,
+          "score": 0.1392229573564338,
+          "direction": "LONG",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.4943736021912248,
+          "score": 0.16479120073040826,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.3879019978733391,
+          "score": 0.7025621670265869,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": -1.0,
+          "score": -0.3,
+          "direction": "SHORT",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "META",
+      "last_close": 607.3800048828125,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": -0.06034486342218047,
+          "metrics": {
+            "trades": 519,
+            "win_rate": 0.325626204238921,
+            "expectancy": -0.010293008412911763,
+            "median_return": -1.0,
+            "profit_factor": 0.9825868374708379,
+            "avg_win": 1.7836772350694634,
+            "avg_loss": 0.8765243545515445,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 607.3800048828125,
+            "atr_pct_20": 0.0221762119323247,
+            "mean_abs_open_close_20": 0.009993892897619478
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": -0.06034486342218047,
+          "metrics": {
+            "trades": 519,
+            "win_rate": 0.2774566473988439,
+            "expectancy": -0.16418097884002422,
+            "median_return": -1.0,
+            "profit_factor": 0.7454857367564078,
+            "avg_win": 1.733224898618015,
+            "avg_loss": 0.8927848357839114,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 607.3800048828125,
+            "atr_pct_20": 0.0221762119323247,
+            "mean_abs_open_close_20": 0.009993892897619478
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": -0.06034486342218047,
+          "metrics": {
+            "trades": 519,
+            "win_rate": 0.24470134874759153,
+            "expectancy": -0.2965413866539134,
+            "median_return": -1.0,
+            "profit_factor": 0.5712307836132262,
+            "avg_win": 1.6144959389168363,
+            "avg_loss": 0.9156784793770898,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 607.3800048828125,
+            "atr_pct_20": 0.0221762119323247,
+            "mean_abs_open_close_20": 0.009993892897619478
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": -0.06034486342218047,
+          "metrics": {
+            "trades": 519,
+            "win_rate": 0.17533718689788053,
+            "expectancy": -0.5121826358929465,
+            "median_return": -1.0,
+            "profit_factor": 0.33582007677299286,
+            "avg_win": 1.4769701878502564,
+            "avg_loss": 0.9351099886047025,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 607.3800048828125,
+            "atr_pct_20": 0.0221762119323247,
+            "mean_abs_open_close_20": 0.009993892897619478
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "NO_TRADE",
+          "score": -0.0009997277722260112,
+          "metrics": {
+            "trades": 50,
+            "win_rate": 0.46,
+            "expectancy": 0.0005895800831358255,
+            "median_return": -0.0019242508286297921,
+            "profit_factor": 1.1202813223942527,
+            "avg_win": 0.011937513439422166,
+            "avg_loss": 0.009077177961108095,
+            "max_drawdown_pct": 7.977483729372829,
+            "total_return_pct": 2.4852449620899275,
+            "p95_loss": 0.020773984197155003
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.020943369755257762,
+          "score": -0.020943369755257762,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.13078651103319494,
+          "score": -0.13078651103319494,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 49.11120016092322,
+          "score": 0.25,
+          "direction": "LONG",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.7591972968566537,
+          "score": -0.25306576561888455,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.1677707941730466,
+          "score": 0.10098965363067602,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": -0.2633344940834984,
+          "score": -0.07900034822504952,
+          "direction": "SHORT",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "TSLA",
+      "last_close": 417.8500061035156,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.05985953395904375,
+          "metrics": {
+            "trades": 570,
+            "win_rate": 0.2912280701754386,
+            "expectancy": -0.03567878250886158,
+            "median_return": -1.0,
+            "profit_factor": 0.9418117078479795,
+            "avg_win": 1.9829203423667612,
+            "avg_loss": 0.8651031754033008,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 417.8500061035156,
+            "atr_pct_20": 0.03743776073507419,
+            "mean_abs_open_close_20": 0.01789339818586754
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.05985953395904375,
+          "metrics": {
+            "trades": 570,
+            "win_rate": 0.2614035087719298,
+            "expectancy": -0.13366181280117181,
+            "median_return": -1.0,
+            "profit_factor": 0.7943673366591466,
+            "avg_win": 1.9752642881997244,
+            "avg_loss": 0.880051335483199,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 417.8500061035156,
+            "atr_pct_20": 0.03743776073507419,
+            "mean_abs_open_close_20": 0.01789339818586754
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.05985953395904375,
+          "metrics": {
+            "trades": 570,
+            "win_rate": 0.24561403508771928,
+            "expectancy": -0.22451573251038565,
+            "median_return": -1.0,
+            "profit_factor": 0.6719352208759914,
+            "avg_win": 1.8722394741863126,
+            "avg_loss": 0.9071802184116363,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 417.8500061035156,
+            "atr_pct_20": 0.03743776073507419,
+            "mean_abs_open_close_20": 0.01789339818586754
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.05985953395904375,
+          "metrics": {
+            "trades": 570,
+            "win_rate": 0.20350877192982456,
+            "expectancy": -0.3804773830199541,
+            "median_return": -1.0,
+            "profit_factor": 0.48667922241879696,
+            "avg_win": 1.7725548148824943,
+            "avg_loss": 0.9305913366690379,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 417.8500061035156,
+            "atr_pct_20": 0.03743776073507419,
+            "mean_abs_open_close_20": 0.01789339818586754
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "NO_TRADE",
+          "score": 0.0014328434755281894,
+          "metrics": {
+            "trades": 54,
+            "win_rate": 0.5,
+            "expectancy": -0.0015327357013677591,
+            "median_return": -8.913366123275424e-05,
+            "profit_factor": 0.7984208814780751,
+            "avg_win": 0.012141815072237834,
+            "avg_loss": 0.015207286474973351,
+            "max_drawdown_pct": 14.722790843263278,
+            "total_return_pct": -8.696702383998955,
+            "p95_loss": 0.028184218170900964
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.026877177750109057,
+          "score": 0.026877177750109057,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.0849186171851342,
+          "score": -0.0849186171851342,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 59.74194357339188,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.759664323561292,
+          "score": -0.25322144118709733,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.23317245071038237,
+          "score": -0.5161523765993135,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.4493860565507558,
+          "score": 0.13481581696522674,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "COIN",
+      "last_close": 193.55999755859375,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.03137326497615107,
+          "metrics": {
+            "trades": 621,
+            "win_rate": 0.3172302737520129,
+            "expectancy": 0.006521991687763633,
+            "median_return": -0.9776138527614603,
+            "profit_factor": 1.0110199916936549,
+            "avg_win": 1.8861841503093675,
+            "avg_loss": 0.8668116055963304,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 193.55999755859375,
+            "atr_pct_20": 0.05684413051258269,
+            "mean_abs_open_close_20": 0.028487540580974174
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.03137326497615107,
+          "metrics": {
+            "trades": 621,
+            "win_rate": 0.29307568438003223,
+            "expectancy": -0.06308064611090586,
+            "median_return": -1.0,
+            "profit_factor": 0.897644640460725,
+            "avg_win": 1.887601002086428,
+            "avg_loss": 0.8717914888715317,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 193.55999755859375,
+            "atr_pct_20": 0.05684413051258269,
+            "mean_abs_open_close_20": 0.028487540580974174
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.03137326497615107,
+          "metrics": {
+            "trades": 621,
+            "win_rate": 0.27697262479871176,
+            "expectancy": -0.12827163744883394,
+            "median_return": -1.0,
+            "profit_factor": 0.7996071850722138,
+            "avg_win": 1.8479419908876968,
+            "avg_loss": 0.885306702201358,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 193.55999755859375,
+            "atr_pct_20": 0.05684413051258269,
+            "mean_abs_open_close_20": 0.028487540580974174
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.03137326497615107,
+          "metrics": {
+            "trades": 621,
+            "win_rate": 0.2431561996779388,
+            "expectancy": -0.24915221375384375,
+            "median_return": -1.0,
+            "profit_factor": 0.636439511105323,
+            "avg_win": 1.7937415073309197,
+            "avg_loss": 0.9054861539321399,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 193.55999755859375,
+            "atr_pct_20": 0.05684413051258269,
+            "mean_abs_open_close_20": 0.028487540580974174
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.003240116214569322,
+          "metrics": {
+            "trades": 59,
+            "win_rate": 0.4406779661016949,
+            "expectancy": -9.802382014090416e-05,
+            "median_return": -0.0037741199049722285,
+            "profit_factor": 0.9924166303810645,
+            "avg_win": 0.029109992685462556,
+            "avg_loss": 0.02311040046091939,
+            "max_drawdown_pct": 19.454418730438615,
+            "total_return_pct": -3.8840162726598737,
+            "p95_loss": 0.045157037437582294
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.020328083421809508,
+          "score": -0.020328083421809508,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.2536649043170376,
+          "score": -0.2536649043170376,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 51.134019352068556,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.5768641973394102,
+          "score": -0.1922880657798034,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.16345066769761105,
+          "score": 0.4258936880988713,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.13035817725271595,
+          "score": 0.03910745317581479,
+          "direction": "NEUTRAL",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "UBER",
+      "last_close": 73.61000061035156,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": -0.014008875507382071,
+          "metrics": {
+            "trades": 472,
+            "win_rate": 0.3453389830508475,
+            "expectancy": -0.05572469928880385,
+            "median_return": -0.9918429230317711,
+            "profit_factor": 0.9045028956323728,
+            "avg_win": 1.5283467087455624,
+            "avg_loss": 0.8913351831386476,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 73.61000061035156,
+            "atr_pct_20": 0.0293466047643413,
+            "mean_abs_open_close_20": 0.012265964238254167
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": -0.014008875507382071,
+          "metrics": {
+            "trades": 472,
+            "win_rate": 0.3072033898305085,
+            "expectancy": -0.17706439716739206,
+            "median_return": -1.0,
+            "profit_factor": 0.7142327458701225,
+            "avg_win": 1.4405639335755387,
+            "avg_loss": 0.8943613633989669,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 73.61000061035156,
+            "atr_pct_20": 0.0293466047643413,
+            "mean_abs_open_close_20": 0.012265964238254167
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": -0.014008875507382071,
+          "metrics": {
+            "trades": 472,
+            "win_rate": 0.2669491525423729,
+            "expectancy": -0.28798099510069186,
+            "median_return": -1.0,
+            "profit_factor": 0.5610454387238049,
+            "avg_win": 1.3788396110786885,
+            "avg_loss": 0.8949734701833562,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 73.61000061035156,
+            "atr_pct_20": 0.0293466047643413,
+            "mean_abs_open_close_20": 0.012265964238254167
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": -0.014008875507382071,
+          "metrics": {
+            "trades": 472,
+            "win_rate": 0.19279661016949154,
+            "expectancy": -0.47929264698830154,
+            "median_return": -1.0,
+            "profit_factor": 0.3436010771540028,
+            "avg_win": 1.301331761199702,
+            "avg_loss": 0.9045861408074835,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 73.61000061035156,
+            "atr_pct_20": 0.0293466047643413,
+            "mean_abs_open_close_20": 0.012265964238254167
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.010034382369476402,
+          "metrics": {
+            "trades": 58,
+            "win_rate": 0.39655172413793105,
+            "expectancy": -0.0007842376904014524,
+            "median_return": -0.0025974488970395004,
+            "profit_factor": 0.885149451537911,
+            "avg_win": 0.015241629460542996,
+            "avg_loss": 0.011315521818164948,
+            "max_drawdown_pct": 13.587419092934244,
+            "total_return_pct": -5.144801272269395,
+            "p95_loss": 0.0258647831785181
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.0241898856559483,
+          "score": -0.0241898856559483,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.18965494561869287,
+          "score": -0.18965494561869287,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 45.70778341199111,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.7600896959607613,
+          "score": -0.2533632319869204,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.07050911746391823,
+          "score": 0.354636792917414,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": -0.0449906142875749,
+          "score": -0.01349718428627247,
+          "direction": "NEUTRAL",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "MSFT",
+      "last_close": 419.0899963378906,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.006867506321786808,
+          "metrics": {
+            "trades": 372,
+            "win_rate": 0.3064516129032258,
+            "expectancy": -0.10314181736826177,
+            "median_return": -1.0,
+            "profit_factor": 0.832113084899358,
+            "avg_win": 1.6681625618808669,
+            "avg_loss": 0.8858111942457837,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 419.0899963378906,
+            "atr_pct_20": 0.02358640052433734,
+            "mean_abs_open_close_20": 0.011116079231900704
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.006867506321786808,
+          "metrics": {
+            "trades": 372,
+            "win_rate": 0.2553763440860215,
+            "expectancy": -0.31027757267087347,
+            "median_return": -1.0,
+            "profit_factor": 0.5470340568818676,
+            "avg_win": 1.4672987070377348,
+            "avg_loss": 0.9199156469391686,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 419.0899963378906,
+            "atr_pct_20": 0.02358640052433734,
+            "mean_abs_open_close_20": 0.011116079231900704
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.006867506321786808,
+          "metrics": {
+            "trades": 372,
+            "win_rate": 0.19086021505376344,
+            "expectancy": -0.4775651160941392,
+            "median_return": -1.0,
+            "profit_factor": 0.3601727063430586,
+            "avg_win": 1.4085271551562797,
+            "avg_loss": 0.9224573129671617,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 419.0899963378906,
+            "atr_pct_20": 0.02358640052433734,
+            "mean_abs_open_close_20": 0.011116079231900704
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.006867506321786808,
+          "metrics": {
+            "trades": 372,
+            "win_rate": 0.0913978494623656,
+            "expectancy": -0.7215279647403866,
+            "median_return": -1.0,
+            "profit_factor": 0.15372432250631388,
+            "avg_win": 1.433995932224354,
+            "avg_loss": 0.9383558123640587,
+            "max_drawdown_pct": 100.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 419.0899963378906,
+            "atr_pct_20": 0.02358640052433734,
+            "mean_abs_open_close_20": 0.011116079231900704
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.010647317172900794,
+          "metrics": {
+            "trades": 52,
+            "win_rate": 0.5,
+            "expectancy": -0.0013262004578532484,
+            "median_return": 0.0002776840158660865,
+            "profit_factor": 0.7562757665638508,
+            "avg_win": 0.008230394275857299,
+            "avg_loss": 0.010882795191563795,
+            "max_drawdown_pct": 12.769692522088565,
+            "total_return_pct": -7.000417216480348,
+            "p95_loss": 0.02080371043991497
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": 0.007025903554565644,
+          "score": 0.007025903554565644,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": 0.0722811836444233,
+          "score": 0.0722811836444233,
+          "direction": "LONG",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 54.00378487489995,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.9019481943441716,
+          "score": 0.30064939811472385,
+          "direction": "LONG",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.06344894768088499,
+          "score": -0.5166639997668566,
+          "direction": "SHORT",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.1822882663571706,
+          "score": 0.05468647990715118,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    },
+    {
+      "ticker": "BA",
+      "last_close": 219.61000061035156,
+      "last_daily_bar": "2026-05-21 00:00:00-04:00",
+      "results": [
+        {
+          "name": "prior-close-open-0dte-0.000",
+          "direction": "NO_TRADE",
+          "score": 0.0005510731430550045,
+          "metrics": {
+            "trades": 454,
+            "win_rate": 0.3590308370044053,
+            "expectancy": 0.08087779926129995,
+            "median_return": -0.8497901776767354,
+            "profit_factor": 1.1440272750454847,
+            "avg_win": 1.7893249118000818,
+            "avg_loss": 0.8760874218514886,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0,
+            "last_close": 219.61000061035156,
+            "atr_pct_20": 0.027895443087003924,
+            "mean_abs_open_close_20": 0.014101490680052198
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.003",
+          "direction": "NO_TRADE",
+          "score": 0.0005510731430550045,
+          "metrics": {
+            "trades": 454,
+            "win_rate": 0.30837004405286345,
+            "expectancy": -0.09388199034826332,
+            "median_return": -1.0,
+            "profit_factor": 0.8489035350205038,
+            "avg_win": 1.7104648101777815,
+            "avg_loss": 0.8983678249777101,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.0025,
+            "last_close": 219.61000061035156,
+            "atr_pct_20": 0.027895443087003924,
+            "mean_abs_open_close_20": 0.014101490680052198
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.005",
+          "direction": "NO_TRADE",
+          "score": 0.0005510731430550045,
+          "metrics": {
+            "trades": 454,
+            "win_rate": 0.24669603524229075,
+            "expectancy": -0.24299135958315632,
+            "median_return": -1.0,
+            "profit_factor": 0.6393318782196917,
+            "avg_win": 1.746012154523994,
+            "avg_loss": 0.8943609314545038,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.005,
+            "last_close": 219.61000061035156,
+            "atr_pct_20": 0.027895443087003924,
+            "mean_abs_open_close_20": 0.014101490680052198
+          }
+        },
+        {
+          "name": "prior-close-open-0dte-0.010",
+          "direction": "NO_TRADE",
+          "score": 0.0005510731430550045,
+          "metrics": {
+            "trades": 454,
+            "win_rate": 0.15638766519823788,
+            "expectancy": -0.4794832356571489,
+            "median_return": -1.0,
+            "profit_factor": 0.37513696337617264,
+            "avg_win": 1.8406700891972345,
+            "avg_loss": 0.9095899877842016,
+            "max_drawdown_pct": 0.0,
+            "total_return_pct": -100.0,
+            "p95_loss": 1.0
+          },
+          "latest_signal": {
+            "timestamp": "2026-05-21 00:00:00-04:00",
+            "threshold": 0.22,
+            "strike_offset_pct": 0.01,
+            "last_close": 219.61000061035156,
+            "atr_pct_20": 0.027895443087003924,
+            "mean_abs_open_close_20": 0.014101490680052198
+          }
+        },
+        {
+          "name": "first-15m-continuation",
+          "direction": "PUT",
+          "score": -0.006837626216768311,
+          "metrics": {
+            "trades": 53,
+            "win_rate": 0.5471698113207547,
+            "expectancy": 0.0020377157921432827,
+            "median_return": 0.0020419064994769975,
+            "profit_factor": 1.3765846663869266,
+            "avg_win": 0.013613248677463722,
+            "avg_loss": 0.011949386444285582,
+            "max_drawdown_pct": 13.294548380461842,
+            "total_return_pct": 10.633634018305926,
+            "p95_loss": 0.024693825360507415
+          },
+          "latest_signal": {
+            "threshold": 0.0015,
+            "note": "requires waiting for first 15m candle"
+          }
+        }
+      ],
+      "factors": [
+        {
+          "name": "VWAP reclaim/reject",
+          "value": -0.04262837784678564,
+          "score": -0.04262837784678564,
+          "direction": "NEUTRAL",
+          "description": "Price location and recent cross around rolling VWAP."
+        },
+        {
+          "name": "Opening range breakout",
+          "value": -0.3134353427365746,
+          "score": -0.3134353427365746,
+          "direction": "SHORT",
+          "description": "Close relative to the recent range midpoint."
+        },
+        {
+          "name": "RSI reversal/divergence",
+          "value": 43.89822461780549,
+          "score": 0.0,
+          "direction": "NEUTRAL",
+          "description": "RSI reversal pressure and a compact divergence proxy."
+        },
+        {
+          "name": "Volume surge plus OBV",
+          "value": 0.9487204557716633,
+          "score": -0.31624015192388777,
+          "direction": "SHORT",
+          "description": "Relative volume with OBV slope confirmation."
+        },
+        {
+          "name": "ATR/Bollinger volatility expansion",
+          "value": 0.12022999444464832,
+          "score": 0.24387208866444066,
+          "direction": "LONG",
+          "description": "Volatility expansion aligned with recent price direction."
+        },
+        {
+          "name": "Donchian/EMA trend breakout",
+          "value": 0.17917544367818528,
+          "score": 0.05375263310345558,
+          "direction": "LONG",
+          "description": "Donchian breakout state and EMA trend alignment."
+        }
+      ],
+      "candidate": null,
+      "errors": []
+    }
+  ],
+  "notes": [
+    "Option returns are a proxy that estimates same-day premium from recent realized movement; they are not historical options prints.",
+    "Opening-bell candidates use information available through the latest completed daily bar. The first-15m track is informational because it requires waiting after the open.",
+    "NO_TRADE is valid when a ticker lacks enough trades, positive expectancy, or a live same-day contract."
+  ]
+}

@@ -6,6 +6,7 @@ from app.strategies.opening_range_breakout import OpeningRangeBreakoutStrategy
 from app.strategies.moving_average import MovingAverageStrategy
 from app.strategies.rsi_divergence import RSIDivergenceStrategy
 from app.strategies.volume_surge import VolumeSurgeStrategy
+from app.strategies.volatility_expansion import VolatilityExpansionStrategy
 from app.strategies.vwap_cross import VWAPCrossStrategy
 
 
@@ -17,6 +18,7 @@ class StrategyRegistry:
             "moving_average": MovingAverageStrategy(),
             "volume_surge": VolumeSurgeStrategy(),
             "opening_range_breakout": OpeningRangeBreakoutStrategy(),
+            "volatility_expansion": VolatilityExpansionStrategy(),
         }
 
     def all(self) -> list[BaseStrategy]:

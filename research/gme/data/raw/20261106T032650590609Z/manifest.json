@@ -1,0 +1,38 @@
+{
+  "snapshot_id": "20261106T032650590609Z",
+  "created_at_utc": "2026-11-06T03:26:50.590609+00:00",
+  "start": "2019-01-01",
+  "end_inclusive": "2026-11-05",
+  "sources": [
+    {
+      "ticker": "GME",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "resolved_url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_at_utc": "2026-11-06T03:26:50.818698+00:00",
+      "http_status": 200,
+      "bytes": 213296,
+      "sha256": "574499ea1508cdc5031299227aa6c4d198f317166d1efa6aa11deab824b9f9a8",
+      "path": "data/raw/20261106T032650590609Z/GME.json"
+    },
+    {
+      "ticker": "SPY",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "resolved_url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains",
+      "retrieved_at_utc": "2026-11-06T03:26:50.980656+00:00",
+      "http_status": 200,
+      "bytes": 215938,
+      "sha256": "e15f824d93e93431a1705e9f3fdf624fb10e1deed6370bb14ad75be0e43d101a",
+      "path": "data/raw/20261106T032650590609Z/SPY.json"
+    },
+    {
+      "ticker": "VIX",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "resolved_url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "retrieved_at_utc": "2026-11-06T03:26:51.066686+00:00",
+      "http_status": 200,
+      "bytes": 474553,
+      "sha256": "89d2c4f6015903fa1c86f0ace7d37393d2eb9fd037183688eb35bdeb25b2f0b7",
+      "path": "data/raw/20261106T032650590609Z/VIX.csv"
+    }
+  ]
+}

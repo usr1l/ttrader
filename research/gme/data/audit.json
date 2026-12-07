@@ -1,0 +1,335 @@
+{
+  "snapshot_id": "20261106T032650590609Z",
+  "requested_start": "2019-01-01",
+  "requested_end_inclusive": "2026-11-05",
+  "datasets": {
+    "GME": {
+      "rows": 1973,
+      "first_date": "2019-01-02",
+      "last_date": "2026-11-05",
+      "excluded_rows": [],
+      "zero_volume_dates": [],
+      "corporate_actions_from_source": [
+        {
+          "amount": 0.095,
+          "date": 1552570200,
+          "kind": "dividends",
+          "session_date": "2019-03-14"
+        },
+        {
+          "date": 1658496600,
+          "numerator": 4.0,
+          "denominator": 1.0,
+          "splitRatio": "4:1",
+          "kind": "splits",
+          "session_date": "2022-07-22"
+        }
+      ],
+      "price_basis": "Yahoo quote OHLC, split-adjusted, distribution-unadjusted; adjclose retained separately",
+      "metadata_regular_market_time": 1793912402,
+      "metadata_regular_market_price": 24.17,
+      "metadata_not_used_to_fill_bars": true,
+      "source_sha256": "574499ea1508cdc5031299227aa6c4d198f317166d1efa6aa11deab824b9f9a8",
+      "processed_sha256": "5d2d45ba3be4bc056e0950ceb183b4c05b61edb58aee77c662f2b92a130148d0"
+    },
+    "SPY": {
+      "rows": 1973,
+      "first_date": "2019-01-02",
+      "last_date": "2026-11-05",
+      "excluded_rows": [],
+      "zero_volume_dates": [],
+      "corporate_actions_from_source": [
+        {
+          "amount": 1.233,
+          "date": 1552656600,
+          "kind": "dividends",
+          "session_date": "2019-03-15"
+        },
+        {
+          "amount": 1.432,
+          "date": 1561123800,
+          "kind": "dividends",
+          "session_date": "2019-06-21"
+        },
+        {
+          "amount": 1.384,
+          "date": 1568986200,
+          "kind": "dividends",
+          "session_date": "2019-09-20"
+        },
+        {
+          "amount": 1.57,
+          "date": 1576852200,
+          "kind": "dividends",
+          "session_date": "2019-12-20"
+        },
+        {
+          "amount": 1.406,
+          "date": 1584711000,
+          "kind": "dividends",
+          "session_date": "2020-03-20"
+        },
+        {
+          "amount": 1.366,
+          "date": 1592573400,
+          "kind": "dividends",
+          "session_date": "2020-06-19"
+        },
+        {
+          "amount": 1.339,
+          "date": 1600435800,
+          "kind": "dividends",
+          "session_date": "2020-09-18"
+        },
+        {
+          "amount": 1.58,
+          "date": 1608301800,
+          "kind": "dividends",
+          "session_date": "2020-12-18"
+        },
+        {
+          "amount": 1.278,
+          "date": 1616160600,
+          "kind": "dividends",
+          "session_date": "2021-03-19"
+        },
+        {
+          "amount": 1.376,
+          "date": 1624023000,
+          "kind": "dividends",
+          "session_date": "2021-06-18"
+        },
+        {
+          "amount": 1.428,
+          "date": 1631885400,
+          "kind": "dividends",
+          "session_date": "2021-09-17"
+        },
+        {
+          "amount": 1.633,
+          "date": 1639751400,
+          "kind": "dividends",
+          "session_date": "2021-12-17"
+        },
+        {
+          "amount": 1.366,
+          "date": 1647610200,
+          "kind": "dividends",
+          "session_date": "2022-03-18"
+        },
+        {
+          "amount": 1.577,
+          "date": 1655472600,
+          "kind": "dividends",
+          "session_date": "2022-06-17"
+        },
+        {
+          "amount": 1.596,
+          "date": 1663335000,
+          "kind": "dividends",
+          "session_date": "2022-09-16"
+        },
+        {
+          "amount": 1.781,
+          "date": 1671201000,
+          "kind": "dividends",
+          "session_date": "2022-12-16"
+        },
+        {
+          "amount": 1.506,
+          "date": 1679059800,
+          "kind": "dividends",
+          "session_date": "2023-03-17"
+        },
+        {
+          "amount": 1.638,
+          "date": 1686922200,
+          "kind": "dividends",
+          "session_date": "2023-06-16"
+        },
+        {
+          "amount": 1.583,
+          "date": 1694784600,
+          "kind": "dividends",
+          "session_date": "2023-09-15"
+        },
+        {
+          "amount": 1.906,
+          "date": 1702650600,
+          "kind": "dividends",
+          "session_date": "2023-12-15"
+        },
+        {
+          "amount": 1.595,
+          "date": 1710509400,
+          "kind": "dividends",
+          "session_date": "2024-03-15"
+        },
+        {
+          "amount": 1.759,
+          "date": 1718976600,
+          "kind": "dividends",
+          "session_date": "2024-06-21"
+        },
+        {
+          "amount": 1.746,
+          "date": 1726839000,
+          "kind": "dividends",
+          "session_date": "2024-09-20"
+        },
+        {
+          "amount": 1.966,
+          "date": 1734705000,
+          "kind": "dividends",
+          "session_date": "2024-12-20"
+        },
+        {
+          "amount": 1.696,
+          "date": 1742563800,
+          "kind": "dividends",
+          "session_date": "2025-03-21"
+        },
+        {
+          "amount": 1.761,
+          "date": 1750426200,
+          "kind": "dividends",
+          "session_date": "2025-06-20"
+        },
+        {
+          "amount": 1.831,
+          "date": 1758288600,
+          "kind": "dividends",
+          "session_date": "2025-09-19"
+        },
+        {
+          "amount": 1.993,
+          "date": 1766154600,
+          "kind": "dividends",
+          "session_date": "2025-12-19"
+        },
+        {
+          "amount": 1.797,
+          "date": 1774013400,
+          "kind": "dividends",
+          "session_date": "2026-03-20"
+        },
+        {
+          "amount": 1.904,
+          "date": 1781789400,
+          "kind": "dividends",
+          "session_date": "2026-06-18"
+        },
+        {
+          "amount": 1.889,
+          "date": 1789738200,
+          "kind": "dividends",
+          "session_date": "2026-09-18"
+        }
+      ],
+      "price_basis": "Yahoo quote OHLC, split-adjusted, distribution-unadjusted; adjclose retained separately",
+      "metadata_regular_market_time": 1793912400,
+      "metadata_regular_market_price": 733.0,
+      "metadata_not_used_to_fill_bars": true,
+      "source_sha256": "e15f824d93e93431a1705e9f3fdf624fb10e1deed6370bb14ad75be0e43d101a",
+      "processed_sha256": "88ccb406dc8c7ebc1a91bde9dbdb48508f8992684c4aef55c6a464d4361153d0"
+    },
+    "VIX": {
+      "rows": 2006,
+      "first_date": "2019-01-02",
+      "last_date": "2026-11-05",
+      "source": "Cboe daily VIX history",
+      "excluded_rows": [],
+      "source_sha256": "89d2c4f6015903fa1c86f0ace7d37393d2eb9fd037183688eb35bdeb25b2f0b7",
+      "processed_sha256": "594521b1b21962c232eaa1ce038ad3338badccd010af1d85bff166ed20933e23"
+    }
+  },
+  "gme_dates_missing_in_spy": [],
+  "spy_dates_missing_in_gme": [],
+  "vix_missing_on_common_equity_dates": [],
+  "corporate_boundary": {
+    "date": "2025-10-03",
+    "reason": "warrant ex-distribution / OCC option adjustment; price-only windows crossing this boundary excluded",
+    "source": "https://infomemo.theocc.com/infomemos?number=57391"
+  },
+  "limits": [
+    "Historical source data can include later revisions; this download is not a point-in-time vendor archive.",
+    "Free source OHLC is used directly without filling missing values or dividend-adjusting prices.",
+    "Date consistency is checked across GME and SPY; no exchange calendar is inferred from business weekdays.",
+    "Yahoo volume is retained as supplied. An independent primary source confirming historical volume adjustment was not available; the split-window samples are observations, not proof of adjustment conventions."
+  ],
+  "split_window_observations": {
+    "effective_date": "2022-07-22",
+    "ratio": "4:1",
+    "observations": [
+      {
+        "date": "2022-07-18",
+        "open": 36.25,
+        "high": 37.4000015259,
+        "low": 35.7750015259,
+        "close": 36.6599998474,
+        "volume": 11155200
+      },
+      {
+        "date": "2022-07-19",
+        "open": 37.4350013733,
+        "high": 39.2099990845,
+        "low": 36.5875015259,
+        "close": 37.9249992371,
+        "volume": 12828000
+      },
+      {
+        "date": "2022-07-20",
+        "open": 38.5,
+        "high": 40.4075012207,
+        "low": 38.3499984741,
+        "close": 39.6875,
+        "volume": 11400400
+      },
+      {
+        "date": "2022-07-21",
+        "open": 39.9300003052,
+        "high": 40.0,
+        "low": 37.2900009155,
+        "close": 38.3675003052,
+        "volume": 9277600
+      },
+      {
+        "date": "2022-07-22",
+        "open": 36.8800010681,
+        "high": 38.7000007629,
+        "low": 34.9300003052,
+        "close": 35.7799987793,
+        "volume": 10060200
+      },
+      {
+        "date": "2022-07-25",
+        "open": 35.0,
+        "high": 35.5099983215,
+        "low": 33.25,
+        "close": 33.9799995422,
+        "volume": 5686300
+      },
+      {
+        "date": "2022-07-26",
+        "open": 32.8699989319,
+        "high": 33.3100013733,
+        "low": 32.0999984741,
+        "close": 32.4300003052,
+        "volume": 4866100
+      },
+      {
+        "date": "2022-07-27",
+        "open": 32.9599990845,
+        "high": 34.1199989319,
+        "low": 32.1599998474,
+        "close": 33.7799987793,
+        "volume": 4251200
+      }
+    ],
+    "processing": "Keep source quote prices and volume unchanged; no second split factor applied.",
+    "volume_adjustment_verified_independently": false,
+    "interpretation": "The quoted price series is continuous across the split. Volume continuity alone does not verify a provider adjustment convention.",
+    "issuer_source": "https://investor.gamestop.com/news-releases/news-details/2022/GameStop-Announces-Four-for-One-Stock-Split-07-06-2022/default.aspx",
+    "yahoo_adjusted_close_definition": "https://help.yahoo.com/kb/SLN28256.html"
+  }
+}

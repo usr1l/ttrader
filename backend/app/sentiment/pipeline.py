@@ -10,6 +10,7 @@ repeat runs score zero additional rows.
 from __future__ import annotations
 
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Literal
 
@@ -54,6 +55,15 @@ def _source_kind_for(source: str) -> SourceKind:
     return "news"
 
 
+async def _score_in_worker(
+    scorer: SentimentScorer, text: str, source_kind: SourceKind
+) -> SentimentScore:
+    """Score off the event loop without reusing the process-wide executor."""
+    loop = asyncio.get_running_loop()
+    with ThreadPoolExecutor(max_workers=1) as executor:
+        return await loop.run_in_executor(executor, scorer.score, text, source_kind)
+
+
 async def score_new_mentions(
     db: Session,
     *,
@@ -72,7 +82,6 @@ async def score_new_mentions(
     """
     settings = get_settings()
     limit = batch_size or settings.sentiment_pipeline_batch_size
-    scorer = scorer or get_sentiment_scorer()
 
     # LEFT JOIN: pick up mentions that have no score yet.
     unscored: list[RawMention] = (
@@ -88,13 +97,15 @@ async def score_new_mentions(
     if not unscored:
         return result
 
+    scorer = scorer or get_sentiment_scorer()
+
     for mention in unscored:
         try:
             source_kind = _source_kind_for(mention.source)
             text = mention.text or mention.title or ""
 
-            # 1. BERT base verdict (sync) — run in thread to keep the event loop free.
-            base: SentimentScore = await asyncio.to_thread(scorer.score, text, source_kind)
+            # 1. BERT base verdict (sync) — run in a worker to keep the event loop free.
+            base = await _score_in_worker(scorer, text, source_kind)
 
             # 2. Topic classification (cheap regex)
             topic, keywords = classify_topic(text)

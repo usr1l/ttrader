@@ -1,0 +1,2 @@
+signal_date,entry_date,exit_date,planned_exit_date,probability,entry_raw,entry,exit_raw,exit,shares,capital_fraction,stop,target,bars_held,reason,net_return,net_pnl,entry_cost,exit_cost
+2023-08-14,2023-08-15,2023-08-15,2023-08-15,1.0,19.7700004578,19.789770458257795,19.3299999237,19.310669923776302,0.05053115710004226,1.0,,,1,horizon,-0.024209504374598567,-0.024209504374598522,0.0009990009990008353,0.0009767672628882107

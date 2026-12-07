@@ -1,0 +1,28 @@
+{
+  "started_utc": "2026-11-06 04:39:21.193973+00:00",
+  "input_hashes": {
+    "/home/tkny/projects/ttrader/backend/app/research/gme/round2/experiments.py": "dd44bdee507c0dcbf73d7301f3d7cdadfffa6df5242030e09ed3171f52f9b0c8",
+    "/home/tkny/projects/ttrader/backend/app/research/gme/round2/rules.py": "32c7827e0ae612f6e26a96ea1778d1bc8a157fc81dbd0beb728252816fbfed7f",
+    "/home/tkny/projects/ttrader/backend/app/research/gme/round2/data.py": "48e4e364572d507ecf18a5a6d609a8b72f01b09a6f7dc0c50153e0c3468b179d",
+    "/home/tkny/projects/ttrader/backend/app/research/gme/round2/features.py": "f349643710f96fdae8f6846eaa92d2bbb389c74da78166fbf70e86d0bb8643b4",
+    "/home/tkny/projects/ttrader/backend/app/research/gme/round2/__init__.py": "4d97c24b92b56aeb8a400ffe4b0c792b2a5e67dfa97ce2a1d4d27b48f9938773",
+    "/home/tkny/projects/ttrader/backend/app/research/gme/round2/models.py": "2ff1edf6940104274e6a4d71b8a6e2fa94d30b01157aeea2622c40cb56e5ec06",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/manifest.json": "894d3e862a599af786813514ac96aacde071e40aaf00708aac9e9d0ee22ea991",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/feature_audit.json": "ff57dc0631345da48c03c251aafc8ce642facf63ad51ce50744a0d2557d22e28",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/audit.json": "3ab168be3c5742426675ff326c29e825192de9ad658fba763d648ad2730bb876",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/processed/XRT.csv": "a1e45b1680dbca4c21e53191224b2e98f380b8ba83028f79c1ce489d09626bc3",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/processed/features_targets.csv": "83d5c351d5965fa6c9810aade974b7d7b2a86ec90b8245cfc13faf71fc1ae137",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/processed/IWM.csv": "b22e18d02e7a91e14073f75ed764176bdb8da357886c7cb27eaafb7851b48f7e",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/processed/VIX9D.csv": "1154595c7717d0bc9aa515f0fe2dd2055c90d239e172de83103eafeefe6a3656",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/processed/VIX3M.csv": "dbdba8880a9cc2439dd0c5a09d93f7289f27902773b95dec769827be51450d6e",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/raw/20261106T042749726333Z/manifest.json": "894d3e862a599af786813514ac96aacde071e40aaf00708aac9e9d0ee22ea991",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/raw/20261106T042749726333Z/VIX9D.csv": "8f454eaa671f7388384b5ccd1ab1072654c702a33d58b6170c4881746e1847a8",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/raw/20261106T042749726333Z/IWM.json": "fc9791c389a3850f500721fefdfdae134780402ea406df30acc26cbce7a6d47c",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/raw/20261106T042749726333Z/VIX3M.csv": "a9de1f40f0e4876f22d3093e7e0123bd2f0edae898f2afc53780031287f66f9c",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/raw/20261106T042749726333Z/audit.json": "3ab168be3c5742426675ff326c29e825192de9ad658fba763d648ad2730bb876",
+    "/home/tkny/projects/ttrader/research/gme/round2/data/raw/20261106T042749726333Z/XRT.json": "d6dfe27e413aaa0bd77bd57deead1c2f52632033a0d6c5c369a11e20f67c6bb8",
+    "/home/tkny/projects/ttrader/research/gme/round2/PROTOCOL.md": "505fa5f4d5590f98d00f8b34bc85922cd9364d5635d11b0f587c08764850d74f"
+  },
+  "status": "exploratory; all outer history previously inspected",
+  "original_freeze_sha256": "552f66d50f2bb323b49c81d72f5f72238633815b915cf0f101a7dcb7175115ac"
+}

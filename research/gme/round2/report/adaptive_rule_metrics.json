@@ -1,0 +1,15 @@
+{
+  "status": "exploratory replay of inspected history",
+  "trades": 60,
+  "total_return": -0.03475766285380444,
+  "max_drawdown": 0.2504787632246477,
+  "annualized_sharpe": 0.06864739137262135,
+  "exposure": 0.14922279792746113,
+  "win_rate": 0.5,
+  "profit_factor": 0.9633744176536441,
+  "mean_trade_return": 0.00019012709471909027,
+  "active_quarters": 15,
+  "quarter_count": 16,
+  "cost_bps_per_side": 10,
+  "boundary_policy": "each quarter begins flat; incomplete planned exits are skipped"
+}

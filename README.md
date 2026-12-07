@@ -157,16 +157,20 @@ What currently exists in code:
 - A FastAPI backend with:
   - quote, history, ticker search, and options-chain endpoints
   - a market scanner with scheduled and manual scan runs
-  - four implemented signal strategies
+  - seven implemented signal strategies
   - weighted signal aggregation
   - simple position sizing based on confidence and backtest stats
   - SQLite persistence for signals, scan results, strategy config, cached history, backtest runs, and backtest trades
+  - sentiment ingestion, scoring, rollups, and read endpoints
+  - Phase 5a options-history caching with unusual-options detection, snapshotting, compaction, and debug-only backfill triggers
   - a websocket broadcast endpoint for scan events
 - A React frontend with:
   - ticker search
-  - quote display
+  - local pinned ticker watchlist
+  - quote display and quote stats
   - candlestick chart
   - recent stored signal display for a selected ticker
+  - a dev panel for debug-only backfill, options snapshot, compaction, Reddit scrape, sentiment scoring, rollup triggers, and unusual options quick-look
 
 What does not yet exist in a complete form:
 
@@ -178,7 +182,7 @@ What does not yet exist in a complete form:
 - trade journal
 - alerting layer
 - broker integration
-- meaningful automated test coverage
+- broad automated test coverage across frontend workflows
 
 The current code already supports a useful backend foundation. The frontend still exposes only a small slice of it.
 
@@ -258,7 +262,7 @@ Default scheduled behavior:
 
 ### Strategies
 
-Four strategies are currently implemented:
+Seven strategies are currently implemented:
 
 1. `vwap_cross`
    - short-term
@@ -272,6 +276,13 @@ Four strategies are currently implemented:
 4. `volume_surge`
    - short-term
    - looks for a large volume spike and directional candle confirmation
+
+5. `opening_range_breakout`
+   - opening-range breakout confirmation
+6. `volatility_expansion`
+   - ATR/Bollinger volatility expansion
+7. `donchian_ema_trend`
+   - Donchian breakout with EMA trend context
 
 These strategies are a starting point. They form an initial signal library, not a finished model.
 
@@ -318,17 +329,16 @@ The backend also supports:
 
 ### Frontend
 
-The frontend currently exposes one page:
+Research contains the tracked list, price and volume chart, observation timeline and evidence inspector. Trading contains the following tools.
 
-- watchlist entry and removal
-- manual scan trigger
-- latest scan summary with movers and top ideas
+- local pinned ticker watchlist
 - ticker search
 - quote card
 - price chart
 - recent signal badges for the selected ticker
+- a dev panel for Phase 5a and sentiment maintenance triggers
 
-The frontend polls the backend on intervals, but it does not yet consume the websocket stream. The frontend also does not yet expose scanner execution, strategy editing, options inspection, backtest views, or aggregated recommendations.
+The frontend polls the backend on intervals and does not yet consume the websocket stream. The Decision panel exposes model training and strategy enable/weight controls; research tabs expose options and reported market structure. Scanner execution and backtest review remain backend capabilities without complete frontend workflows.
 
 ## What The Repo Looks Like Right Now
 
@@ -372,19 +382,27 @@ Current persisted entities include:
 
 Important frontend areas:
 
-- `frontend/src/pages/StockViewer.tsx`
-  - current main page
-- `frontend/src/components/StockSearch.tsx`
-  - symbol input and selection
-- `frontend/src/components/QuoteCard.tsx`
-  - current quote display
-- `frontend/src/components/Chart.tsx`
+- `frontend/src/App.tsx`
+  - current single-page workspace
+- `frontend/src/components/TopBar.tsx`
+  - application chrome and ticker search entry
+- `frontend/src/components/SearchCommand.tsx`
+  - ticker search, recent ticker shortcuts, and trending shortcuts
+- `frontend/src/components/TickerHeader.tsx`
+  - current ticker identity, quote display, pin control, and quote metadata
+- `frontend/src/components/PriceChart.tsx`
   - candlestick chart
-- `frontend/src/components/SignalBadge.tsx`
-  - recent signal view
-- `frontend/src/hooks/useStockData.ts`
+- `frontend/src/components/SignalsList.tsx`
+  - recent signal list
+- `frontend/src/components/WatchlistRail.tsx`
+  - local pinned ticker rail
+- `frontend/src/components/DevPanel.tsx`
+  - debug-only maintenance triggers and unusual options quick-look
+- `frontend/src/hooks/useTickerData.ts`
   - React Query data hooks
-- `frontend/src/services/api.ts`
+- `frontend/src/hooks/usePinned.ts` and `frontend/src/hooks/useRecent.ts`
+  - localStorage-backed ticker lists
+- `frontend/src/lib/api.ts`
   - API client for currently exposed frontend features
 
 ### Data Flow Today
@@ -398,7 +416,9 @@ The current data flow is:
 5. scanner and backtester reuse stored history when available
 6. scanner persists signals and scan results
 7. backtester persists backtest runs and trades
-8. frontend polls for the latest quote, history, and signal data
+8. Phase 5a snapshot and backfill jobs can persist options-history rows and unusual-options flags
+9. frontend polls for the latest quote, history, and signal data
+10. the dev panel can trigger debug-only backfill, snapshot, compaction, Reddit scrape, sentiment scoring, and rollup maintenance calls
 
 ## Current Gaps
 
@@ -420,7 +440,7 @@ These are the main gaps between the current repo and the intended personal tradi
 - Option chains are fetchable but not integrated into signal generation.
 - Stock details are placeholders.
 - Websocket support exists in the backend, but the frontend does not subscribe to it.
-- Test coverage is effectively absent.
+- Automated coverage exists for selected backend modules, but frontend behavior and end-to-end workflows remain thinly covered.
 
 ## Local Setup
 
@@ -503,8 +523,10 @@ The current screen lets you:
 
 - type or select a ticker
 - view the latest quote
+- pin local tickers into a watchlist rail
 - switch chart intervals
 - see recent stored signals for that ticker
+- run debug-only maintenance triggers from the dev panel when the backend is in debug mode
 
 ### 3. Run A Manual Scan
 
@@ -603,6 +625,24 @@ curl -X POST http://localhost:8000/api/backtest/calibrate \
 ```bash
 curl http://localhost:8000/api/options/SPY/expirations
 curl "http://localhost:8000/api/options/SPY/chain?expiration=2026-06-19"
+curl "http://localhost:8000/api/options/SPY/unusual?since_days=7&limit=20"
+curl "http://localhost:8000/api/options/SPY/history?limit=100"
+```
+
+The history and unusual-options endpoints return nullable `volume` and
+`open_interest`. Each field has a corresponding `_status` of `reported`,
+`missing`, or `legacy_ambiguous_zero`. A reported zero remains zero.
+Older snapshots combined missing values and reported zeros. Those counts
+return null with the legacy status in both SQLite and Parquet history.
+
+In debug mode, Phase 5a maintenance triggers are also available:
+
+```bash
+curl -X POST http://localhost:8000/api/options/snapshot/run
+curl -X POST http://localhost:8000/api/options/compact/run
+curl -X POST http://localhost:8000/api/options/backfill/run \
+  -H "Content-Type: application/json" \
+  -d '{"tickers":["SPY"],"years":1,"options":true}'
 ```
 
 ## Development Reality Check
@@ -612,9 +652,10 @@ The repo contains useful infrastructure already. It also contains some obvious p
 Current reality:
 
 - the root README used to describe only a minimal foundation
-- the frontend README is still the default Vite template
 - the frontend UI still exposes only a fraction of backend capability
-- watchlist CRUD now exists and the frontend has a basic control rail for it
+- backend watchlist CRUD exists, while the current frontend rail uses local pinned tickers
+- the frontend dev panel exposes debug-only maintenance triggers, not full product workflows
+- Phase 5a options-history caching, unusual-options detection, snapshotting, compaction, and backfill tooling exist
 - the backend websocket exists, but the frontend does not use it
 - backtesting exists, but there is no visual analysis layer for it
 - strategy parameters can be stored, but current strategies do not yet consume parameter payloads in a meaningful configurable way
@@ -635,7 +676,7 @@ These steps would move the repo from foundation to practical daily-use tool.
 - add options-chain inspection panel
 - add websocket consumption for live scan updates
 
-This phase is partly underway. The immediate milestone now has a basic watchlist rail, manual scan trigger, latest scan summary, and simplified market workspace. The remaining work is mostly about exposing the rest of the backend already in place.
+This phase is partly underway. The immediate milestone now has a local pinned watchlist rail, a simplified market workspace, and a dev panel for maintenance triggers. The remaining work is mostly about exposing the rest of the backend already in place.
 
 ### Phase 2: Add Watchlist And Review Workflow
 
@@ -771,7 +812,7 @@ This section is intentionally expansive. It describes the kinds of input that ca
 - near-expiration pin zones
 - implied-volatility regime
 - term structure
-- unusual options activity, if a richer provider is added later
+- unusual options activity from cached snapshots
 
 ### Risk Factors
 
@@ -808,7 +849,7 @@ That progression fits the current foundation and does not require a major rewrit
 - No transaction costs or slippage modeling are present in backtests.
 - No portfolio-level exposure logic exists.
 - No local desktop packaging exists yet.
-- No automated tests currently protect behavior.
+- Automated tests cover selected backend behavior, but they do not yet protect the full app workflow.
 
 ## Suggested Immediate Next Steps
 

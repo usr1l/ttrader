@@ -72,3 +72,18 @@ build/
 /research/gme/technical/20261106_close/raw/20261106T223126Z/GME_quote.html
 /research/gme/technical/20261106_close/raw/20261106T223126Z/SPY_daily.json
 /research/gme/technical/20261106_close/raw/20261106T223126Z/SPY_quote.html
+
+# The repository stores the larger simulation reports as lossless gzip archives.
+/backend/reports/zero_dte_2026-05-22_managed_exits.json
+/backend/reports/zero_dte_2026-05-22_target_exit_sweep.json
+/backend/reports/zero_dte_2026-05-26_consensus_full_universe.json
+/backend/reports/zero_dte_2026-05-26_contract_audit_diagnostics.json
+/backend/reports/zero_dte_2026-05-26_full_universe.json
+/backend/reports/zero_dte_2026-05-26_hybrid_full_universe.json
+/backend/reports/zero_dte_2026-05-26_intraday_full_universe.json
+/backend/reports/zero_dte_2026-05-26_position_sized_full_universe.json
+/backend/reports/zero_dte_2026-05-26_robust_hybrid_full_universe.json
+/backend/reports/zero_dte_2026-05-26_rolling_full_universe.json
+/backend/reports/zero_dte_2026-05-26_selector_diagnostics.json
+/backend/reports/zero_dte_2026-05-26_shadow_full_universe.json
+/backend/reports/zero_dte_2026-05-26_stability_full_universe.json

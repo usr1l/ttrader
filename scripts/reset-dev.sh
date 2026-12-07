@@ -71,7 +71,7 @@ echo "Starting backend on port $BACKEND_PORT"
 (
   cd "$ROOT_DIR/backend"
   unset CORS_ORIGINS
-  exec .venv/bin/python -m uvicorn app.main:app --reload
+  exec .venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port "$BACKEND_PORT"
 ) &
 backend_pid=$!
 

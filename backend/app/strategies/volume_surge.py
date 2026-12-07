@@ -7,7 +7,7 @@ from app.strategies.utils import normalize_ohlcv
 
 class VolumeSurgeStrategy(BaseStrategy):
     name = "volume_surge"
-    description = "Volume spike with positive/negative candle confirmation."
+    description = "Volume spike with OBV confirmation."
     timeframe = "SHORT_TERM"
     default_weight = 1.0
 
@@ -22,8 +22,10 @@ class VolumeSurgeStrategy(BaseStrategy):
             return None
 
         price = float(last["close"])
+        obv = ((df["close"].diff().fillna(0).apply(lambda v: 1 if v > 0 else (-1 if v < 0 else 0))) * df["volume"]).cumsum()
+        obv_slope = float(obv.iloc[-1] - obv.iloc[-6]) if len(obv) >= 6 else 0.0
         candle_up = float(last["close"]) > float(last["open"])
-        direction = "LONG" if candle_up else "SHORT"
+        direction = "LONG" if candle_up and obv_slope >= 0 else "SHORT"
         confidence = min(0.95, 0.55 + ((volume / avg_volume) - 1.8) * 0.15)
         return SignalBase(
             ticker=ticker.upper(),
@@ -34,6 +36,5 @@ class VolumeSurgeStrategy(BaseStrategy):
             target_price=price * (1.025 if direction == "LONG" else 0.975),
             stop_loss=price * (0.99 if direction == "LONG" else 1.01),
             timeframe=self.timeframe,
-            metadata={"last_volume": volume, "avg_volume_20": avg_volume},
+            metadata={"last_volume": volume, "avg_volume_20": avg_volume, "obv_slope_5": obv_slope},
         )
-

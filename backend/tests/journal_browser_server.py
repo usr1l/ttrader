@@ -6,19 +6,19 @@ import pandas as pd
 import uvicorn
 from fastapi.staticfiles import StaticFiles
 
-
+from app.research.sessions import sessions_between
 
 class FixtureProvider:
     def __init__(self, directory: Path):
         self.directory = directory
         today = pd.Timestamp.now(tz="America/New_York").normalize()
-        self.days = pd.bdate_range(end=today - pd.Timedelta(days=1), periods=155)
+        prior = sessions_between((today - pd.Timedelta(days=365)).date(),
+                                 (today - pd.Timedelta(days=1)).date())
+        self.days = pd.DatetimeIndex(prior[-155:], tz="America/New_York")
 
     async def get_history(self, ticker, period, interval):
         revision = (self.directory / "feed").read_text().strip()
         if revision == "workflow":
-            from app.research.sessions import sessions_between
-
             dates = sessions_between(self.days[-65].date(), self.days[-1].date())[-32:]
             candles = []
             for index, day in enumerate(dates):

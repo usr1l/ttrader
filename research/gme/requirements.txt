@@ -1,0 +1,2 @@
+# Additional plotting dependency for the existing backend virtualenv.
+matplotlib==3.10.8

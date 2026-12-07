@@ -6,7 +6,7 @@ This is an exploratory replay of previously inspected history, including2026. It
 
 ## Reproduction
 
-The experiment is complete and refuses overwrite. Reproduce in a separate checkout using the archived base and extra source snapshots, the original v1 freeze/model artifacts, and the exact source versions. Keep the completed round-two outputs as evidence; start a separate output copy without its completed-run markers/metadata. Do not delete or overwrite the archived original. An updated download can contain revisions and is a different data snapshot.
+The experiment is complete and refuses overwrite. Reproduce in a separate checkout using local copies matching the [input inventory](../local-inputs.json) for the base and extra source snapshots, the original v1 freeze/model artifacts, and the exact source versions. Keep the completed round-two outputs as evidence; start a separate output copy without its completed-run markers/metadata. Do not delete or overwrite the archived original. An updated download can contain revisions and is a different data snapshot.
 
 From backend, the fitting command for a fresh, explicitly versioned experiment is:
 

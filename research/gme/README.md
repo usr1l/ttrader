@@ -1,12 +1,14 @@
 # GME reproducible research
 
-This directory contains the raw sources, research protocol, experiment records, and reports for the GME direction/price-target study. It does not replace the application's existing trainer or place trades.
+This directory contains the source manifests, research protocol, experiment records, and reports for the GME direction/price-target study. It does not replace the application's existing trainer or place trades.
 
 Start with the completed [report](report/REPORT.md), [research charts PDF](report/research_charts.pdf), [full-history charts](final/descriptive/descriptive_charts.pdf), and [independent audit](report/independent_audit.json). The [protocol](PROTOCOL.md), [progress log](PROGRESS.md), and [sources](SOURCES.md) preserve the research process.
 
+Provider data and downloaded papers stay local. The [input inventory](local-inputs.json) lists paths, original URLs where available, byte counts and SHA-256 hashes for the archived inputs. The study source registers link to the original providers and authors. Provider downloads can change after an experiment. [Yahoo Finance data sources](https://help.yahoo.com/kb/SLN2310.html) · [Cboe terms](https://www.cboe.com/terms/)
+
 ## Reproduce and inspect
 
-Use the existing backend environment. The archived experiment is complete and frozen. **Do not run its download or fitting commands in place.** The sequence below describes a fresh experiment in a separate checkout containing the source code and protocol; it starts from that checkout's repository root. For an exact reproduction, use the archived processed source snapshot and skip the download command. A fresh download can contain revisions and constitutes a different source snapshot.
+Use the existing backend environment. The archived experiment is complete and frozen. **Do not run its download or fitting commands in place.** The sequence below describes a fresh experiment in a separate checkout containing the source code and protocol; it starts from that checkout's repository root. For an exact reproduction, supply matching processed source files from the input inventory and skip the download command. A fresh download can contain revisions and constitutes a different source snapshot.
 
 ```bash
 backend/.venv/bin/pip install -r research/gme/requirements.txt
@@ -28,7 +30,7 @@ Development writes one checkpoint per quarter and resumes only with matching dat
 
 ## Artifacts
 
-`data/raw/` holds original downloaded bytes and retrieval manifests. `data/processed/` holds validated prices; `data/audit.json` records coverage, exclusions and corporate actions. `data/processed/features_targets.csv` is a transparent derived table; the pipeline recomputes it from processed prices instead of trusting it as an input.
+In a local run, `data/raw/` holds downloaded bytes alongside the tracked retrieval manifests. `data/processed/` holds validated prices; `data/audit.json` records coverage, exclusions and corporate actions. `data/processed/features_targets.csv` is a transparent derived table; the pipeline recomputes it from processed prices instead of trusting it as an input.
 
 `development/blocks/` records all inner tuning trials, outer predictions, training/test metrics and quantile forecasts. Aggregated CSVs, controls, year-exclusion sensitivities, rule tests and trading-threshold trials remain available alongside failed configurations. `freeze.json` records the pre-final choices and hashes. `final/` holds the subsequently opened test and cost-adjusted trade/equity ledgers. `report/` contains aggregate metrics, uncertainty summaries, charts, and the interpretation.
 

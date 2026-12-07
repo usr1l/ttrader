@@ -40,8 +40,8 @@ From the refreshed Yahoo daily series, November 5 GME Wilder RSI(14) is 47.4 and
 - [Same-anchor log-scale comparison](gme_log_sensitivity.png)
 - [Volume and RSI context](gme_context.png)
 - [Three-page PDF](gme_trendlines.pdf)
-- [Machine-readable calculations](analysis.json), [geometry CSV](geometry.csv), [quote snapshot](quote.json)
-- [Source manifest](manifest.json), raw responses and parsed GME/SPY daily histories
+- [Machine-readable calculations](analysis.json), [geometry CSV](geometry.csv)
+- [Source manifest](manifest.json) and [local input hashes](../../local-inputs.json) for the quote and daily histories
 
 From the repository root, run `backend/.venv/bin/python research/gme/technical/20261106/analyze.py` to reproduce the figures from the saved snapshot. `refresh.py` obtains a new snapshot for this dated analysis and replaces its local manifest/CSV files; it never overwrites the frozen earlier studies. Reproduction should normally use the saved snapshot rather than refresh it.
 

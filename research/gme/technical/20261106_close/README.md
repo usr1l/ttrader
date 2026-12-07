@@ -38,7 +38,7 @@ The October employment report was released at 08:30 EST on November 6. BLS repor
 
 The new download leaves prior GME/SPY OHLC unchanged, but revises November 5 volume from 7,137,500 to 7,169,000 for GME and from 125,340,600 to 125,892,800 for SPY. Updated volume denominators use the new snapshot. The earlier snapshot and its outputs remain preserved.
 
-[Annotated update](gme_close_update.png), [long-term comparison](gme_long_term_update.png), [two-page PDF](gme_close_update.pdf), [calculations](analysis.json), [quote timestamps](quote.json), [raw-source manifest](manifest.json), [verification](verification.json).
+[Annotated update](gme_close_update.png), [long-term comparison](gme_long_term_update.png), [two-page PDF](gme_close_update.pdf), [calculations](analysis.json), [raw-source manifest](manifest.json), [verification](verification.json).
 
 To reproduce from saved data, run `backend/.venv/bin/python research/gme/technical/20261106_close/analyze.py` from the repository root. The analysis reuses the earlier line and plotting helpers and holds prior anchor prices fixed. `refresh.py` obtains a new snapshot for this dated update; running it later may revise these downloaded observations, so saved-snapshot reproduction is preferable.
 

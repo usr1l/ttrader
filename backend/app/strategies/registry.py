@@ -2,6 +2,7 @@ from sqlalchemy.orm import Session
 
 from app.models.db import StrategyConfig
 from app.strategies.base import BaseStrategy
+from app.strategies.opening_range_breakout import OpeningRangeBreakoutStrategy
 from app.strategies.moving_average import MovingAverageStrategy
 from app.strategies.rsi_divergence import RSIDivergenceStrategy
 from app.strategies.volume_surge import VolumeSurgeStrategy
@@ -15,6 +16,7 @@ class StrategyRegistry:
             "rsi_divergence": RSIDivergenceStrategy(),
             "moving_average": MovingAverageStrategy(),
             "volume_surge": VolumeSurgeStrategy(),
+            "opening_range_breakout": OpeningRangeBreakoutStrategy(),
         }
 
     def all(self) -> list[BaseStrategy]:

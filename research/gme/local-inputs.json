@@ -1,0 +1,226 @@
+{
+  "files": [
+    {
+      "path": "data/processed/GME.csv",
+      "bytes": 169777,
+      "sha256": "5d2d45ba3be4bc056e0950ceb183b4c05b61edb58aee77c662f2b92a130148d0"
+    },
+    {
+      "path": "data/processed/SPY.csv",
+      "bytes": 174654,
+      "sha256": "88ccb406dc8c7ebc1a91bde9dbdb48508f8992684c4aef55c6a464d4361153d0"
+    },
+    {
+      "path": "data/processed/VIX.csv",
+      "bytes": 69319,
+      "sha256": "594521b1b21962c232eaa1ce038ad3338badccd010af1d85bff166ed20933e23"
+    },
+    {
+      "path": "data/processed/features_targets.csv",
+      "bytes": 1961571,
+      "sha256": "524ece644001f52da04137991340d751e7ba2422084cebd1acf35fe14e2e7e0d"
+    },
+    {
+      "path": "data/raw/20261106T032650590609Z/GME.json",
+      "bytes": 213296,
+      "sha256": "574499ea1508cdc5031299227aa6c4d198f317166d1efa6aa11deab824b9f9a8",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "data/raw/20261106T032650590609Z/SPY.json",
+      "bytes": 215938,
+      "sha256": "e15f824d93e93431a1705e9f3fdf624fb10e1deed6370bb14ad75be0e43d101a",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "data/raw/20261106T032650590609Z/VIX.csv",
+      "bytes": 474553,
+      "sha256": "89d2c4f6015903fa1c86f0ace7d37393d2eb9fd037183688eb35bdeb25b2f0b7",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+    },
+    {
+      "path": "round2/data/processed/IWM.csv",
+      "bytes": 174161,
+      "sha256": "b22e18d02e7a91e14073f75ed764176bdb8da357886c7cb27eaafb7851b48f7e"
+    },
+    {
+      "path": "round2/data/processed/VIX3M.csv",
+      "bytes": 33312,
+      "sha256": "dbdba8880a9cc2439dd0c5a09d93f7289f27902773b95dec769827be51450d6e"
+    },
+    {
+      "path": "round2/data/processed/VIX9D.csv",
+      "bytes": 33255,
+      "sha256": "1154595c7717d0bc9aa515f0fe2dd2055c90d239e172de83103eafeefe6a3656"
+    },
+    {
+      "path": "round2/data/processed/XRT.csv",
+      "bytes": 172512,
+      "sha256": "a1e45b1680dbca4c21e53191224b2e98f380b8ba83028f79c1ce489d09626bc3"
+    },
+    {
+      "path": "round2/data/processed/features_targets.csv",
+      "bytes": 3517792,
+      "sha256": "83d5c351d5965fa6c9810aade974b7d7b2a86ec90b8245cfc13faf71fc1ae137"
+    },
+    {
+      "path": "round2/data/raw/20261106T042749726333Z/IWM.json",
+      "bytes": 221478,
+      "sha256": "fc9791c389a3850f500721fefdfdae134780402ea406df30acc26cbce7a6d47c",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "round2/data/raw/20261106T042749726333Z/VIX3M.csv",
+      "bytes": 219835,
+      "sha256": "a9de1f40f0e4876f22d3093e7e0123bd2f0edae898f2afc53780031287f66f9c",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX3M_History.csv"
+    },
+    {
+      "path": "round2/data/raw/20261106T042749726333Z/VIX9D.csv",
+      "bytes": 202376,
+      "sha256": "8f454eaa671f7388384b5ccd1ab1072654c702a33d58b6170c4881746e1847a8",
+      "url": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX9D_History.csv"
+    },
+    {
+      "path": "round2/data/raw/20261106T042749726333Z/XRT.json",
+      "bytes": 213858,
+      "sha256": "d6dfe27e413aaa0bd77bd57deead1c2f52632033a0d6c5c369a11e20f67c6bb8",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/XRT?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "round2/features_targets.csv",
+      "bytes": 2776124,
+      "sha256": "1f9e85b05760f1ac7fe9f211e5252f56f3d8ea38cb1a753c1c74c133a0e6c3bd"
+    },
+    {
+      "path": "round2/references/amihud_2000_illiquidity_working_paper.pdf",
+      "bytes": 188058,
+      "sha256": "786d7cd7d055789a696f3707e9efd8f5770cd159b5b8c031a28c6ff59025028b",
+      "url": "https://archive.nyu.edu/jspui/bitstream/2451/27420/2/S-AM-00-10.pdf"
+    },
+    {
+      "path": "round2/references/blitz_huij_martens_2011_residual_momentum.pdf",
+      "bytes": 356559,
+      "sha256": "db0ebbbe9de1d46deccef39cc4160416a5df39fd46b5a5ca4045df5b3ec227ee",
+      "url": "https://repub.eur.nl/pub/22252/ResidualMomentum-2011.pdf"
+    },
+    {
+      "path": "round2/references/cboe_spx_volatility_term_indices_methodology.pdf",
+      "bytes": 1404278,
+      "sha256": "dc5b3d12f27e2e523ddb2d001d865900393c505940b16f4de23fdef97a0fbb56",
+      "url": "https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Selected_SPX_Target_Expected_Volatility_Term_Indices.pdf"
+    },
+    {
+      "path": "round2/references/lou_polk_skouras_2019_tug_of_war.pdf",
+      "bytes": 1688485,
+      "sha256": "caa7108ca3571d20cc06bf976b20ccc0b105870bce2edb67827932cb72b36f43",
+      "url": "https://personal.lse.ac.uk/polk/research/TugOfWar.pdf"
+    },
+    {
+      "path": "technical/20261106/GME.csv",
+      "bytes": 169777,
+      "sha256": "5d2d45ba3be4bc056e0950ceb183b4c05b61edb58aee77c662f2b92a130148d0"
+    },
+    {
+      "path": "technical/20261106/SPY.csv",
+      "bytes": 174628,
+      "sha256": "a572af298499bcb33b9ab4824bd681e0381fc12c3989d43ccaf91c215e324b67"
+    },
+    {
+      "path": "technical/20261106/quote.json",
+      "bytes": 481,
+      "sha256": "a8ea4b93c66d6d066a50fde2b2840f37dd870378bb1403f4e1187e3756aa1248"
+    },
+    {
+      "path": "technical/20261106/raw/20261106T054330Z/GME_cboe.json",
+      "bytes": 544315,
+      "sha256": "03ed05ca8364e79c7f8de7de559195f576d973ac29b889a01880e2a906a60ce5",
+      "url": "https://cdn.cboe.com/api/global/delayed_quotes/options/GME.json"
+    },
+    {
+      "path": "technical/20261106/raw/20261106T054330Z/GME_daily.json",
+      "bytes": 213295,
+      "sha256": "dcca966e142d941b6b2c330c6b3073274468cee715c0cf54d87ae4e69e2ff95e",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "technical/20261106/raw/20261106T054330Z/GME_intraday.json",
+      "bytes": 50166,
+      "sha256": "af33aedee68700a5fc7bb2b5e9a507490d5a3d356cafa3901bf797c7408141be",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?range=5d&interval=5m&includePrePost=true"
+    },
+    {
+      "path": "technical/20261106/raw/20261106T054330Z/GME_quote_page.html",
+      "bytes": 989740,
+      "sha256": "9fec3be2bf368b1e5a044e34f5c4a9e11cb22b70b32125dad65ad8585811c3cd",
+      "url": "https://finance.yahoo.com/quote/GME/"
+    },
+    {
+      "path": "technical/20261106/raw/20261106T054330Z/SPY_daily.json",
+      "bytes": 215904,
+      "sha256": "67b15e00cbb34cd24c2880ac0c7f5b0cbbf49116b51bef8737a7ab3a8263093d",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1546318800&period2=1793941200&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "technical/20261106_close/GME.csv",
+      "bytes": 169866,
+      "sha256": "92eab9846714650a866047d859c2cb2efc0de71a7226fc90e4df504b1864060e"
+    },
+    {
+      "path": "technical/20261106_close/GME_quote_parsed.json",
+      "bytes": 752,
+      "sha256": "79bd480cae8958bea2d7377428d6d870cdedb7f05de64cec5d1480f0366af3aa"
+    },
+    {
+      "path": "technical/20261106_close/SPY.csv",
+      "bytes": 174689,
+      "sha256": "fadbed1fef91a1959521fb0088ca3f3861d6fce952cb0d34a430f30f3f58a577"
+    },
+    {
+      "path": "technical/20261106_close/SPY_quote_parsed.json",
+      "bytes": 764,
+      "sha256": "c9dbb37080b02c8e661113477d57484a81f6fcedfbefd700b496f03c80bde05a"
+    },
+    {
+      "path": "technical/20261106_close/quote.json",
+      "bytes": 889,
+      "sha256": "6f3ea3ff966a8a83accfd6f729fc8f3df0adedd1f16fc9bd1b0b6229dc9a5533"
+    },
+    {
+      "path": "technical/20261106_close/raw/20261106T223126Z/GME_cboe.json",
+      "bytes": 553376,
+      "sha256": "2cbf4697f853b4c885c86645e3bad7016a80621b8b06b18fbd1716581e691c18",
+      "url": "https://cdn.cboe.com/api/global/delayed_quotes/options/GME.json"
+    },
+    {
+      "path": "technical/20261106_close/raw/20261106T223126Z/GME_daily.json",
+      "bytes": 213405,
+      "sha256": "2e3c63c501d21e0b8bfeb2621f2532cf02fc752b4c7b047921a76507cffec1bf",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?period1=1546318800&period2=1794027600&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "technical/20261106_close/raw/20261106T223126Z/GME_intraday.json",
+      "bytes": 48883,
+      "sha256": "5fc17f11672a1be142629cba6532b0a9135d233a3096954ec75cfc16fd9a7d8d",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GME?range=5d&interval=5m&includePrePost=true"
+    },
+    {
+      "path": "technical/20261106_close/raw/20261106T223126Z/GME_quote.html",
+      "bytes": 1037831,
+      "sha256": "e21bbbc358fd4b5f1e75dde3b249aa81a726e899fb1cf1c25038e47540f373bd",
+      "url": "https://finance.yahoo.com/quote/GME/"
+    },
+    {
+      "path": "technical/20261106_close/raw/20261106T223126Z/SPY_daily.json",
+      "bytes": 216072,
+      "sha256": "e53a56fe81fedcc77c31a4487572d91772c33b6fbff1a3ea14b9092e5fe9e5a8",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1546318800&period2=1794027600&interval=1d&events=div%2Csplits%2CcapitalGains"
+    },
+    {
+      "path": "technical/20261106_close/raw/20261106T223126Z/SPY_quote.html",
+      "bytes": 1009521,
+      "sha256": "932846e5a0276d0afc4cc8a0af19098e6e512b03fc720e266b189ed320df4219",
+      "url": "https://finance.yahoo.com/quote/SPY/"
+    }
+  ]
+}

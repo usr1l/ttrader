@@ -6,7 +6,6 @@ their own `SessionLocal()` scope to avoid the sync-dependency test deadlock.
 """
 from __future__ import annotations
 
-import asyncio
 from datetime import timedelta
 
 from fastapi import APIRouter, HTTPException, Query
@@ -94,7 +93,7 @@ async def trigger_rollup_run(
             result.windows_processed,
         )
 
-    tickers, inserted, updated, processed = await asyncio.to_thread(_run)
+    tickers, inserted, updated, processed = _run()
     return SentimentRollupRunResponse(
         tickers_rolled=tickers,
         windows_processed=processed,  # type: ignore[arg-type]

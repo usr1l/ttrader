@@ -1,0 +1,374 @@
+{
+  "as_of_completed_session": "2026-11-06",
+  "next_regular_session": "2026-11-09",
+  "quotes": {
+    "GME": {
+      "symbol": "GME",
+      "market_state": "POST",
+      "quote_source": "Nasdaq Real Time Price",
+      "url": "https://finance.yahoo.com/quote/GME/",
+      "retrieved_at_utc": "2026-11-06T22:31:26.889847+00:00",
+      "regular": {
+        "price": 25.12,
+        "time_eastern": "2026-11-06T16:00:03-05:00"
+      },
+      "after_hours": {
+        "price": 25.0815,
+        "time_eastern": "2026-11-06T17:27:49-05:00"
+      },
+      "overnight": null
+    },
+    "SPY": {
+      "symbol": "SPY",
+      "market_state": "POST",
+      "quote_source": "Nasdaq Real Time Price",
+      "url": "https://finance.yahoo.com/quote/SPY/",
+      "retrieved_at_utc": "2026-11-06T22:31:26.886160+00:00",
+      "regular": {
+        "price": 735.29,
+        "time_eastern": "2026-11-06T16:00:00-05:00"
+      },
+      "after_hours": {
+        "price": 736.2423,
+        "time_eastern": "2026-11-06T17:30:38-05:00"
+      },
+      "overnight": null
+    }
+  },
+  "daily_data_basis": "Yahoo split-adjusted, distribution-unadjusted OHLC; Cboe close cross-check; no metadata substituted into bars",
+  "vendor_discrepancy": {
+    "selected_gme_close": 25.12,
+    "cboe_close": 25.12,
+    "stockanalysis_gme_close": 25.14,
+    "stockanalysis_spy_close": 735.34,
+    "source": "https://stockanalysis.com/stocks/gme/history/",
+    "impact": "Different vendors report small closing differences. Neither GME close exceeds $25.40 or the main calendar-axis trend line."
+  },
+  "indicators": {
+    "GME": {
+      "date": "2026-11-06",
+      "open": 24.0100002289,
+      "high": 25.2080001831,
+      "low": 23.8500995636,
+      "close": 25.1200008392,
+      "volume": 5519012.0,
+      "prior_close": 24.1700000763,
+      "return_pct": 3.930495489867747,
+      "rsi_14": 53.9226940110012,
+      "previous_rsi_14": 47.369558367599666,
+      "volume_prior20_average": 9012955.0,
+      "relative_volume": 0.6123421230883767,
+      "close_location_in_range": 0.9351945623734935
+    },
+    "SPY": {
+      "date": "2026-11-06",
+      "open": 734.820007324,
+      "high": 742.210388184,
+      "low": 734.58001709,
+      "close": 735.289978027,
+      "volume": 58201779.0,
+      "prior_close": 733.0,
+      "return_pct": 0.3124117362892198,
+      "rsi_14": 35.10840081898933,
+      "previous_rsi_14": 33.50308957498344,
+      "volume_prior20_average": 45197310.0,
+      "relative_volume": 1.2877266147033972,
+      "close_location_in_range": 0.09304409028785901
+    }
+  },
+  "comparison": {
+    "daily_outperformance_percentage_points": 3.618083753578527,
+    "correlation_20": 0.4311630498263166,
+    "correlation_60": 0.26831100934096397,
+    "return_5_sessions_pct": {
+      "GME": 3.6731379026645694,
+      "SPY": -2.7033813407094764
+    },
+    "return_20_sessions_pct": {
+      "GME": -5.421681685456326,
+      "SPY": -5.55891299303406
+    },
+    "return_60_sessions_pct": {
+      "GME": 35.271950738018276,
+      "SPY": -5.475140971441461
+    }
+  },
+  "fixed_geometry": {
+    "six_year_linear": {
+      "upper_anchor_dates": [
+        "2021-01-28",
+        "2024-05-14"
+      ],
+      "upper_anchor_prices": [
+        120.75,
+        64.8300018311
+      ],
+      "lower_anchor_dates": [
+        "2024-04-16",
+        "2026-08-20"
+      ],
+      "lower_anchor_prices": [
+        9.94999980927,
+        17.7900009155
+      ],
+      "log_price": false,
+      "resistance_today": 22.680652129749433,
+      "support_today": 18.504393539665813,
+      "resistance_next_session_calendar_axis": 22.54108474663238,
+      "apex_calendar": "2027-01-20T00:04:05.208998848",
+      "apex_price": 19.19133551795622,
+      "today_high_above_resistance": true,
+      "today_close_above_resistance": true
+    },
+    "six_year_log": {
+      "upper_anchor_dates": [
+        "2021-01-28",
+        "2024-05-14"
+      ],
+      "upper_anchor_prices": [
+        120.75,
+        64.8300018311
+      ],
+      "lower_anchor_dates": [
+        "2024-04-16",
+        "2026-08-20"
+      ],
+      "lower_anchor_prices": [
+        9.94999980927,
+        17.7900009155
+      ],
+      "log_price": true,
+      "resistance_today": 40.56780158593556,
+      "support_today": 18.757318112936893,
+      "resistance_next_session_calendar_axis": 40.50487714637381,
+      "apex_calendar": "2028-08-11T20:14:05.092725824",
+      "apex_price": 29.05852601912687,
+      "today_high_above_resistance": false,
+      "today_close_above_resistance": false
+    },
+    "recent_linear": {
+      "upper_anchor_dates": [
+        "2026-10-15",
+        "2026-11-05"
+      ],
+      "upper_anchor_prices": [
+        28.2999992371,
+        25.3999996185
+      ],
+      "lower_anchor_dates": [
+        "2026-09-25",
+        "2026-10-30"
+      ],
+      "lower_anchor_prices": [
+        23.0599994659,
+        23.0699996948
+      ],
+      "log_price": false,
+      "resistance_today": 25.261904398566685,
+      "support_today": 23.07199974058,
+      "resistance_next_session_calendar_axis": 24.8476187387667,
+      "apex_calendar": "2026-11-21T19:48:16.402323936",
+      "apex_price": 23.076521326888724,
+      "today_high_above_resistance": false,
+      "today_close_above_resistance": false
+    },
+    "recent_log": {
+      "upper_anchor_dates": [
+        "2026-10-15",
+        "2026-11-05"
+      ],
+      "upper_anchor_prices": [
+        28.2999992371,
+        25.3999996185
+      ],
+      "lower_anchor_dates": [
+        "2026-09-25",
+        "2026-10-30"
+      ],
+      "lower_anchor_prices": [
+        23.0599994659,
+        23.0699996948
+      ],
+      "log_price": true,
+      "resistance_today": 25.269570860094966,
+      "support_today": 23.072000260925275,
+      "resistance_next_session_calendar_axis": 24.88228934855441,
+      "apex_calendar": "2026-11-23T15:07:06.226061696",
+      "apex_price": 23.077039579224913,
+      "today_high_above_resistance": false,
+      "today_close_above_resistance": false
+    },
+    "recent_prior_day_anchor_linear": {
+      "upper_anchor_dates": [
+        "2026-10-15",
+        "2026-11-04"
+      ],
+      "upper_anchor_prices": [
+        28.2999992371,
+        25.3999996185
+      ],
+      "lower_anchor_dates": [
+        "2026-09-25",
+        "2026-10-30"
+      ],
+      "lower_anchor_prices": [
+        23.0599994659,
+        23.0699996948
+      ],
+      "log_price": false,
+      "resistance_today": 25.109999656640014,
+      "support_today": 23.07199974058,
+      "resistance_next_session_calendar_axis": 24.674999713850013,
+      "apex_calendar": "2026-11-20T00:39:38.815669376",
+      "apex_price": 23.076007698773992,
+      "today_high_above_resistance": true,
+      "today_close_above_resistance": true
+    },
+    "recent_prior_day_anchor_log": {
+      "upper_anchor_dates": [
+        "2026-10-15",
+        "2026-11-04"
+      ],
+      "upper_anchor_prices": [
+        28.2999992371,
+        25.3999996185
+      ],
+      "lower_anchor_dates": [
+        "2026-09-25",
+        "2026-10-30"
+      ],
+      "lower_anchor_prices": [
+        23.0599994659,
+        23.0699996948
+      ],
+      "log_price": true,
+      "resistance_today": 25.126872655051155,
+      "support_today": 23.072000260925275,
+      "resistance_next_session_calendar_axis": 24.722679094668724,
+      "apex_calendar": "2026-11-21T17:55:50.149438848",
+      "apex_price": 23.07650134237281,
+      "today_high_above_resistance": true,
+      "today_close_above_resistance": false
+    },
+    "rejected_rising_support": {
+      "upper_anchor_dates": [
+        "2026-10-15",
+        "2026-11-05"
+      ],
+      "upper_anchor_prices": [
+        28.2999992371,
+        25.3999996185
+      ],
+      "lower_anchor_dates": [
+        "2026-08-20",
+        "2026-10-30"
+      ],
+      "lower_anchor_prices": [
+        17.7900009155,
+        23.0699996948
+      ],
+      "log_price": false,
+      "resistance_today": 25.261904398566685,
+      "support_today": 23.590562954731013,
+      "resistance_next_session_calendar_axis": 24.8476187387667,
+      "apex_calendar": "2026-11-13T20:47:51.228747488",
+      "apex_price": 24.175569354397226,
+      "today_high_above_resistance": false,
+      "today_close_above_resistance": false
+    },
+    "alternative_2025_2026_peaks": {
+      "upper_anchor_dates": [
+        "2025-05-28",
+        "2026-10-15"
+      ],
+      "upper_anchor_prices": [
+        35.8100013733,
+        28.2999992371
+      ],
+      "lower_anchor_dates": [
+        "2024-04-16",
+        "2026-08-20"
+      ],
+      "lower_anchor_prices": [
+        9.94999980927,
+        17.7900009155
+      ],
+      "log_price": false,
+      "resistance_today": 27.97283082720614,
+      "support_today": 18.504393539665813,
+      "resistance_next_session_calendar_axis": 27.9282169531297,
+      "apex_calendar": "2027-12-05T00:32:56.982418112",
+      "apex_price": 22.113201750797792,
+      "today_high_above_resistance": false,
+      "today_close_above_resistance": false
+    }
+  },
+  "trading_axis_sensitivity": {
+    "recent_linear": {
+      "resistance_today": 25.206666310593334,
+      "resistance_next_session": 25.013333002686668,
+      "today_close_above_resistance": false
+    },
+    "recent_prior_day_anchor_linear": {
+      "resistance_today": 24.9857139587,
+      "resistance_next_session": 24.7785711288,
+      "today_close_above_resistance": true
+    }
+  },
+  "prior_source_revisions": {
+    "GME": {
+      "max_absolute_difference": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "volume": 31500.0
+      },
+      "changed_dates_over_tolerance": [
+        "2026-11-05"
+      ]
+    },
+    "SPY": {
+      "max_absolute_difference": {
+        "open": 0.0,
+        "high": 0.0,
+        "low": 0.0,
+        "close": 0.0,
+        "volume": 552200.0
+      },
+      "changed_dates_over_tolerance": [
+        "2026-11-05"
+      ]
+    }
+  },
+  "earlier_25_question_outcome": {
+    "regular_session_traded_above_25": true,
+    "regular_session_closed_above_25": true,
+    "single_outcome_calibrates_probability": false
+  },
+  "prior_files_sha256": {
+    "research/gme/technical/20261106/refresh.py": "22b780b596b0ed9cdf360ee3e0bb0764d0d7f2607a77a63f70586077c0fa2b9b",
+    "research/gme/technical/20261106/manifest.json": "862682111e0b5aaa3bcb5ce7e191b3c90abbd27a5f9c9882988b19e1d5aa8675",
+    "research/gme/technical/20261106/analysis.json": "ba33b452fecee565e1f1d8007f70b00282c3b45ac53a6f284b369aa3de9f4682",
+    "research/gme/technical/20261106/gme_log_sensitivity.png": "3845c725fd76a61b6079254b7c37ac2724fd8f16ba741d43e9a38cd9b6a44754",
+    "research/gme/technical/20261106/README.md": "e64f9a20c3d5c8910a34ea9056a88ee000eba5fdb0cd3f8bb80164e149fc0bc9",
+    "research/gme/technical/20261106/gme_triangles.png": "54a1d12acf6f53ec786d6771f4f2a4a0e57d2fd862f6f23b187b6f0988f59459",
+    "research/gme/technical/20261106/SPY.csv": "a572af298499bcb33b9ab4824bd681e0381fc12c3989d43ccaf91c215e324b67",
+    "research/gme/technical/20261106/analyze.py": "37853c361107818b454aeb1d4c367cc9b72d431bafc77928f8d33a198cc9c342",
+    "research/gme/technical/20261106/gme_trendlines.pdf": "fd9f5fce7e114a288aec1a5412c02abd1b3ba6fa680220669c89f27371f66850",
+    "research/gme/technical/20261106/GME_audit.json": "f30126dc9a2ce7d86f1a1c27d93e44f6aa037d72cdfdedaf8cf8e773fd5f7e10",
+    "research/gme/technical/20261106/gme_context.png": "b2b0f796e01cd9dadf98a011d2b170cddc5b015ba59018c5fcfb7c5ab2f9a704",
+    "research/gme/technical/20261106/quote.json": "a8ea4b93c66d6d066a50fde2b2840f37dd870378bb1403f4e1187e3756aa1248",
+    "research/gme/technical/20261106/verification.json": "7f6bd8100e992f8b528c349e7b2c0f95d1279434ecfec5ef3816152133df3917",
+    "research/gme/technical/20261106/GME.csv": "5d2d45ba3be4bc056e0950ceb183b4c05b61edb58aee77c662f2b92a130148d0",
+    "research/gme/technical/20261106/analysis_run.log": "87b0f39a9f2dff63b1236989211b2b211cfff45ca52bb58f27fe3871dbe4501c",
+    "research/gme/technical/20261106/geometry.csv": "b81ebc949b1ebb591d5e00b112c0db09a2e000283580aa23f3258279d6a40a12",
+    "research/gme/technical/20261106/SPY_audit.json": "67e2fb243c22da8bed50c69bfa5cfedb4073e262ebc205fc904043643788810a",
+    "research/gme/technical/20261106/raw/20261106T054330Z/GME_quote_page.html": "9fec3be2bf368b1e5a044e34f5c4a9e11cb22b70b32125dad65ad8585811c3cd",
+    "research/gme/technical/20261106/raw/20261106T054330Z/SPY_daily.json": "67b15e00cbb34cd24c2880ac0c7f5b0cbbf49116b51bef8737a7ab3a8263093d",
+    "research/gme/technical/20261106/raw/20261106T054330Z/GME_intraday.json": "af33aedee68700a5fc7bb2b5e9a507490d5a3d356cafa3901bf797c7408141be",
+    "research/gme/technical/20261106/raw/20261106T054330Z/GME_cboe.json": "03ed05ca8364e79c7f8de7de559195f576d973ac29b889a01880e2a906a60ce5",
+    "research/gme/technical/20261106/raw/20261106T054330Z/GME_daily.json": "dcca966e142d941b6b2c330c6b3073274468cee715c0cf54d87ae4e69e2ff95e"
+  },
+  "method": "Prior anchor dates and prices held fixed. No new swing selected to accommodate today's outcome. Apex dates unchanged. Descriptive geometry, not a probability model."
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "source_hashes_and_close_crosscheck": "passed in analyze.py",
+  "independent_wilder_rsi": true,
+  "independent_volume_ratio": true,
+  "decimal_line_arithmetic": true,
+  "session_timestamp_checks": true,
+  "prior_chart_files_unchanged": true,
+  "round2_inputs_unchanged": true,
+  "threshold_checks": true,
+  "limitation": "Numerical and provenance verification, not validation of a trading edge"
+}

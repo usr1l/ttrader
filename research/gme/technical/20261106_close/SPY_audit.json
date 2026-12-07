@@ -1,0 +1,199 @@
+{
+  "rows": 1974,
+  "first_date": "2019-01-02",
+  "last_date": "2026-11-06",
+  "excluded_rows": [],
+  "zero_volume_dates": [],
+  "corporate_actions_from_source": [
+    {
+      "amount": 1.233,
+      "date": 1552656600,
+      "kind": "dividends",
+      "session_date": "2019-03-15"
+    },
+    {
+      "amount": 1.432,
+      "date": 1561123800,
+      "kind": "dividends",
+      "session_date": "2019-06-21"
+    },
+    {
+      "amount": 1.384,
+      "date": 1568986200,
+      "kind": "dividends",
+      "session_date": "2019-09-20"
+    },
+    {
+      "amount": 1.57,
+      "date": 1576852200,
+      "kind": "dividends",
+      "session_date": "2019-12-20"
+    },
+    {
+      "amount": 1.406,
+      "date": 1584711000,
+      "kind": "dividends",
+      "session_date": "2020-03-20"
+    },
+    {
+      "amount": 1.366,
+      "date": 1592573400,
+      "kind": "dividends",
+      "session_date": "2020-06-19"
+    },
+    {
+      "amount": 1.339,
+      "date": 1600435800,
+      "kind": "dividends",
+      "session_date": "2020-09-18"
+    },
+    {
+      "amount": 1.58,
+      "date": 1608301800,
+      "kind": "dividends",
+      "session_date": "2020-12-18"
+    },
+    {
+      "amount": 1.278,
+      "date": 1616160600,
+      "kind": "dividends",
+      "session_date": "2021-03-19"
+    },
+    {
+      "amount": 1.376,
+      "date": 1624023000,
+      "kind": "dividends",
+      "session_date": "2021-06-18"
+    },
+    {
+      "amount": 1.428,
+      "date": 1631885400,
+      "kind": "dividends",
+      "session_date": "2021-09-17"
+    },
+    {
+      "amount": 1.633,
+      "date": 1639751400,
+      "kind": "dividends",
+      "session_date": "2021-12-17"
+    },
+    {
+      "amount": 1.366,
+      "date": 1647610200,
+      "kind": "dividends",
+      "session_date": "2022-03-18"
+    },
+    {
+      "amount": 1.577,
+      "date": 1655472600,
+      "kind": "dividends",
+      "session_date": "2022-06-17"
+    },
+    {
+      "amount": 1.596,
+      "date": 1663335000,
+      "kind": "dividends",
+      "session_date": "2022-09-16"
+    },
+    {
+      "amount": 1.781,
+      "date": 1671201000,
+      "kind": "dividends",
+      "session_date": "2022-12-16"
+    },
+    {
+      "amount": 1.506,
+      "date": 1679059800,
+      "kind": "dividends",
+      "session_date": "2023-03-17"
+    },
+    {
+      "amount": 1.638,
+      "date": 1686922200,
+      "kind": "dividends",
+      "session_date": "2023-06-16"
+    },
+    {
+      "amount": 1.583,
+      "date": 1694784600,
+      "kind": "dividends",
+      "session_date": "2023-09-15"
+    },
+    {
+      "amount": 1.906,
+      "date": 1702650600,
+      "kind": "dividends",
+      "session_date": "2023-12-15"
+    },
+    {
+      "amount": 1.595,
+      "date": 1710509400,
+      "kind": "dividends",
+      "session_date": "2024-03-15"
+    },
+    {
+      "amount": 1.759,
+      "date": 1718976600,
+      "kind": "dividends",
+      "session_date": "2024-06-21"
+    },
+    {
+      "amount": 1.746,
+      "date": 1726839000,
+      "kind": "dividends",
+      "session_date": "2024-09-20"
+    },
+    {
+      "amount": 1.966,
+      "date": 1734705000,
+      "kind": "dividends",
+      "session_date": "2024-12-20"
+    },
+    {
+      "amount": 1.696,
+      "date": 1742563800,
+      "kind": "dividends",
+      "session_date": "2025-03-21"
+    },
+    {
+      "amount": 1.761,
+      "date": 1750426200,
+      "kind": "dividends",
+      "session_date": "2025-06-20"
+    },
+    {
+      "amount": 1.831,
+      "date": 1758288600,
+      "kind": "dividends",
+      "session_date": "2025-09-19"
+    },
+    {
+      "amount": 1.993,
+      "date": 1766154600,
+      "kind": "dividends",
+      "session_date": "2025-12-19"
+    },
+    {
+      "amount": 1.797,
+      "date": 1774013400,
+      "kind": "dividends",
+      "session_date": "2026-03-20"
+    },
+    {
+      "amount": 1.904,
+      "date": 1781789400,
+      "kind": "dividends",
+      "session_date": "2026-06-18"
+    },
+    {
+      "amount": 1.889,
+      "date": 1789738200,
+      "kind": "dividends",
+      "session_date": "2026-09-18"
+    }
+  ],
+  "price_basis": "Yahoo quote OHLC, split-adjusted, distribution-unadjusted; adjclose retained separately",
+  "metadata_regular_market_time": 1793998800,
+  "metadata_regular_market_price": 735.29,
+  "metadata_not_used_to_fill_bars": true
+}

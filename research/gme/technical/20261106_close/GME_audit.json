@@ -1,0 +1,27 @@
+{
+  "rows": 1974,
+  "first_date": "2019-01-02",
+  "last_date": "2026-11-06",
+  "excluded_rows": [],
+  "zero_volume_dates": [],
+  "corporate_actions_from_source": [
+    {
+      "amount": 0.095,
+      "date": 1552570200,
+      "kind": "dividends",
+      "session_date": "2019-03-14"
+    },
+    {
+      "date": 1658496600,
+      "numerator": 4.0,
+      "denominator": 1.0,
+      "splitRatio": "4:1",
+      "kind": "splits",
+      "session_date": "2022-07-22"
+    }
+  ],
+  "price_basis": "Yahoo quote OHLC, split-adjusted, distribution-unadjusted; adjclose retained separately",
+  "metadata_regular_market_time": 1793998803,
+  "metadata_regular_market_price": 25.12,
+  "metadata_not_used_to_fill_bars": true
+}

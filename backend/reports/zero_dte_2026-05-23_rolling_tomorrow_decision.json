@@ -1,0 +1,88 @@
+{
+  "source": "reports/zero_dte_2026-05-23_rolling_tomorrow.json",
+  "generated_at": "2026-05-22T11:30:29",
+  "requested_target_date": "2026-05-23",
+  "target_trade_date": null,
+  "target_expiration": null,
+  "market_open_available": false,
+  "decision": "NO_TRADE",
+  "reason": "2026-05-23 is a weekend; no regular U.S. equity market open exists for a 0DTE entry. The next regular session is 2026-05-26.",
+  "counts": {
+    "tickers": 0,
+    "opening_bell_variants": 0,
+    "active_directional_variants": 0,
+    "positive_expectancy_variants": 0,
+    "accuracy_gated_variants": 0,
+    "recent_robust_variants": 0,
+    "unique_accuracy_gated_setups": 0,
+    "unique_recent_robust_setups": 0,
+    "position_sized_robust_variants": 0,
+    "unique_position_sized_robust_setups": 0,
+    "intraday_open_window_variants": 0,
+    "intraday_active_variants": 0,
+    "intraday_positive_variants": 0,
+    "intraday_position_sized_variants": 0,
+    "valid_contract_candidates": 0,
+    "shadow_contract_candidates": 0,
+    "rolling_contract_candidates": 0
+  },
+  "gates": [
+    {
+      "name": "Calendar",
+      "status": "FAIL",
+      "detail": "2026-05-23 is a weekend; no regular U.S. equity market open exists for a 0DTE entry. The next regular session is 2026-05-26."
+    },
+    {
+      "name": "Walk-forward edge",
+      "status": "FAIL",
+      "detail": "0 ticker setup(s) cleared full walk-forward validation. 0 latest variant(s) passed the rolling training filter."
+    },
+    {
+      "name": "Live 0DTE quote",
+      "status": "FAIL",
+      "detail": "0 setup(s) had a valid same-day option chain quote after spread and zero-quote filters."
+    },
+    {
+      "name": "Final contract",
+      "status": "FAIL",
+      "detail": "A contract requires all previous gates to pass."
+    }
+  ],
+  "contract": null,
+  "contract_audits": [],
+  "contract_audit_reasons": {},
+  "shadow_contract": null,
+  "shadow_contract_audits": [],
+  "shadow_contract_audit_reasons": {},
+  "top_shadow_contract_candidates": [],
+  "rolling_contract": null,
+  "rolling_contract_audits": [],
+  "rolling_contract_audit_reasons": {},
+  "top_rolling_contract_candidates": [],
+  "top_walk_forward": [],
+  "top_positive_variants": [],
+  "top_accuracy_gated_variants": [],
+  "top_recent_robust_variants": [],
+  "top_unique_accuracy_gated_setups": [],
+  "top_unique_recent_robust_setups": [],
+  "top_unique_position_sized_robust_setups": [],
+  "top_intraday_open_window_variants": [],
+  "top_intraday_position_sized_variants": [],
+  "indicator_family_aggregate": [],
+  "exit_profile_aggregate": [],
+  "intraday_open_window_aggregate": [],
+  "latest_factor_pressure": [],
+  "walk_forward_diagnostics": {
+    "evaluated_variants": 0,
+    "latest_active_variants": 0,
+    "latest_passed_training_filter": 0,
+    "rejection_counts": {
+      "no_active_signal": 0,
+      "insufficient_train_trades": 0,
+      "negative_train_expectancy": 0,
+      "low_train_profit_factor": 0,
+      "low_train_win_rate": 0
+    },
+    "top_rejected_latest_variants": []
+  }
+}
